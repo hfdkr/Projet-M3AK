@@ -10,6 +10,7 @@
     <script src="/js/theme.js"></script>
     <script src="/js/translations.js"></script>
     <script src="/js/i18n.js"></script>
+    <script src="/js/prototype.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -98,7 +99,7 @@
             opacity: .9;
         }
 
-        .verified-badge { @apply inline-flex items-center gap-1.5 rounded-full bg-brand-soft dark:bg-accent-400/15 px-3 py-1.5 text-[11px] font-semibold text-brand dark:text-accent-400 ring-1 ring-brand-line dark:ring-accent-400/25 md:gap-2 md:px-3.5 md:py-2 md:text-xs; }
+        .verified-badge { @apply inline-flex items-center gap-1.5 rounded-full bg-brand-soft dark:bg-accent-400/15 px-3 py-1.5 text-xs font-semibold text-brand dark:text-accent-400 ring-1 ring-brand-line dark:ring-accent-400/25 md:gap-2 md:px-3.5 md:py-2 md:text-xs; }
 
         /* ---------- App top bar ---------- */
         .app-topbar       { @apply sticky top-0 z-40 border-b border-black/5 dark:border-white/10 bg-white dark:bg-night-800; }
@@ -114,34 +115,34 @@
         /* ---------- Cards & badges ---------- */
         .card             { @apply rounded-2xl bg-white dark:bg-night-800 ring-1 ring-black/5 dark:ring-white/10; }
         .icon-badge       { @apply grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft dark:bg-accent-400/15 text-brand dark:text-accent-400 md:size-10; }
-        .info-pill-blue   { @apply inline-flex items-center gap-1.5 rounded-full bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-400 md:px-3 md:py-1 md:text-[11px]; }
-        .status-pill      { @apply rounded-md px-2 py-0.5 text-[10px] font-bold; }
+        .info-pill-blue   { @apply inline-flex items-center gap-1.5 rounded-full bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:text-blue-400 md:px-3 md:py-1 md:text-xs; }
+        .status-pill      { @apply rounded-md px-2 py-0.5 text-xs font-bold; }
         .table-action-link{ @apply text-xs font-semibold text-brand dark:text-accent-400 hover:underline; }
 
         /* ---------- Service links grid ---------- */
         .service-card { @apply rounded-2xl bg-white dark:bg-night-800 p-3.5 ring-1 ring-black/5 dark:ring-white/10 transition hover:-translate-y-0.5 hover:shadow-md md:p-4; }
-        .service-link  { @apply mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-brand dark:text-accent-400 md:mt-3 md:text-xs; }
+        .service-link  { @apply mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-brand dark:text-accent-400 md:mt-3 md:text-xs; }
 
         /* ---------- Hero gradient cards ---------- */
         .hero-card        { @apply relative overflow-hidden rounded-2xl p-4 text-white md:p-6 lg:p-7; }
-        .hero-badge        { @apply inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2 py-0.5 text-[9px] font-semibold md:px-2.5 md:py-1 md:text-[10px]; }
-        .hero-btn-outline  { @apply rounded-lg border border-white/40 px-3.5 py-1.5 text-[11px] font-semibold transition hover:bg-white/10 md:px-4 md:py-2 md:text-xs; }
-        .hero-btn-solid    { @apply flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-[11px] font-semibold transition md:px-4 md:py-2 md:text-xs; }
+        .hero-badge        { @apply inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold md:px-2.5 md:py-1 md:text-xs; }
+        .hero-btn-outline  { @apply rounded-lg border border-white/40 px-3.5 py-1.5 text-xs font-semibold transition hover:bg-white/10 md:px-4 md:py-2 md:text-xs; }
+        .hero-btn-solid    { @apply flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold transition md:px-4 md:py-2 md:text-xs; }
 
         /* ---------- Academic calendar list ---------- */
         .calendar-item { @apply flex items-center gap-2.5 rounded-xl bg-canvas dark:bg-night-700 p-2.5 md:gap-3 md:p-3; }
         .calendar-date  { @apply grid w-11 shrink-0 place-items-center rounded-lg bg-white dark:bg-night-800 py-1 ring-1 ring-black/5 dark:ring-white/10 md:w-12 md:py-1.5; }
-        .calendar-badge      { @apply rounded-md bg-canvas dark:bg-night-700 px-2 py-0.5 text-[9px] font-bold text-muted dark:text-mist-300 md:text-[10px]; }
+        .calendar-badge      { @apply rounded-md bg-canvas dark:bg-night-700 px-2 py-0.5 text-xs font-bold text-muted dark:text-mist-300 md:text-xs; }
         .calendar-card-title { @apply flex items-center gap-1.5 text-[13px] font-bold md:gap-2 md:text-sm; }
-        .calendar-month      { @apply text-[9px] font-bold uppercase tracking-wider; }
+        .calendar-month      { @apply text-xs font-bold uppercase tracking-wider; }
         .calendar-day        { @apply text-base font-extrabold leading-none md:text-lg; }
         .calendar-event-title { @apply truncate text-[13px] font-semibold md:text-sm; }
-        .calendar-event-sub   { @apply mt-0.5 truncate text-[10px] text-muted dark:text-mist-300 md:text-[11px]; }
-        .btn-sync        { @apply mt-3 w-full rounded-lg border border-dashed border-brand-line dark:border-night-600 py-1.5 text-[11px] font-semibold text-brand dark:text-accent-400 transition hover:bg-brand-soft dark:hover:bg-night-700 md:mt-4 md:py-2 md:text-xs; }
+        .calendar-event-sub   { @apply mt-0.5 truncate text-xs text-muted dark:text-mist-300 md:text-xs; }
+        .btn-sync        { @apply mt-3 w-full rounded-lg border border-dashed border-brand-line dark:border-night-600 py-1.5 text-xs font-semibold text-brand dark:text-accent-400 transition hover:bg-brand-soft dark:hover:bg-night-700 md:mt-4 md:py-2 md:text-xs; }
         .section-title    { @apply text-[15px] font-extrabold md:text-base; }
-        .section-subtitle { @apply mt-1 text-[11px] leading-snug text-muted dark:text-mist-300 md:text-xs md:leading-normal; }
-        .table-showing-badge { @apply rounded-md bg-canvas dark:bg-night-700 px-2 py-0.5 text-[10px] font-semibold text-muted dark:text-mist-300 md:px-2.5 md:py-1 md:text-[11px]; }
-        .table-header-row { @apply text-[10px] font-bold uppercase tracking-wider text-muted dark:text-mist-300 md:text-[11px]; }
+        .section-subtitle { @apply mt-1 text-xs leading-snug text-muted dark:text-mist-300 md:text-xs md:leading-normal; }
+        .table-showing-badge { @apply rounded-md bg-canvas dark:bg-night-700 px-2 py-0.5 text-xs font-semibold text-muted dark:text-mist-300 md:px-2.5 md:py-1 md:text-xs; }
+        .table-header-row { @apply text-xs font-bold uppercase tracking-wider text-muted dark:text-mist-300 md:text-xs; }
         .table-th       { @apply px-3 py-2.5 md:px-4 md:py-3; }
         .table-th-right { @apply px-3 py-2.5 text-end md:px-4 md:py-3; }
         .table-cell        { @apply px-3 py-3 text-muted dark:text-mist-300 md:px-4 md:py-3.5; }
@@ -150,14 +151,14 @@
         .table-cell-action  { @apply px-3 py-3 text-end md:px-4 md:py-3.5; }
         .table-doc-icon { @apply size-4 shrink-0 text-muted dark:text-mist-300; }
         .disclaimer      { @apply mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-canvas dark:bg-night-700 p-3.5 md:mt-6 md:gap-4 md:p-4; }
-        .disclaimer-text { @apply flex items-start gap-2 max-w-xl text-[11px] leading-snug text-muted dark:text-mist-300 md:gap-2.5 md:text-xs md:leading-normal; }
-        .disclaimer-ref  { @apply text-[10px] font-semibold text-muted dark:text-mist-300 md:text-[11px]; }
+        .disclaimer-text { @apply flex items-start gap-2 max-w-xl text-xs leading-snug text-muted dark:text-mist-300 md:gap-2.5 md:text-xs md:leading-normal; }
+        .disclaimer-ref  { @apply text-xs font-semibold text-muted dark:text-mist-300 md:text-xs; }
         .toast { @apply pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-ink dark:bg-night-600 px-4 py-2.5 text-center text-[13px] font-medium text-white opacity-0 shadow-lg dark:ring-1 dark:ring-white/10 transition-opacity duration-300 md:bottom-8 md:px-5 md:py-3 md:text-sm; }
         .footer-mobile   { @apply mt-6 border-t border-black/5 dark:border-night-600 bg-white dark:bg-night-800 transition-colors md:mt-8 lg:hidden; }
         .footer-brand    { @apply text-base font-extrabold text-brand dark:text-accent-400 md:text-lg; }
-        .footer-nav      { @apply flex flex-wrap justify-center gap-x-4 gap-y-2 text-[11px] text-muted dark:text-mist-300 md:gap-x-5 md:text-xs; }
+        .footer-nav      { @apply flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-muted dark:text-mist-300 md:gap-x-5 md:text-xs; }
         .footer-link     { @apply hover:text-brand dark:hover:text-accent-400; }
-        .footer-copyright{ @apply text-[11px] text-muted dark:text-mist-300 md:text-xs; }
+        .footer-copyright{ @apply text-xs text-muted dark:text-mist-300 md:text-xs; }
         .page-body   { @apply bg-canvas dark:bg-night-900 font-sans text-ink dark:text-mist-100; }
         .footer-wrap  { @apply mx-auto max-w-[1280px] px-4 py-6 md:px-6 md:py-8; }
         .footer-inner { @apply flex flex-col items-center gap-3 text-center md:gap-4; }
@@ -177,7 +178,7 @@
         .letterhead-row { @apply flex items-start gap-2.5 md:gap-3; }
         .title-actions  { @apply flex flex-wrap gap-2 lg:shrink-0; }
         .app-main       { @apply min-w-0 flex-1 px-3 pb-5 pt-4 md:px-4 md:pb-6 md:pt-6 lg:px-8 lg:pb-16 lg:pt-8; }
-        .service-desc   { @apply mt-1 text-[11px] leading-snug text-muted dark:text-mist-300 md:text-xs md:leading-relaxed; }
+        .service-desc   { @apply mt-1 text-xs leading-snug text-muted dark:text-mist-300 md:text-xs md:leading-relaxed; }
         .service-title  { @apply mt-2.5 text-[13px] font-bold md:mt-3 md:text-sm; }
         .profile-calendar-grid { @apply mt-3 grid gap-3 md:mt-4 md:gap-4 lg:grid-cols-3 lg:gap-5; }
         .service-grid   { @apply mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:mt-4 md:gap-3 lg:grid-cols-4; }
@@ -193,41 +194,41 @@
 
         /* ---------- Sidebar head / danger link ---------- */
         .sidebar-title    { @apply text-base font-extrabold text-brand dark:text-accent-400; }
-        .sidebar-sub      { @apply text-[11px] text-muted dark:text-mist-300; }
+        .sidebar-sub      { @apply text-xs text-muted dark:text-mist-300; }
         .nav-item--danger { @apply flex items-center gap-3 rounded-xl border border-[#DC2626]/30 bg-[#DC2626]/10 px-3 py-2.5 text-sm font-semibold text-[#DC2626] shadow-sm transition hover:bg-[#DC2626]/20 focus-visible:ring-2 focus-visible:ring-[#DC2626]/40; }
         .nav-item-icon-sm { @apply size-[18px] object-contain; }
         .nav-item-icon-svg{ @apply size-[18px] shrink-0; }
 
         /* ---------- Letterhead / page title ---------- */
         .letterhead-title { @apply text-[13px] font-extrabold md:text-sm; }
-        .letterhead-sub    { @apply text-[11px] leading-snug text-muted dark:text-mist-300 md:text-xs md:leading-normal; }
-        .letterhead-legal  { @apply mt-1 text-[10px] text-muted dark:text-mist-300 md:mt-1.5 md:text-[11px]; }
+        .letterhead-sub    { @apply text-xs leading-snug text-muted dark:text-mist-300 md:text-xs md:leading-normal; }
+        .letterhead-legal  { @apply mt-1 text-xs text-muted dark:text-mist-300 md:mt-1.5 md:text-xs; }
         .page-title    { @apply text-xl font-extrabold tracking-tight md:text-2xl lg:text-[26px]; }
         .page-subtitle { @apply mt-1 max-w-lg text-[13px] leading-snug text-muted dark:text-mist-300 md:mt-1.5 md:text-sm md:leading-normal; }
-        .btn-outline { @apply flex items-center gap-1.5 rounded-full border border-black/10 dark:border-white/15 bg-white dark:bg-night-800 px-3.5 py-1.5 text-[11px] font-semibold transition hover:bg-canvas dark:hover:bg-night-700 md:gap-2 md:px-4 md:py-2 md:text-xs; }
-        .btn-primary { @apply flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-brand-dark md:gap-2 md:px-4 md:py-2 md:text-xs; }
+        .btn-outline { @apply flex items-center gap-1.5 rounded-full border border-black/10 dark:border-white/15 bg-white dark:bg-night-800 px-3.5 py-1.5 text-xs font-semibold transition hover:bg-canvas dark:hover:bg-night-700 md:gap-2 md:px-4 md:py-2 md:text-xs; }
+        .btn-primary { @apply flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-dark md:gap-2 md:px-4 md:py-2 md:text-xs; }
 
         /* ---------- Hero card text ---------- */
-        .hero-label   { @apply text-[10px] font-semibold uppercase tracking-[1px] text-white/70 md:text-[11px]; }
+        .hero-label   { @apply text-xs font-semibold uppercase tracking-[1px] text-white/70 md:text-xs; }
         .hero-heading { @apply mt-2.5 text-base font-extrabold leading-snug md:mt-3 md:text-lg md:leading-normal; }
         .hero-text    { @apply mt-1.5 text-[13px] leading-snug text-white/80 md:mt-2 md:text-sm md:leading-normal; }
-        .hero-stat-label { @apply text-[10px] font-semibold uppercase tracking-wider text-white/60; }
+        .hero-stat-label { @apply text-xs font-semibold uppercase tracking-wider text-white/60; }
         .hero-stat-value { @apply text-lg font-extrabold md:text-xl; }
 
         /* ---------- Student profile card ---------- */
-        .profile-avatar     { @apply grid size-8 shrink-0 place-items-center rounded-full bg-brand-soft dark:bg-accent-400/15 text-[10px] font-bold text-brand dark:text-accent-400 md:size-9 md:text-[11px]; }
+        .profile-avatar     { @apply grid size-8 shrink-0 place-items-center rounded-full bg-brand-soft dark:bg-accent-400/15 text-xs font-bold text-brand dark:text-accent-400 md:size-9 md:text-xs; }
         .profile-name       { @apply flex items-center gap-1.5 text-[13px] font-bold md:gap-2 md:text-sm; }
-        .profile-status     { @apply rounded-md bg-brand-soft dark:bg-accent-400/15 px-1.5 py-0.5 text-[9px] font-bold text-brand dark:text-accent-400 md:px-2 md:text-[10px]; }
-        .profile-meta       { @apply mt-0.5 text-[10px] leading-snug text-muted dark:text-mist-300 md:text-[11px] md:leading-normal; }
+        .profile-status     { @apply rounded-md bg-brand-soft dark:bg-accent-400/15 px-1.5 py-0.5 text-xs font-bold text-brand dark:text-accent-400 md:px-2 md:text-xs; }
+        .profile-meta       { @apply mt-0.5 text-xs leading-snug text-muted dark:text-mist-300 md:text-xs md:leading-normal; }
         .stat-row     { @apply mt-4 grid grid-cols-3 gap-1.5 border-t border-black/5 dark:border-white/10 pt-4 text-center md:mt-5 md:gap-2 md:pt-5; }
         .stat-value   { @apply text-sm font-extrabold md:text-base lg:text-2xl; }
-        .stat-label   { @apply mt-0.5 text-[10px] leading-snug text-muted dark:text-mist-300 md:text-[11px]; }
+        .stat-label   { @apply mt-0.5 text-xs leading-snug text-muted dark:text-mist-300 md:text-xs; }
         .progress-block { @apply mt-4 border-t border-black/5 dark:border-white/10 pt-4 md:mt-5 md:pt-5; }
-        .progress-title  { @apply text-[11px] font-bold md:text-xs; }
-        .progress-status { @apply text-[10px] font-semibold text-brand dark:text-accent-400 md:text-[11px]; }
+        .progress-title  { @apply text-xs font-bold md:text-xs; }
+        .progress-status { @apply text-xs font-semibold text-brand dark:text-accent-400 md:text-xs; }
         .progress-track { @apply mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/10 dark:bg-white/10 md:mt-2.5; }
         .progress-fill  { @apply block h-full w-3/4 rounded-full bg-brand dark:bg-accent-400; }
-        .progress-steps { @apply mt-2 flex flex-wrap justify-between gap-x-2 gap-y-1 text-[9px] font-semibold leading-snug text-muted dark:text-mist-300 md:gap-x-3 md:text-[10px]; }
+        .progress-steps { @apply mt-2 flex flex-wrap justify-between gap-x-2 gap-y-1 text-xs font-semibold leading-snug text-muted dark:text-mist-300 md:gap-x-3 md:text-xs; }
         .progress-step--current { @apply text-ink dark:text-white; }
 
         /* ---------- Shell bits ---------- */
@@ -292,7 +293,7 @@
             align-items: center;
             gap: .25rem;
             padding: .375rem .75rem;
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 500;
             color: #6B7A73;
         }
@@ -301,64 +302,9 @@
             color: #7C8981;
         }
 
-        /* Icon rail: collapsed at rest, expands automatically on hover/focus */
+        /* Desktop: the menu stays open so every service shows its name */
         @media (min-width: 1024px) {
-
-            /* Collapsed rail: every service card becomes a centered circle */
-            #sidebar a { transition: width .2s ease, padding .2s ease; }
-            #sidebar:not(:hover):not(:focus-within) a {
-                width: 2.75rem;
-                height: 2.75rem;
-                padding: 0;
-                gap: 0;
-                margin-left: auto;
-                margin-right: auto;
-                justify-content: center;
-                border-radius: 9999px;
-            }
-            #sidebar {
-                width: 5rem;
-                transition: width .2s ease;
-            }
-
-            #sidebar:hover,
-            #sidebar:focus-within {
-                width: 14rem;
-            }
-
-            #sidebar a img {
-                flex-shrink: 0;
-            }
-
-            #sidebar .sidebar-text,
-            #sidebar .nav-label {
-                display: inline-block;
-                width: 0;
-                overflow: hidden;
-                white-space: nowrap;
-                opacity: 0;
-                transition: opacity .15s ease;
-            }
-
-            #sidebar:hover .sidebar-text,
-            #sidebar:hover .nav-label,
-            #sidebar:focus-within .sidebar-text,
-            #sidebar:focus-within .nav-label {
-                width: auto;
-                opacity: 1;
-            }
-
-            #sidebar .sidebar-head,
-            #sidebar a {
-                justify-content: center;
-            }
-
-            #sidebar:hover .sidebar-head,
-            #sidebar:hover a,
-            #sidebar:focus-within .sidebar-head,
-            #sidebar:focus-within a {
-                justify-content: flex-start;
-            }
+            #sidebar { width: 14.5rem; height: calc(100vh - 6rem); flex-shrink: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -430,6 +376,13 @@
                     <img src="/assets/images/ui/nav/my-space.png" alt="icon-my-space" class="nav-icon" />
                     <span class="nav-label" data-i18n="nav.mySpace">My Space</span>
                 </a>
+                <a href="/pages/app/assistant.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="nav-item-icon-svg">
+                        <path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z" /><path d="M9 11h7M9 14h4" />
+                    </svg>
+                    <span class="nav-label" data-i18n="nav.aiAssistant">Ask the assistant</span>
+                </a>
                 <a href="/pages/app/transport.html" class="nav-item">
                     <img src="/assets/images/ui/nav/transport.png" alt="Transport" data-i18n-alt="nav.transport" class="nav-icon" />
                     <span class="nav-label" data-i18n="nav.transport">Transport</span>
@@ -457,7 +410,7 @@
                 </a>
                 <a href="/pages/app/finance.html" class="nav-item">
                     <img src="/assets/images/ui/nav/finance.png" alt="Finance" data-i18n-alt="nav.finance" class="nav-icon" />
-                    <span class="nav-label" data-i18n="nav.finance">Finance</span>
+                    <span class="nav-label" data-i18n="nav.finance">Taxes</span>
                 </a>
             </nav>
 
@@ -466,19 +419,11 @@
                     <span class="nav-icon-mask"
                         style="-webkit-mask-image:url(/assets/images/ui/nav/emergency.png);mask-image:url(/assets/images/ui/nav/emergency.png);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;"
                         aria-hidden="true"></span>
-                    <span class="nav-label nav-label--nowrap" data-i18n="nav.emergencySupport">Emergency Support</span>
+                    <span class="nav-label nav-label--nowrap" data-i18n="nav.emergencySupport">Emergency</span>
                 </a>
                 <a href="/pages/app/support.html" class="nav-item">
                     <img src="/assets/images/ui/nav/help-center.png" alt="icon-help-center" class="nav-item-icon-sm" />
                     <span class="nav-label" data-i18n="nav.helpCenter">Help Center</span>
-                </a>
-                <a href="/pages/app/assistant.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="nav-item-icon-svg">
-                        <rect x="9" y="2" width="6" height="12" rx="3" />
-                        <path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
-                    </svg>
-                    <span class="nav-label" data-i18n="nav.aiAssistant">AI Assistant</span>
                 </a>
                 <a href="/pages/auth/login.html" class="nav-item nav-item--logout" data-action="logout">
                     <img src="/assets/images/ui/nav/logout.png" alt="icon-logout" class="nav-item-icon-sm rtl:-scale-x-100" />
@@ -497,7 +442,7 @@
                         <img src="/assets/images/pages/education/icon-royale.svg" alt="icon-royal-emblem">
                     </span>
                     <div>
-                        <p class="letterhead-title" data-i18n="brand.kingdom">Kingdom of Morocco</p>
+                        <p class="letterhead-title" data-i18n="brand.kingdom">Student prototype · sample data</p>
                         <p class="letterhead-sub" data-i18n="education.ministry">Ministry of National Education, Preschool and
                             Sports · MESRSI</p>
                     </div>
@@ -508,10 +453,8 @@
                             <span class="live-dot-ping"></span>
                             <span class="live-dot-core"></span>
                         </span>
-                        Unified Massar &amp; Minhaty National Portal
+                        Examples of student files
                     </span>
-                    <p class="letterhead-legal" data-i18n="education.legalRef">Legal Ref: Dahir n° 1-20-80 (Law 43-20)
-                    </p>
                 </div>
             </div>
 
@@ -525,12 +468,11 @@
                     <h1 class="page-title" data-i18n="education.title">Education &amp; Higher Learning
                         Services</h1>
                     <p class="page-subtitle" data-i18n="education.subtitle">
-                        Unified portal for national school registration, Massar student tracking, university
-                        pre-registration, scholarships (Minhaty), and Barid Al-Maghrib certified degree credentials.
+                        School registration, grades, scholarships and diplomas in one place.
                     </p>
                 </div>
                 <div class="title-actions">
-                    <button type="button" data-demo-action="Preparing your Baccalaureate certificate…"
+                    <button type="button" data-demo-action="Demo: this step is not available in the prototype."
                         data-i18n-attr="data-demo-action:education.actions.bac"
                         class="btn-outline" data-i18n="education.bacCert">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -539,7 +481,7 @@
                         </svg>
                         Baccalaureate Certificate
                     </button>
-                    <button type="button" data-demo-action="Starting a new dossier…" class="btn-primary"
+                    <button type="button" data-demo-action="Demo: this step is not available in the prototype." class="btn-primary"
                         data-i18n-attr="data-demo-action:education.actions.newDossier" data-i18n="education.newDossier">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
@@ -571,11 +513,11 @@
                         <p class="hero-stat-value" data-i18n="education.deadlineValue">31 July 2027</p>
                     </div>
                     <div class="hero-actions">
-                        <button type="button" data-demo-action="Opening eligibility criteria…"
+                        <button type="button" data-demo-action="Demo: this step is not available in the prototype."
                             data-i18n-attr="data-demo-action:education.actions.eligibility"
                             class="hero-btn-outline" data-i18n="education.eligibility">Eligibility
                             Criteria</button>
-                        <button type="button" data-demo-action="Opening the Minhaty application…"
+                        <button type="button" data-demo-action="Demo: this step is not available in the prototype."
                             data-i18n-attr="data-demo-action:education.actions.minhaty"
                             class="hero-btn-solid hero-btn-solid--green" data-i18n="education.apply">
                             Check Eligibility &amp; Apply
@@ -606,11 +548,11 @@
                         <p class="hero-stat-value" data-i18n="education.wishes">4 Wishes Submitted</p>
                     </div>
                     <div class="hero-actions">
-                        <button type="button" data-demo-action="Opening transcripts & grades…"
+                        <button type="button" data-demo-action="Demo: this step is not available in the prototype."
                             data-i18n-attr="data-demo-action:education.actions.transcripts"
                             class="hero-btn-outline" data-i18n="education.transcripts">Transcripts
                             &amp; Grades</button>
-                        <button type="button" data-demo-action="Opening the student dossier…"
+                        <button type="button" data-demo-action="Demo: this step is not available in the prototype."
                             data-i18n-attr="data-demo-action:education.actions.dossier"
                             class="hero-btn-solid hero-btn-solid--blue" data-i18n="education.dossier">
                             Access Student Dossier
@@ -734,7 +676,7 @@
                         </li>
                     </ul>
 
-                    <button type="button" data-demo-action="Syncing your government calendar…" class="btn-sync"
+                    <button type="button" data-demo-action="Demo: this step is not available in the prototype." class="btn-sync"
                         data-i18n-attr="data-demo-action:education.actions.sync" data-i18n="education.calendar.sync">
                         Sync Government Calendar
                     </button>
@@ -746,8 +688,7 @@
                 <div class="section-head">
                     <div>
                         <h2 class="section-title" data-i18n="education.servicesTitle">Key Administrative Education Services</h2>
-                        <p class="section-subtitle" data-i18n="education.servicesSub">Official government portals interconnected
-                            via the national digital identity framework.</p>
+                        <p class="section-subtitle" data-i18n="education.servicesSub">Choose the service you need</p>
                     </div>
                     <span class="info-pill-blue" data-i18n="education.cnieRequired">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -761,7 +702,7 @@
 
                 <div class="service-grid">
 
-                    <a href="#" data-demo-action="Opening School Enrollment (Massar)…" class="service-card"
+                    <a href="#" data-demo-action="Demo: this step is not available in the prototype." class="service-card"
                         data-i18n-attr="data-demo-action:education.actions.enrollment">
                         <span class="icon-badge">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -784,7 +725,7 @@
                         </span>
                     </a>
 
-                    <a href="#" data-demo-action="Opening Equivalence & Degrees…" class="service-card"
+                    <a href="#" data-demo-action="Demo: this step is not available in the prototype." class="service-card"
                         data-i18n-attr="data-demo-action:education.actions.equivalence">
                         <span class="icon-badge">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -807,7 +748,7 @@
                         </span>
                     </a>
 
-                    <a href="#" data-demo-action="Opening University Pre-registration…" class="service-card"
+                    <a href="#" data-demo-action="Demo: this step is not available in the prototype." class="service-card"
                         data-i18n-attr="data-demo-action:education.actions.university">
                         <span class="icon-badge">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -828,7 +769,7 @@
                         </span>
                     </a>
 
-                    <a href="#" data-demo-action="Opening Vocational Training (OFPPT)…" class="service-card"
+                    <a href="#" data-demo-action="Demo: this step is not available in the prototype." class="service-card"
                         data-i18n-attr="data-demo-action:education.actions.vocational">
                         <span class="icon-badge">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -896,7 +837,7 @@
                                         + Bank Transfer</span>
                                 </td>
                                 <td class="table-cell-action">
-                                    <a href="#" data-demo-action="Opening dossier MHT-2027-89412…"
+                                    <a href="#" data-demo-action="Demo: this step is not available in the prototype."
                                         data-i18n-attr="data-demo-action:education.actions.consult"
                                         class="table-action-link" data-i18n="education.table.consult">Consult</a>
                                 </td>
@@ -920,7 +861,7 @@
                                         Certificate Ready</span>
                                 </td>
                                 <td class="table-cell-action">
-                                    <a href="#" data-demo-action="Downloading QR certificate for EQV-2026-55021…"
+                                    <a href="#" data-demo-action="Demo: this step is not available in the prototype."
                                         data-i18n-attr="data-demo-action:education.actions.qr"
                                         class="table-action-link" data-i18n="education.table.downloadQr">Download
                                         QR</a>
@@ -945,7 +886,7 @@
                                         S2 Bac Grades</span>
                                 </td>
                                 <td class="table-cell-action">
-                                    <a href="#" data-demo-action="Editing wishes for TWJ-2027-01039…"
+                                    <a href="#" data-demo-action="Demo: this step is not available in the prototype."
                                         data-i18n-attr="data-demo-action:education.actions.wishes"
                                         class="table-action-link" data-i18n="education.table.editWishes">Edit
                                         Wishes</a>
@@ -964,12 +905,10 @@
                         <circle cx="12" cy="12" r="10" />
                         <path d="M12 16v-4M12 8h.01" />
                     </svg>
-                    Portal operated under the joint oversight of the Moroccan State. Compliant with Law n° 09-08 on the
-                    protection of personal data (CNDP) and Law n° 43-20 on trusted electronic transaction services.
+                    Student prototype. This page is not run by the Moroccan State and the files shown are examples.
                 </p>
                 <div class="info-row">
-                    <span class="disclaimer-ref" data-i18n="education.cndpRef">CNDP Ref: A-S-102/2023</span>
-                    <button type="button" data-demo-action="Connecting you to dedicated assistance…"
+                    <button type="button" data-demo-action="Demo: this step is not available in the prototype."
                         data-i18n-attr="data-demo-action:education.actions.assistance"
                         class="btn-primary" data-i18n="education.assistance">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1024,7 +963,7 @@
             <div class="flex flex-col items-center gap-2 text-center md:flex-row md:justify-between md:gap-6 md:border-b md:border-black/10 md:pb-5 md:text-start md:dark:border-white/10">
                 <p class="text-base font-extrabold tracking-tight text-[#0B6B45] dark:text-[#2ED573] md:text-lg" data-i18n="brand.name">M3ak Morocco</p>
 
-                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
+                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.privacy">Privacy Policy</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.terms">Terms of Service</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.legal">Legal Notice</a>
@@ -1032,11 +971,11 @@
                     <a href="/pages/app/support.html" class="font-semibold text-[#0B6B45] transition-colors hover:underline dark:text-[#2ED573]" data-i18n="footer.helpCenter">Help Center</a>
                 </nav>
 
-                <p class="hidden text-[11px] text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
+                <p class="hidden text-xs text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
             </div>
 
             <!-- Compact info — phones only -->
-            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-[11px] dark:border-white/10 md:hidden">
+            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-xs dark:border-white/10 md:hidden">
                 <p class="flex items-center justify-center gap-1.5" data-i18n="footer.address">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
                     Vala Bleu · Agadir, Morocco
@@ -1055,14 +994,14 @@
                         +212 5 22 XX XX XX
                     </a>
                 </p>
-                <p class="pt-1 text-[10px] text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
+                <p class="pt-1 text-xs text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
             </div>
 
             <!-- Full columns — tablet and up -->
             <div class="mt-8 hidden gap-8 md:grid md:grid-cols-3">
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
                     <p class="mb-1 flex items-center gap-2 text-[13px]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
                         <a href="mailto:support@m3ak.ma" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]">support@m3ak.ma</a>
@@ -1074,7 +1013,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
                     <p class="mb-1 text-[13px]" data-i18n="footer.weekdays">Monday - Friday: 8am - 8pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.saturday">Saturday: 10am - 4pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.sunday">Sunday: Closed</p>
@@ -1082,7 +1021,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
                     <p class="mb-1 text-[13px]">Vala Bleu</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.agadir">Agadir</p>
                     <p class="text-[13px]" data-i18n="footer.morocco">Morocco</p>

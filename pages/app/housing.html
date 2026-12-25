@@ -10,6 +10,7 @@
     <script src="/js/theme.js"></script>
     <script src="/js/translations.js"></script>
     <script src="/js/i18n.js"></script>
+    <script src="/js/prototype.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -91,18 +92,18 @@
         .filter-chip[aria-selected="true"] { @apply border-transparent bg-ink text-white dark:bg-accent-400 dark:text-night-900; }
 
         .feature-card  { @apply relative overflow-hidden rounded-2xl p-6 text-white lg:p-7; }
-        .feature-badge { @apply inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider; }
+        .feature-badge { @apply inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-xs font-bold uppercase tracking-wider; }
         .feature-watermark { @apply pointer-events-none absolute -bottom-10 -end-8 h-44 w-44 text-white/10; }
 
         .svc-card   { @apply flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-night-800 ring-1 ring-black/5 dark:ring-white/10 transition hover:-translate-y-0.5 hover:shadow-lg; }
         .svc-media  { @apply relative flex aspect-[16/10] items-center justify-center; }
-        .svc-rating { @apply absolute end-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur; }
-        .svc-cat    { @apply text-[10px] font-extrabold uppercase tracking-wider; }
-        .svc-meta   { @apply mt-1.5 flex items-center gap-1.5 text-[11px] leading-tight text-muted dark:text-mist-300; }
+        .svc-rating { @apply absolute end-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-xs font-bold text-white backdrop-blur; }
+        .svc-cat    { @apply text-xs font-extrabold uppercase tracking-wider; }
+        .svc-meta   { @apply mt-1.5 flex items-center gap-1.5 text-xs leading-tight text-muted dark:text-mist-300; }
         .svc-foot   { @apply mt-auto flex items-center justify-between gap-2 border-t border-black/5 dark:border-white/10 px-4 py-3; }
-        .svc-btn    { @apply shrink-0 rounded-full bg-brand px-3.5 py-2 text-[11px] font-bold text-white transition hover:bg-brand-dark dark:bg-accent-400 dark:text-night-900 dark:hover:bg-accent-300; }
+        .svc-btn    { @apply shrink-0 rounded-full bg-brand px-3.5 py-2 text-xs font-bold text-white transition hover:bg-brand-dark dark:bg-accent-400 dark:text-night-900 dark:hover:bg-accent-300; }
 
-        .compliance-pill { @apply inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-night-800 px-3 py-1.5 text-[11px] font-semibold text-ink dark:text-mist-100 ring-1 ring-black/5 dark:ring-white/10; }
+        .compliance-pill { @apply inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-night-800 px-3 py-1.5 text-xs font-semibold text-ink dark:text-mist-100 ring-1 ring-black/5 dark:ring-white/10; }
 
         /* Page-specific extracted classes */
         .page-body { @apply bg-canvas dark:bg-night-900 font-sans text-ink dark:text-mist-100; }
@@ -125,7 +126,7 @@
         .app-sidebar { @apply fixed inset-y-0 start-0 z-50 flex w-64 flex-col overflow-y-auto border-e border-[#E2E8F0] dark:border-[#232824e6] bg-white dark:bg-[#090D0B] px-3 py-5 transition-transform duration-300 lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-4rem)] lg:w-56 lg:translate-x-0; }
         .sidebar-top { @apply mb-5 px-2; }
         .sidebar-title { @apply text-base font-extrabold text-brand dark:text-accent-400; }
-        .sidebar-sub { @apply text-[11px] text-muted dark:text-mist-300; }
+        .sidebar-sub { @apply text-xs text-muted dark:text-mist-300; }
         .nav-item--active { @apply flex items-center gap-3 rounded-xl bg-brand dark:bg-brand px-3 py-2.5 text-sm font-semibold text-white dark:text-white shadow-sm ring-1 ring-brand-dark hover:bg-brand-dark; }
         .nav-item--danger { @apply flex items-center gap-3 rounded-xl border border-[#DC2626]/30 bg-[#DC2626]/10 px-3 py-2.5 text-sm font-semibold text-[#DC2626] shadow-sm transition hover:bg-[#DC2626]/20 focus-visible:ring-2 focus-visible:ring-[#DC2626]/40; }
         .nav-icon-mask { @apply size-[18px] shrink-0 bg-[#DC2626]; }
@@ -167,9 +168,9 @@
         .svc-media--permits { @apply bg-gradient-to-br from-amber/15 to-amber/5 dark:from-amber/25 dark:to-night-600 text-amber; }
         .svc-media--leases { @apply bg-gradient-to-br from-violet/15 to-violet/5 dark:from-violet/25 dark:to-night-600 text-violet; }
         .svc-img { @apply absolute inset-0 h-full w-full object-cover; }
-        .svc-stat-label { @apply text-[10px] font-semibold uppercase tracking-wide text-muted dark:text-mist-300; }
+        .svc-stat-label { @apply text-xs font-semibold uppercase tracking-wide text-muted dark:text-mist-300; }
         .svc-stat-value { @apply text-sm font-extrabold; }
-        .svc-stat-unit { @apply text-[10px] font-semibold text-muted dark:text-mist-300; }
+        .svc-stat-unit { @apply text-xs font-semibold text-muted dark:text-mist-300; }
         .services-empty { @apply py-14 text-center text-sm text-muted dark:text-mist-300; }
 
         .partners-card { @apply rounded-2xl bg-brand-soft dark:bg-accent-400/10 p-5 ring-1 ring-brand-line dark:ring-accent-400/20 lg:flex lg:items-center lg:justify-between lg:gap-6; }
@@ -181,47 +182,9 @@
         .pill-icon { @apply size-3.5 text-brand dark:text-accent-400; }
         .toast { @apply pointer-events-none fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full bg-ink dark:bg-night-600 px-5 py-3 text-center text-sm font-medium text-white opacity-0 shadow-lg dark:ring-1 dark:ring-white/10 transition-opacity duration-300; }
 
-        /* Icon rail: collapsed at rest, expands automatically on hover/focus */
+        /* Desktop: the menu stays open so every service shows its name */
         @media (min-width: 1024px) {
-
-            /* Collapsed rail: every service card becomes a centered circle */
-            #sidebar a { transition: width .2s ease, padding .2s ease; }
-            #sidebar:not(:hover):not(:focus-within) a {
-                width: 2.75rem;
-                height: 2.75rem;
-                padding: 0;
-                gap: 0;
-                margin-left: auto;
-                margin-right: auto;
-                justify-content: center;
-                border-radius: 9999px;
-            }
-            #sidebar { width: 5rem; transition: width .2s ease; }
-            #sidebar:hover, #sidebar:focus-within { width: 14rem; }
-
-            #sidebar a img { flex-shrink: 0; }
-
-            #sidebar .sidebar-text,
-            #sidebar .nav-label {
-                display: inline-block;
-                width: 0;
-                overflow: hidden;
-                white-space: nowrap;
-                opacity: 0;
-                transition: opacity .15s ease;
-            }
-            #sidebar:hover .sidebar-text,
-            #sidebar:hover .nav-label,
-            #sidebar:focus-within .sidebar-text,
-            #sidebar:focus-within .nav-label { width: auto; opacity: 1; }
-
-            #sidebar .sidebar-head,
-            #sidebar a { justify-content: center; }
-
-            #sidebar:hover .sidebar-head,
-            #sidebar:hover a,
-            #sidebar:focus-within .sidebar-head,
-            #sidebar:focus-within a { justify-content: flex-start; }
+            #sidebar { width: 14.5rem; height: calc(100vh - 6rem); flex-shrink: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -294,6 +257,13 @@
                     <img src="/assets/images/ui/nav/my-space.png" alt="icon-my-space" class="nav-icon" />
                     <span class="nav-label" data-i18n="nav.mySpace">My Space</span>
                 </a>
+                <a href="/pages/app/assistant.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="nav-icon-svg">
+                        <path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z" /><path d="M9 11h7M9 14h4" />
+                    </svg>
+                    <span class="nav-label" data-i18n="nav.aiAssistant">Ask the assistant</span>
+                </a>
                 <a href="/pages/app/transport.html" class="nav-item">
                     <img src="/assets/images/ui/nav/transport.png" alt="Transport" data-i18n-alt="nav.transport" class="nav-icon" />
                     <span class="nav-label" data-i18n="nav.transport">Transport</span>
@@ -322,7 +292,7 @@
                 </a>
                 <a href="/pages/app/finance.html" class="nav-item">
                     <img src="/assets/images/ui/nav/finance.png" alt="Finance" data-i18n-alt="nav.finance" class="nav-icon" />
-                    <span class="nav-label" data-i18n="nav.finance">Finance</span>
+                    <span class="nav-label" data-i18n="nav.finance">Taxes</span>
                 </a>
             </nav>
 
@@ -332,19 +302,11 @@
                     <span class="nav-icon-mask"
                         style="-webkit-mask-image:url(/assets/images/ui/nav/emergency.png);mask-image:url(/assets/images/ui/nav/emergency.png);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;"
                         aria-hidden="true"></span>
-                    <span class="nav-label whitespace-nowrap" data-i18n="nav.emergencySupport">Emergency Support</span>
+                    <span class="nav-label whitespace-nowrap" data-i18n="nav.emergencySupport">Emergency</span>
                 </a>
                 <a href="/pages/app/support.html" class="nav-item">
                     <img src="/assets/images/ui/nav/help-center.png" alt="icon-help-center" class="nav-icon-sm" />
                     <span class="nav-label" data-i18n="nav.helpCenter">Help Center</span>
-                </a>
-                <a href="/pages/app/assistant.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="nav-icon-svg">
-                        <rect x="9" y="2" width="6" height="12" rx="3" />
-                        <path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
-                    </svg>
-                    <span class="nav-label" data-i18n="nav.aiAssistant">AI Assistant</span>
                 </a>
                 <a href="/pages/auth/login.html" class="nav-item text-danger" data-action="logout">
                     <img src="/assets/images/ui/nav/logout.png" alt="icon-logout" class="nav-icon-sm rtl:-scale-x-100" />
@@ -363,8 +325,7 @@
                         <h1 class="page-title" data-i18n="housing.title">Housing &amp; Property
                             Services</h1>
                         <p class="page-subtitle" data-i18n="housing.subtitle">
-                            Access government housing assistance programs, property deeds, and urban planning
-                            services across Morocco.
+                            Find housing help, property documents and rental procedures.
                         </p>
                     </div>
                     <span class="verified-badge shrink-0" data-i18n="housing.verified">
@@ -374,7 +335,7 @@
                             <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
                                 stroke-linejoin="round" />
                         </svg>
-                        Official Public Service Provider &bull; Al Omrane &amp; ANCFCC Verified
+                        Student prototype · sample data
                     </span>
                 </div>
 
@@ -474,8 +435,7 @@
                         <div>
                             <h2 class="section-heading" data-i18n="housing.essentialTitle">Essential Property &amp; Housing Services
                             </h2>
-                            <p class="section-sub" data-i18n="housing.essentialSub">Official procedures approved by
-                                Moroccan Ministries and Municipalities</p>
+                            <p class="section-sub" data-i18n="housing.essentialSub">The most common housing procedures</p>
                         </div>
                         <a href="/pages/app/coming-soon.html?feature=All+Housing+Services"
                             class="see-all-link" data-i18n="housing.seeAll">
@@ -742,7 +702,7 @@
             <div class="flex flex-col items-center gap-2 text-center md:flex-row md:justify-between md:gap-6 md:border-b md:border-black/10 md:pb-5 md:text-start md:dark:border-white/10">
                 <p class="text-base font-extrabold tracking-tight text-[#0B6B45] dark:text-[#2ED573] md:text-lg" data-i18n="brand.name">M3ak Morocco</p>
 
-                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
+                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.privacy">Privacy Policy</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.terms">Terms of Service</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.legal">Legal Notice</a>
@@ -750,11 +710,11 @@
                     <a href="/pages/app/support.html" class="font-semibold text-[#0B6B45] transition-colors hover:underline dark:text-[#2ED573]" data-i18n="footer.helpCenter">Help Center</a>
                 </nav>
 
-                <p class="hidden text-[11px] text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
+                <p class="hidden text-xs text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
             </div>
 
             <!-- Compact info — phones only -->
-            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-[11px] dark:border-white/10 md:hidden">
+            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-xs dark:border-white/10 md:hidden">
                 <p class="flex items-center justify-center gap-1.5" data-i18n="footer.address">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
                     Vala Bleu · Agadir, Morocco
@@ -773,14 +733,14 @@
                         +212 5 22 XX XX XX
                     </a>
                 </p>
-                <p class="pt-1 text-[10px] text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
+                <p class="pt-1 text-xs text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
             </div>
 
             <!-- Full columns — tablet and up -->
             <div class="mt-8 hidden gap-8 md:grid md:grid-cols-3">
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
                     <p class="mb-1 flex items-center gap-2 text-[13px]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
                         <a href="mailto:support@m3ak.ma" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]">support@m3ak.ma</a>
@@ -792,7 +752,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
                     <p class="mb-1 text-[13px]" data-i18n="footer.weekdays">Monday - Friday: 8am - 8pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.saturday">Saturday: 10am - 4pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.sunday">Sunday: Closed</p>
@@ -800,7 +760,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
                     <p class="mb-1 text-[13px]">Vala Bleu</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.agadir">Agadir</p>
                     <p class="text-[13px]" data-i18n="footer.morocco">Morocco</p>

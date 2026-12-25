@@ -10,6 +10,7 @@
     <script src="/js/theme.js"></script>
     <script src="/js/translations.js"></script>
     <script src="/js/i18n.js"></script>
+    <script src="/js/prototype.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -69,7 +70,7 @@
         .app-brand-mark     { @apply hidden sm:grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft dark:bg-brand p-[5px]; }
         .app-brand-mark img { @apply size-full object-contain; }
         .app-brand-name     { @apply whitespace-nowrap text-[15px] sm:text-lg font-extrabold tracking-tight text-brand dark:text-accent-400; }
-        .app-brand-flag     { @apply hidden rounded-full bg-brand-soft dark:bg-accent-400/15 px-2.5 py-1 text-[10px] font-bold text-brand dark:text-accent-400 sm:inline-block; }
+        .app-brand-flag     { @apply hidden rounded-full bg-brand-soft dark:bg-accent-400/15 px-2.5 py-1 text-xs font-bold text-brand dark:text-accent-400 sm:inline-block; }
         .app-topbar-actions { @apply ms-auto flex items-center gap-1.5; }
         .app-icon-btn       { @apply grid size-9 place-items-center rounded-full text-muted dark:text-mist-300 hover:bg-canvas dark:hover:bg-night-700 focus-visible:ring-2 focus-visible:ring-brand/40; }
         .app-icon-btn--lg   { @apply hidden lg:grid; }
@@ -85,7 +86,7 @@
         .app-sidebar.is-open { @apply translate-x-0; }
         .sidebar-head  { @apply mb-5 px-2; }
         .sidebar-title { @apply text-base font-extrabold text-brand dark:text-accent-400; }
-        .sidebar-sub   { @apply text-[11px] text-muted dark:text-mist-300; }
+        .sidebar-sub   { @apply text-xs text-muted dark:text-mist-300; }
         .sidebar-nav   { @apply space-y-0.5; }
         .sidebar-foot  { @apply mt-auto space-y-0.5 pt-6; }
         .nav-item      { @apply flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-sm font-medium text-muted dark:text-mist-300
@@ -100,36 +101,9 @@
         .nav-item--active .nav-icon { filter: brightness(0) invert(1); opacity: 1; }
         .app-main      { @apply min-w-0 flex-1 px-4 pb-24 pt-5 lg:px-6 lg:pb-16 lg:pt-7; }
 
-        /* Desktop: the docked sidebar collapses to an icon rail at rest and
-           auto-opens (widens, labels appear) only while hovered / focused. */
+        /* Desktop: the menu stays open so every service shows its name */
         @media (min-width: 1024px) {
-
-            /* Collapsed rail: every service card becomes a centered circle */
-            #sidebar a { transition: width .2s ease, padding .2s ease; }
-            #sidebar:not(:hover):not(:focus-within) a {
-                width: 2.75rem;
-                height: 2.75rem;
-                padding: 0;
-                gap: 0;
-                margin-left: auto;
-                margin-right: auto;
-                justify-content: center;
-                border-radius: 9999px;
-            }
-            #sidebar { width: 5rem; transition: width .2s ease; }
-            #sidebar:hover, #sidebar:focus-within { width: 14rem; }
-            #sidebar .nav-item > span,
-            #sidebar .sidebar-head {
-                width: 0; overflow: hidden; white-space: nowrap;
-                opacity: 0; transition: width .2s ease, opacity .15s ease;
-            }
-            #sidebar:hover .nav-item > span,
-            #sidebar:hover .sidebar-head,
-            #sidebar:focus-within .nav-item > span,
-            #sidebar:focus-within .sidebar-head { width: auto; opacity: 1; }
-            #sidebar .nav-item { justify-content: center; }
-            #sidebar:hover .nav-item,
-            #sidebar:focus-within .nav-item { justify-content: flex-start; }
+            #sidebar { width: 14.5rem; height: calc(100vh - 6rem); flex-shrink: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -169,18 +143,18 @@
         .see-all-link    { @apply text-xs font-semibold text-brand dark:text-accent-400 hover:underline; }
         .doctor-grid     { @apply mt-4 grid grid-cols-1 gap-3 lg:grid-cols-4 lg:gap-4; }
         .doctor-card     { @apply relative flex gap-3 rounded-2xl bg-white dark:bg-night-800 p-3 ring-1 ring-black/5 dark:ring-night-600 transition hover:-translate-y-0.5 hover:shadow-md lg:block lg:gap-0 lg:overflow-hidden lg:p-0; }
-        .doctor-rating   { @apply absolute end-2 top-2 z-10 flex items-center gap-0.5 rounded-full bg-white/95 dark:bg-night-900/90 px-1.5 py-0.5 text-[10px] font-bold text-ink dark:text-white shadow lg:end-1.5 lg:top-1.5; }
+        .doctor-rating   { @apply absolute end-2 top-2 z-10 flex items-center gap-0.5 rounded-full bg-white/95 dark:bg-night-900/90 px-1.5 py-0.5 text-xs font-bold text-ink dark:text-white shadow lg:end-1.5 lg:top-1.5; }
         .doctor-rating-icon { @apply size-2.5 object-contain; }
         .doctor-photo-wrap  { @apply size-20 shrink-0 overflow-hidden rounded-xl bg-canvas dark:bg-night-700 lg:aspect-[4/3] lg:size-auto lg:w-full lg:rounded-none; }
         .doctor-photo    { @apply size-full object-cover; }
         .doctor-body     { @apply min-w-0 flex-1 lg:p-4; }
-        .doctor-specialty{ @apply text-[10px] font-bold uppercase tracking-wide text-brand dark:text-accent-400; }
+        .doctor-specialty{ @apply text-xs font-bold uppercase tracking-wide text-brand dark:text-accent-400; }
         .doctor-name     { @apply mt-0.5 truncate text-sm font-bold dark:text-white; }
-        .doctor-location { @apply mt-0.5 flex items-center gap-1 text-[11px] text-muted dark:text-mist-300; }
+        .doctor-location { @apply mt-0.5 flex items-center gap-1 text-xs text-muted dark:text-mist-300; }
         .doctor-location-icon { @apply size-3 shrink-0 object-contain; }
         .doctor-foot     { @apply mt-2 flex items-center justify-between border-t border-black/5 dark:border-night-600 pt-2 lg:mt-3 lg:pt-3; }
         .doctor-price    { @apply text-sm font-extrabold text-brand dark:text-accent-400; }
-        .doctor-price-unit { @apply text-[11px] font-semibold text-muted dark:text-mist-300; }
+        .doctor-price-unit { @apply text-xs font-semibold text-muted dark:text-mist-300; }
         .doctor-book-btn { @apply rounded-full bg-brand dark:bg-accent-400 px-4 py-1.5 text-xs font-semibold text-white dark:text-night-900 transition hover:bg-brand-dark dark:hover:bg-accent-300; }
 
         /* ---------- Verified professionals ---------- */
@@ -191,7 +165,7 @@
         .verified-title    { @apply text-sm font-bold dark:text-white; }
         .verified-desc     { @apply mt-0.5 text-xs text-muted dark:text-mist-300; }
         .verified-badges   { @apply flex flex-wrap gap-2; }
-        .verified-chip     { @apply inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-night-800 px-3 py-1.5 text-[11px] font-semibold text-ink dark:text-mist-100 ring-1 ring-black/5 dark:ring-night-600; }
+        .verified-chip     { @apply inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-night-800 px-3 py-1.5 text-xs font-semibold text-ink dark:text-mist-100 ring-1 ring-black/5 dark:ring-night-600; }
         .verified-chip-icon{ @apply size-3.5 object-contain; }
 
         /* ---------- Footer ---------- */
@@ -226,7 +200,7 @@
                         data-i18n-alt="brand.logoAlt" class="hidden dark:block">
                 </span>
                 <span class="app-brand-name" data-i18n="brand.name">M3ak Morocco</span>
-                <span class="app-brand-flag" data-i18n="brand.kingdom">Royaume du Maroc</span>
+                <span class="app-brand-flag" data-i18n="brand.kingdom">Student prototype · sample data</span>
             </a>
 
             <div class="app-topbar-actions">
@@ -287,6 +261,13 @@
                     <img src="/assets/images/ui/nav/my-space.png" alt="icon-my-space" class="nav-icon">
                     <span data-i18n="nav.mySpace">My Space</span>
                 </a>
+                <a href="/pages/app/assistant.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="size-[18px] shrink-0">
+                        <path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z" /><path d="M9 11h7M9 14h4" />
+                    </svg>
+                    <span data-i18n="nav.aiAssistant">Ask the assistant</span>
+                </a>
                 <a href="/pages/app/transport.html" class="nav-item">
                     <img src="/assets/images/ui/nav/transport.png" alt="icon-transport" class="nav-icon">
                     <span data-i18n="nav.transport">Transport</span>
@@ -313,7 +294,7 @@
                 </a>
                 <a href="/pages/app/finance.html" class="nav-item">
                     <img src="/assets/images/ui/nav/finance.png" alt="icon-finance" class="nav-icon">
-                    <span data-i18n="nav.finance">Finance</span>
+                    <span data-i18n="nav.finance">Taxes</span>
                 </a>
             </nav>
 
@@ -322,19 +303,11 @@
                     <i class="size-[18px] shrink-0 bg-[#DC2626]"
                         style="display:inline-block;-webkit-mask-image:url(/assets/images/ui/nav/emergency.png);mask-image:url(/assets/images/ui/nav/emergency.png);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;"
                         aria-hidden="true"></i>
-                    <span data-i18n="nav.emergencySupport">Emergency Support</span>
+                    <span data-i18n="nav.emergencySupport">Emergency</span>
                 </a>
                 <a href="/pages/app/support.html" class="nav-item">
                     <img src="/assets/images/ui/nav/help-center.png" alt="icon-help-center" class="nav-icon">
                     <span data-i18n="nav.helpCenter">Help Center</span>
-                </a>
-                <a href="/pages/app/assistant.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="size-[18px] shrink-0">
-                        <rect x="9" y="2" width="6" height="12" rx="3" />
-                        <path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
-                    </svg>
-                    <span data-i18n="nav.aiAssistant">AI Assistant</span>
                 </a>
                 <a href="/pages/auth/login.html" class="nav-item" data-action="logout">
                     <img src="/assets/images/ui/nav/logout.png" alt="icon-logout" class="nav-icon rtl:-scale-x-100">
@@ -353,14 +326,14 @@
                         Find your Specialist
                     </h1>
                     <p class="page-subtitle" data-i18n="health.subtitle">
-                        Access quality healthcare services across Morocco instantly.
+                        Find a doctor by specialty. The doctors shown here are examples.
                     </p>
                 </div>
 
                 <p class="official-badge" data-i18n="health.official">
                     <img src="/assets/images/pages/health/icon-official.png" alt="icon-official"
                         class="size-4 object-contain" />
-                    Official Public Service Provider
+                    Student prototype · sample data
                 </p>
             </div>
 
@@ -600,18 +573,6 @@
                     </div>
                 </div>
 
-                <div class="verified-badges">
-                    <span class="verified-chip" data-i18n="health.privacy">
-                        <img src="/assets/images/pages/health/icon-done.png" alt="icon-done"
-                            class="verified-chip-icon" />
-                        Data Privacy Guaranteed
-                    </span>
-                    <span class="verified-chip" data-i18n="health.securePayment">
-                        <img src="/assets/images/pages/health/icon-done.png" alt="icon-done"
-                            class="verified-chip-icon" />
-                        Secure Payment
-                    </span>
-                </div>
             </section>
 
 
@@ -631,7 +592,7 @@
                     data-i18n="brand.name">M3ak
                     Morocco</p>
 
-                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] md:gap-x-6 md:text-xs"
+                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs md:gap-x-6 md:text-xs"
                     aria-label="Footer" data-i18n-aria-label="footer.label">
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]"
                         data-i18n="footer.privacy">Privacy
@@ -651,14 +612,14 @@
                         Center</a>
                 </nav>
 
-                <p class="hidden text-[11px] text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap"
+                <p class="hidden text-xs text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap"
                     data-i18n="footer.rights">© 2026
                     M3ak Digital Identity. All rights reserved.</p>
             </div>
 
             <!-- Compact info — phones only -->
             <div
-                class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-[11px] dark:border-white/10 md:hidden">
+                class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-xs dark:border-white/10 md:hidden">
                 <p class="flex items-center justify-center gap-1.5" data-i18n="footer.address">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                         stroke-linejoin="round" class="size-3.5 shrink-0 text-[#0B6B45] dark:text-[#2ED573]"
@@ -699,7 +660,7 @@
                         +212 5 22 XX XX XX
                     </a>
                 </p>
-                <p class="pt-1 text-[10px] text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026
+                <p class="pt-1 text-xs text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026
                     M3ak Digital Identity · All times
                     GMT+1</p>
             </div>
@@ -708,7 +669,7 @@
             <div class="mt-8 hidden gap-8 md:grid md:grid-cols-3">
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white"
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white"
                         data-i18n="footer.contactUs">
                         Contact Us</h2>
                     <p class="mb-1 flex items-center gap-2 text-[13px]">
@@ -735,7 +696,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white"
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white"
                         data-i18n="footer.workingHours">
                         Working Hours</h2>
                     <p class="mb-1 text-[13px]" data-i18n="footer.weekdays">Monday - Friday: 8am - 8pm</p>
@@ -746,7 +707,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white"
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white"
                         data-i18n="footer.hq">
                         Global HQ</h2>
                     <p class="mb-1 text-[13px]">Vala Bleu</p>

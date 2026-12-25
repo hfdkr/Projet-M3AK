@@ -6,6 +6,7 @@
     <script src="/js/theme.js"></script>
     <script src="/js/translations.js"></script>
     <script src="/js/i18n.js"></script>
+    <script src="/js/prototype.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,7 +95,7 @@
             @apply w-[28px] h-[28px] rounded-full bg-blue-600 flex items-center justify-center shrink-0;
         }
         .signup-status-label{
-            @apply font-jakarta text-[11px] leading-[14px] text-slate-500 dark:text-mist-300;
+            @apply font-jakarta text-xs leading-[14px] text-slate-500 dark:text-mist-300;
         }
         .signup-status-value{
             @apply font-jakarta font-bold text-[13px] leading-[18px] text-green-900 dark:text-accent-400;
@@ -207,24 +208,23 @@
             </div>
 
             <div class="signup-visual">
-                <img class="signup-visual-img" src="/assets/images/pages/auth/digitale-identity.png" alt="Digital ID preview" data-i18n-alt="auth.signup.previewAlt">
+                <img class="signup-visual-img" src="/assets/images/ui/img-section.png" alt="Digital ID preview" data-i18n-alt="auth.signup.previewAlt">
 
                 <div class="signup-status-badge">
                     <div class="signup-status-icon">
                         <img src="/assets/images/pages/auth/secure-status.png" alt="icon-secure-status" class="icon-5" />
                     </div>
                     <div>
-                        <p class="signup-status-label" data-i18n="auth.signup.securityStatus">Security Status</p>
-                        <p class="signup-status-value" data-i18n="auth.signup.advancedProtection">Advanced Protection</p>
+                        <p class="signup-status-label" data-i18n="auth.signup.securityStatus">Project</p>
+                        <p class="signup-status-value" data-i18n="auth.signup.advancedProtection">Student prototype</p>
                     </div>
                 </div>
             </div>
 
             <div class="signup-heading">
-                <h2 class="signup-heading-title" data-i18n="auth.signup.heroTitle">Secure Your Digital Identity</h2>
+                <h2 class="signup-heading-title" data-i18n="auth.signup.heroTitle">Create your M3ak account</h2>
                 <p class="signup-heading-desc" data-i18n="auth.signup.heroText">
-                    Join thousands of Moroccan citizens accessing government services
-                    with ease, speed, and industry-leading biometric security.
+                    Create an account to try the M3ak prototype.
                 </p>
             </div>
         </section>
@@ -267,7 +267,7 @@
 
                 <div class="signup-header">
                     <h1 class="signup-header-title" data-i18n="auth.signup.title">Create Account</h1>
-                    <p class="signup-header-desc" data-i18n="auth.signup.subtitle">Start your journey into the Moroccan digital ecosystem.</p>
+                    <p class="signup-header-desc" data-i18n="auth.signup.subtitle">It takes one minute. Use sample information.</p>
                 </div>
 
                 <form class="signup-form">
@@ -326,11 +326,10 @@
                 <div class="signup-footer">
                     <span class="signup-secure-pill" data-i18n="auth.signup.encrypted">
                         <img src="/assets/images/pages/auth/sigr-icon.png" alt="icon-signature" class="w-4 h-4 object-contain" />
-                        Secure &amp; 256-bit AES Encrypted
+                        Student prototype: do not use real ID data
                     </span>
                     <p class="signup-terms" data-i18n="auth.signup.terms">
-                        By creating an account, you agree to our Terms of Service and Privacy Policy.
-                        © 2026 Kingdom of Morocco Digital Services.
+                        M3ak is a student project, not an official government service.
                     </p>
                 </div>
 
@@ -347,7 +346,7 @@
             <div class="flex flex-col items-center gap-2 text-center md:flex-row md:justify-between md:gap-6 md:border-b md:border-black/10 md:pb-5 md:text-start md:dark:border-white/10">
                 <p class="text-base font-extrabold tracking-tight text-[#0B6B45] dark:text-[#2ED573] md:text-lg" data-i18n="brand.name">M3ak Morocco</p>
 
-                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
+                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.privacy">Privacy Policy</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.terms">Terms of Service</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.legal">Legal Notice</a>
@@ -355,11 +354,11 @@
                     <a href="/pages/app/support.html" class="font-semibold text-[#0B6B45] transition-colors hover:underline dark:text-[#2ED573]" data-i18n="footer.helpCenter">Help Center</a>
                 </nav>
 
-                <p class="hidden text-[11px] text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
+                <p class="hidden text-xs text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
             </div>
 
             <!-- Compact info — phones only -->
-            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-[11px] dark:border-white/10 md:hidden">
+            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-xs dark:border-white/10 md:hidden">
                 <p class="flex items-center justify-center gap-1.5" data-i18n="footer.address">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
                     Vala Bleu · Agadir, Morocco
@@ -378,14 +377,14 @@
                         +212 5 22 XX XX XX
                     </a>
                 </p>
-                <p class="pt-1 text-[10px] text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
+                <p class="pt-1 text-xs text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
             </div>
 
             <!-- Full columns — tablet and up -->
             <div class="mt-8 hidden gap-8 md:grid md:grid-cols-3">
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
                     <p class="mb-1 flex items-center gap-2 text-[13px]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
                         <a href="mailto:support@m3ak.ma" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]">support@m3ak.ma</a>
@@ -397,7 +396,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
                     <p class="mb-1 text-[13px]" data-i18n="footer.weekdays">Monday - Friday: 8am - 8pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.saturday">Saturday: 10am - 4pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.sunday">Sunday: Closed</p>
@@ -405,7 +404,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
                     <p class="mb-1 text-[13px]">Vala Bleu</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.agadir">Agadir</p>
                     <p class="text-[13px]" data-i18n="footer.morocco">Morocco</p>

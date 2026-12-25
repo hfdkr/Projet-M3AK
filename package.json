@@ -1,0 +1,13 @@
+{
+  "name": "m3ak-morocco",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "offline": "node server.js --offline"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "express": "^5.3.0"
+  }
+}

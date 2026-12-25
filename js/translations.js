@@ -21,15 +21,15 @@ window.M3akTranslations = {
             showPassword: "Show password",
             hidePassword: "Hide password",
             next: "Next",
-            opening: "Opening {name}…"
+            opening: "Demo: “{name}” is not available in the prototype."
         },
 
         registry: {
-            toast: { track: "Checking the status of your pending requests…" }
+            toast: { track: "Demo: this step is not available in the prototype." }
         },
 
         interior: {
-            toast: { appointment: "Loading available appointment slots…" }
+            toast: { appointment: "Demo: this step is not available in the prototype." }
         },
 
         footer: {
@@ -71,11 +71,11 @@ window.M3akTranslations = {
                 swapped: "Start and destination swapped",
                 noDestination: "Enter a destination to see routes",
                 searching: "Searching {mode} routes to {dest}",
-                tracking: "Tracking Line L12 in real time",
+                tracking: "Demo: this step is not available in the prototype.",
                 noGeolocation: "Geolocation isn't supported on this device",
                 locationUnavailable: "Location unavailable — showing {city}",
-                passAdded: "Fast Pass added to your basket — 30 MAD",
-                ticket: "Opening ticket purchase"
+                passAdded: "Demo: nothing is bought.",
+                ticket: "Demo: this step is not available in the prototype."
             },
             route: {
                 mapTitle: "Google Maps",
@@ -100,6 +100,12 @@ window.M3akTranslations = {
         },
 
         assistant: {
+            chat: {
+                welcome: "Hello! I can help you find the right page in M3ak.",
+                thinking: "Thinking…",
+                failed: "The assistant is not available right now.",
+                retry: "Try again"
+            },
             you: "You",
             ai: "AI",
             unavailable: "AI assistance is currently unavailable. Please use the options below to view your details.",
@@ -124,17 +130,17 @@ window.M3akTranslations = {
 
         support: {
             toast: {
-                chat: "Connecting you to a support agent…",
+                chat: "Demo: this step is not available in the prototype.",
                 ai: "Launching AI Assistant…",
-                ticket: "Ticket submitted — we'll respond within 2–4 hours"
+                ticket: "Demo: your ticket was not sent."
             }
         },
 
         finance: {
             toast: {
-                pay: "Secure payment of {amount} — redirecting to Bank Al-Maghrib…",
-                download: "Downloading: {name} (certified PDF)",
-                history: "Opening full TGR transaction history…"
+                pay: "Demo: no real payment is made ({amount}).",
+                download: "Demo: “{name}” is not available in the prototype.",
+                history: "Demo: this step is not available in the prototype."
             }
         },
 
@@ -146,9 +152,9 @@ window.M3akTranslations = {
 
         payments: {
             toast: {
-                opening: "Opening {name}…",
-                topUp: "Opening top-up options for your M3ak Pay wallet",
-                history: "Opening your full payment history"
+                opening: "Demo: “{name}” is not available in the prototype.",
+                topUp: "Demo: this step is not available in the prototype.",
+                history: "Demo: this step is not available in the prototype."
             }
         },
 
@@ -177,7 +183,7 @@ window.M3akTranslations = {
         emergency: {
             sos: {
                 holding: "Keep holding… {sec}s",
-                sent: "Alert sent"
+                sent: "Demo: no alert was sent"
             },
             map: {
                 layers: {
@@ -210,8 +216,8 @@ window.M3akTranslations = {
                 defaultRole: "Contact"
             },
             toast: {
-                keep: "Alert stays active — responders can track your location",
-                cancelled: "Alert cancelled",
+                keep: "Demo: no alert was sent",
+                cancelled: "Demo: no alert was sent",
                 contactAdded: "Contact added to your alert list"
             }
         }
@@ -227,7 +233,7 @@ window.M3akTranslations = {
             short: "معاك",
             logoAlt: "شعار معاك المغرب",
             portal: "بوابة خدمات المواطن",
-            kingdom: "المملكة المغربية",
+            kingdom: "نموذج طلابي · بيانات تجريبية",
             digitalIdentity: "الهوية الرقمية معاك"
         },
 
@@ -257,7 +263,7 @@ window.M3akTranslations = {
             hidePassword: "إخفاء كلمة المرور",
             backToHome: "العودة إلى الرئيسية",
             select: "اختر…",
-            opening: "جارٍ فتح {name}…",
+            opening: "عرض تجريبي: «{name}» غير متاح في هذا النموذج.",
             mad: "درهم"
         },
 
@@ -348,7 +354,7 @@ window.M3akTranslations = {
             searchPlaceholder: "ابحث عن الشواهد والسجلات...",
             empty: "لا توجد خدمات تطابق بحثك.",
             ctaTitle: "تحتاجها بسرعة؟",
-            ctaText: "تكون معظم الشواهد جاهزة للاستلام خلال 48 ساعة من تقديم طلبك.",
+            ctaText: "اطلع على مرحلة معالجة طلبك.",
             ctaBtn: "تتبُّع طلبي",
             cards: {
                 birth: "عقد الازدياد",
@@ -368,7 +374,7 @@ window.M3akTranslations = {
                 archive: "أرشيف الحالة المدنية",
                 archiveText: "ابحث في الأرشيف التاريخي للحالة المدنية والسجلات القديمة."
             },
-            toast: { track: "جارٍ التحقق من حالة طلباتك قيد المعالجة…" }
+            toast: { track: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج." }
         },
 
         interior: {
@@ -395,14 +401,14 @@ window.M3akTranslations = {
                 civilProtection: "الوقاية المدنية",
                 civilProtectionText: "معاينات السلامة من الحرائق وطلبات خدمات الوقاية المدنية."
             },
-            toast: { appointment: "جارٍ تحميل المواعيد المتاحة…" }
+            toast: { appointment: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج." }
         },
 
         housing: {
             pageTitle: "خدمات السكن والعقار — معاك المغرب",
             title: "خدمات السكن والعقار",
-            subtitle: "استفد من برامج الدعم الحكومي للسكن، والرسوم العقارية، وخدمات التعمير في جميع أنحاء المغرب.",
-            verified: "مزوِّد رسمي للخدمة العمومية • موثَّق من العمران والوكالة الوطنية للمحافظة العقارية",
+            subtitle: "ابحث عن دعم السكن ووثائق الملكية وإجراءات الكراء.",
+            verified: "نموذج طلابي · بيانات تجريبية",
             filters: {
                 all: "جميع الخدمات",
                 aid: "دعم السكن (الدعم المباشر)",
@@ -419,7 +425,7 @@ window.M3akTranslations = {
             muhafadatiText: "احمِ عقارك بإشعارات فورية عبر الرسائل القصيرة أو البريد الإلكتروني عند أي معاملة على الرسم العقاري أو تقييد رهن أو تعديل مساحي.",
             manageDeeds: "تدبير الرسوم العقارية",
             essentialTitle: "الخدمات الأساسية للعقار والسكن",
-            essentialSub: "إجراءات رسمية معتمدة من الوزارات والجماعات المغربية",
+            essentialSub: "إجراءات السكن الأكثر طلباً",
             seeAll: "عرض الكل (18)",
             empty: "لا توجد خدمات تطابق هذا التصنيف.",
             cards: {
@@ -470,18 +476,18 @@ window.M3akTranslations = {
             pageTitle: "الرئيسية — معاك المغرب",
             primaryNav: "القائمة الرئيسية",
             primaryNavMobile: "القائمة الرئيسية للهاتف",
-            about: "حول المنصة",
+            about: "فضائي",
             features: "المزايا",
             services: "الخدمات",
             help: "المساعدة",
             myProfile: "ملفي الشخصي",
             myDocuments: "وثائقي",
             settings: "الإعدادات",
-            badge: "جديد: دمج الهوية الرقمية",
-            heroTitle: "بوابتك إلى",
-            heroAccent: "المغرب الرقمي.",
-            heroText: "استفد من الخدمات الحكومية، ودبِّر أداءاتك، وابقَ على تواصل مع مجتمعك عبر تجربة مواطن سلسة ومتميزة مصمَّمة للمستقبل.",
-            howItWorks: "كيف تعمل المنصة",
+            badge: "نموذج طلابي",
+            heroTitle: "ماذا تحتاج",
+            heroAccent: "اليوم؟",
+            heroText: "اختر خدمة، أو اسأل المساعد بالعربية أو الفرنسية أو الإنجليزية.",
+            howItWorks: "اسأل المساعد",
             viewAllServices: "عرض جميع الخدمات",
             trust: "يثق بها ملايين المواطنين في جميع أنحاء المملكة.",
             heroAlt: "المغرب الرقمي",
@@ -493,20 +499,20 @@ window.M3akTranslations = {
                 uptime: "موثوقية التشغيل",
                 support: "دعم متخصص"
             },
-            superTitle: "كل ما تحتاجه في تطبيق واحد شامل",
-            superText: "وحَّدنا تجربة المواطن بجمع الخدمات المتفرقة في منظومة واحدة عالية الأداء.",
-            idTitle: "هوية رقمية آمنة",
-            idText: "يضمن معيار الهوية المغربية حماية بياناتك بأحدث تقنيات التشفير والتحقق البيومتري.",
-            learnSecurity: "تعرَّف على الأمان",
-            payTitle: "أداءات فورية",
-            payText: "أدِّ فواتير الخدمات والضرائب والرسوم الدراسية في أقل من 10 ثوانٍ مع M3ak Pay.",
-            transportTitle: "نقل ذكي",
-            transportText: "تتبُّع آني لقطارات ONCF وحافلات CTM والحافلات الحضرية في كل المدن الكبرى.",
-            healthTitle: "صحة مندمجة",
-            healthText: "زامِن ملفك الطبي مع AMO/CNOPS واحجز مواعيدك فوراً لدى مقدِّمي الخدمات الصحية الوطنيين.",
+            superTitle: "ما يمكنك فعله مع معاك",
+            superText: "أربعة أمثلة للبداية.",
+            idTitle: "ملفك الشخصي ووثائقك",
+            idText: "اطلع على معلوماتك وبطاقتك وطلباتك في «فضائي».",
+            learnSecurity: "افتح فضائي",
+            payTitle: "الأداءات",
+            payText: "اطلع على فواتيرك وأداءاتك السابقة في صفحة واحدة.",
+            transportTitle: "النقل",
+            transportText: "حضّر رحلتك في أكادير بالحافلة أو سيارة الأجرة.",
+            healthTitle: "الصحة",
+            healthText: "ابحث عن طبيب حسب التخصص.",
             exploreHealth: "استكشف بوابة الصحة",
-            servicesTitle: "استكشف الخدمات العمومية",
-            servicesText: "وصول مباشر إلى أكثر من 180 إجراءً إدارياً وخدمة للمواطن.",
+            servicesTitle: "اختر خدمة",
+            servicesText: "اضغط على بطاقة لفتحها.",
             reviewsTitle: "ماذا يقول المواطنون",
             viewReviews: "عرض جميع الآراء",
             fiveStars: "5 من أصل 5 نجوم",
@@ -548,9 +554,9 @@ window.M3akTranslations = {
                 documents: "الوثائق"
             },
             transport: {
-                title: "الحالة المباشرة للنقل العمومي",
+                title: "المواعيد القادمة",
                 viewMap: "عرض الخريطة",
-                live: "مباشر الآن",
+                live: "مثال",
                 tram: "ترامواي T1",
                 tramTowards: "الاتجاه: الحسن الثاني",
                 boraq: "البراق 104",
@@ -578,7 +584,7 @@ window.M3akTranslations = {
             requestsShort: "الطلبات",
             open: "فتح",
             quick: {
-                title: "خدمات سريعة للمواطن",
+                title: "الخدمات الأكثر استعمالاً",
                 civil: "الحالة المدنية",
                 driving: "رخصة السياقة",
                 tax: "الضريبة العقارية",
@@ -669,8 +675,8 @@ window.M3akTranslations = {
                 following: "جارٍ تتبُّع موقعك",
                 stopFollowing: "تم إيقاف تتبُّع موقعك",
                 apptAdded: "تمت إضافة الموعد إلى جدولك",
-                newRequest: "جارٍ فتح استمارة طلب خدمة جديدة",
-                comingSoon: "{name} — قريباً",
+                newRequest: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                comingSoon: "عرض تجريبي: «{name}» غير متاح في هذا النموذج.",
                 saved: "تم حفظ المعلومات الشخصية"
             }
         },
@@ -680,9 +686,9 @@ window.M3akTranslations = {
             topSearchLabel: "ابحث في الخدمات أو الملفات أو السجلات",
             topSearchPlaceholder: "ابحث في الخدمات أو الملفات أو السجلات…",
             breadcrumb: "التشغيل العمومي والمباريات",
-            breadcrumbHere: "البوابة الوطنية للتوظيف",
+            breadcrumbHere: "عروض العمل",
             title: "بوابة التشغيل والتوظيف",
-            subtitle: "استفد من مباريات الوظيفة العمومية المغربية وفرص القطاع الخاص الموثَّقة بهويتك الرقمية المصادق عليها CNIE.",
+            subtitle: "ابحث عن عمل، وقارن بين العروض، وتابع ترشيحاتك. العروض المعروضة أمثلة فقط.",
             digitalCv: "سيرة ذاتية رقمية مصادق عليها",
             jobAlert: "إنشاء تنبيه وظيفي",
             keywordLabel: "المسمى الوظيفي أو كلمة مفتاحية",
@@ -740,7 +746,7 @@ window.M3akTranslations = {
                 cnss: "مصرَّح به في CNSS",
                 explore: "استكشف العروض المعتمدة"
             },
-            latest: "أحدث الفرص الموثَّقة",
+            latest: "عروض العمل",
             matchCount: " منصباً يطابق بحثك",
             sortBy: "ترتيب حسب",
             sort: {
@@ -868,31 +874,31 @@ window.M3akTranslations = {
                 law: "القانون الإداري والدستور المغربي"
             },
             toast: {
-                opening: "جارٍ فتح — {name}…",
-                apply: "تم إطلاق ترشيح آمن لـ«{title}» — جارٍ التحقق عبر البطاقة الوطنية…",
+                opening: "عرض تجريبي: «{name}» غير متاح في هذا النموذج.",
+                apply: "عرض تجريبي: لا يتم إرسال أي ترشيح لـ «{title}».",
                 saved: "تمت إضافة «{title}» إلى مفضلتك",
                 matches: "{n} منصباً يطابق بحثك",
                 filtering: "التصفية حسب {name}",
-                cv: "جارٍ إنشاء سيرتك الذاتية الرقمية المصادق عليها…",
-                alert: "تم إنشاء التنبيه — سنُعلمك بالعروض المطابقة",
+                cv: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                alert: "عرض تجريبي: لا يتم إنشاء أي تنبيه.",
                 sector: "عرض قطاع {name}",
-                history: "جارٍ فتح السجل الكامل لترشيحاتك…",
-                qr: "جارٍ إنشاء رمز QR آمن للتحقق…",
-                concours: "جارٍ فتح ترشيحك في المباراة الوطنية الموحَّدة…",
-                referentiel: "جارٍ فتح الدليل المرجعي لمناصب المباراة…",
-                accelerator: "جارٍ فتح عروض القطاع الخاص المعتمدة…",
-                more: "تعرَّف أكثر على مسرِّع التشغيل…"
+                history: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                qr: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                concours: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                referentiel: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                accelerator: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                more: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج."
             }
         },
 
         education: {
             pageTitle: "التعليم — معاك المغرب",
             ministry: "وزارة التربية الوطنية والتعليم الأولي والرياضة · MESRSI",
-            portalBadge: "البوابة الوطنية الموحَّدة مسار ومنحتي",
+            portalBadge: "أمثلة لملفات التلاميذ",
             legalRef: "المرجع القانوني: الظهير رقم 1-20-80 (القانون 43-20)",
             citizenSpace: "فضاء المواطن · التعليم الوطني والعالي",
             title: "خدمات التعليم والتعليم العالي",
-            subtitle: "بوابة موحَّدة للتسجيل المدرسي الوطني، وتتبُّع التلاميذ عبر مسار، والتسجيل القبلي بالجامعات، والمنح (منحتي)، والشهادات المصادق عليها من بريد المغرب.",
+            subtitle: "التسجيل المدرسي والنقط والمنح والشهادات في مكان واحد.",
             bacCert: "شهادة البكالوريا",
             newDossier: "ملف جديد",
             session: "دورة 2026/2027 · مفتوحة",
@@ -945,7 +951,7 @@ window.M3akTranslations = {
                 sync: "مزامنة الأجندة الحكومية"
             },
             servicesTitle: "أهم الخدمات الإدارية للتعليم",
-            servicesSub: "بوابات حكومية رسمية مترابطة عبر الإطار الوطني للهوية الرقمية.",
+            servicesSub: "اختر الخدمة التي تحتاجها",
             cnieRequired: "يتطلب المصادقة بالبطاقة الوطنية",
             services: {
                 enrollment: "التسجيل المدرسي (مسار)",
@@ -985,25 +991,25 @@ window.M3akTranslations = {
                 r3Status: "في انتظار نقط الأسدس الثاني للبكالوريا",
                 editWishes: "تعديل الرغبات"
             },
-            disclaimer: "بوابة تُسيَّر تحت الإشراف المشترك للدولة المغربية، ومطابقة للقانون رقم 09-08 المتعلق بحماية المعطيات الشخصية (CNDP) والقانون رقم 43-20 المتعلق بخدمات الثقة بشأن المعاملات الإلكترونية.",
+            disclaimer: "نموذج طلابي. هذه الصفحة غير تابعة للدولة المغربية والملفات المعروضة أمثلة فقط.",
             cndpRef: "مرجع CNDP: A-S-102/2023",
             assistance: "المساعدة المخصَّصة 0800",
             actions: {
-                bac: "جارٍ إعداد شهادة البكالوريا…",
-                newDossier: "جارٍ إنشاء ملف جديد…",
-                eligibility: "جارٍ فتح شروط الأهلية…",
-                minhaty: "جارٍ فتح طلب منحتي…",
-                transcripts: "جارٍ فتح كشوف النقط والنتائج…",
-                dossier: "جارٍ فتح ملف التلميذ…",
-                sync: "جارٍ مزامنة أجندتك الحكومية…",
-                enrollment: "جارٍ فتح التسجيل المدرسي (مسار)…",
-                equivalence: "جارٍ فتح المعادلة والشهادات…",
-                university: "جارٍ فتح التسجيل القبلي بالجامعات…",
-                vocational: "جارٍ فتح التكوين المهني (OFPPT)…",
-                consult: "جارٍ فتح الملف MHT-2027-89412…",
-                qr: "جارٍ تحميل شهادة QR للملف EQV-2026-55021…",
-                wishes: "جارٍ تعديل الرغبات للملف TWJ-2027-01039…",
-                assistance: "جارٍ توصيلك بالمساعدة المخصَّصة…"
+                bac: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                newDossier: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                eligibility: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                minhaty: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                transcripts: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                dossier: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                sync: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                enrollment: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                equivalence: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                university: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                vocational: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                consult: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                qr: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                wishes: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                assistance: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج."
             }
         },
 
@@ -1021,7 +1027,7 @@ window.M3akTranslations = {
             findRoutes: "ابحث عن المسارات",
             chips: { home: "المنزل", office: "المكتب", marina: "مارينا مول" },
             liveTracking: "التتبُّع المباشر",
-            liveTrackingSub: "المسارات النشطة في منطقتك",
+            liveTrackingSub: "أمثلة لمدينة أكادير",
             fastPass: "بطاقة التنقل السريع",
             fastPassSub: "تنقُّل غير محدود لمدة 24 ساعة",
             buyNow: "اشترِ الآن",
@@ -1051,11 +1057,11 @@ window.M3akTranslations = {
                 swapped: "تم تبديل نقطة الانطلاق والوجهة",
                 noDestination: "أدخل وجهة لعرض المسارات",
                 searching: "جارٍ البحث عن مسارات {mode} نحو {dest}",
-                tracking: "جارٍ تتبُّع الخط L12 مباشرة",
+                tracking: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
                 noGeolocation: "تحديد الموقع غير مدعوم على هذا الجهاز",
                 locationUnavailable: "الموقع غير متاح — عرض {city}",
-                passAdded: "تمت إضافة بطاقة التنقل السريع إلى سلتك — 30 درهم",
-                ticket: "جارٍ فتح شراء التذاكر"
+                passAdded: "عرض تجريبي: لا يتم شراء أي شيء.",
+                ticket: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج."
             },
             route: {
                 mapTitle: "خرائط Google",
@@ -1080,9 +1086,22 @@ window.M3akTranslations = {
         },
 
         assistant: {
+            chat: {
+                welcome: "مرحباً! يمكنني مساعدتك في إيجاد الصفحة المناسبة في معاك.",
+                thinking: "جارٍ التفكير…",
+                failed: "المساعد غير متاح حالياً.",
+                retry: "أعد المحاولة",
+                try: "جرّب أحد هذه الأسئلة:",
+                ask1: "كيف أذهب إلى مراكش بالقطار؟",
+                ask2: "أين أجد معاملاتي؟",
+                ask3: "بمن أتصل في حالة الطوارئ؟",
+                label: "سؤالك",
+                warning: "قد يخطئ المساعد. لا تكتب أبداً رقم بطاقتك الوطنية أو كلمة مرور.",
+                new: "محادثة جديدة"
+            },
             pageTitle: "المساعد الذكي — معاك المغرب",
-            title: "المساعد الصوتي الذكي",
-            subtitle: "تحدَّث بشكل طبيعي مع معاك لتدبير هويتك الرقمية وخدماتك.",
+            title: "كيف يمكنني مساعدتك؟",
+            subtitle: "اكتب سؤالك بالعربية أو الفرنسية أو الإنجليزية.",
             chips: {
                 profile: "افتح ملفي الشخصي",
                 identity: "حالة الهوية الرقمية",
@@ -1098,7 +1117,7 @@ window.M3akTranslations = {
             },
             transcript: "النص المباشر لمحادثة معاك",
             reset: "إعادة تعيين",
-            placeholder: "اكتب رسالة أو تحدَّث…",
+            placeholder: "اكتب سؤالك…",
             speak: "تحدَّث",
             send: "إرسال",
             spokenLanguages: "اللغات المنطوقة",
@@ -1136,11 +1155,11 @@ window.M3akTranslations = {
             searchPlaceholder: "ابحث عن مساعدة...",
             heroAlt: "فريق دعم معاك يساعد المواطنين",
             heroTitle: "كيف يمكننا مساعدتك اليوم؟",
-            heroText: "دعم معاك متاح للتحقق من الهوية ومشاكل الحساب والمساعدة التقنية. أمنك الرقمي أولويتنا القصوى.",
+            heroText: "ابحث عن جواب، أو اسأل المساعد.",
             liveChat: "الدردشة المباشرة",
             liveChatText: "تحدَّث فوراً مع أخصائي دعم.",
             startChat: "ابدأ الدردشة المباشرة",
-            aiText: "تحدَّث إلى المساعد الصوتي الذكي لمعاك للحصول على مساعدة فورية.",
+            aiText: "اطرح سؤالك بالعربية أو الفرنسية أو الإنجليزية.",
             openAi: "افتح المساعد الذكي",
             createAccount: "أنشئ حساباً لاستخدامه",
             ticketTitle: "تقديم تذكرة",
@@ -1173,16 +1192,16 @@ window.M3akTranslations = {
                 a1: "التحقق بسيط. انتقل إلى «الهوية» في إعدادات حسابك، ثم اتبع الخطوات الموجَّهة لمسح بطاقتك CNIE وتأكيد بياناتك البيومترية.",
                 q2: "ماذا يحدث إذا أضعت هاتفي؟",
                 a2: "يمكنك استرجاع حسابك باستعمال بريدك الإلكتروني المسجَّل. من صفحة تسجيل الدخول، اختر «نسيت كلمة المرور؟» واتبع خطوات إعادة التعيين لاستعادة الوصول.",
-                q3: "هل بياناتي البيومترية آمنة؟",
-                a3: "نعم. جميع البيانات البيومترية مشفَّرة من طرف إلى طرف ومخزَّنة وفق معايير حماية المعطيات الشخصية في المملكة المغربية، ولا تُشارَك أبداً مع أطراف ثالثة."
+                q3: "هل بياناتي حقيقية أو تتم مشاركتها؟",
+                a3: "معاك نموذج طلابي. يبقى ملفك الشخصي في هذا المتصفح. لا تُدخل رقم بطاقة وطنية حقيقياً أو كلمة مرور تستعملها في مكان آخر أو بطاقة بنكية."
             },
             stillTitle: "ما زلت تحتاج إلى مساعدة؟",
             stillText: "فريق الدعم المتميز لدينا مستعد لمساعدتك الآن.",
             stillAlt: "نوفو، مرشد الدعم في معاك",
             toast: {
-                chat: "جارٍ توصيلك بأحد أعوان الدعم…",
+                chat: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
                 ai: "جارٍ تشغيل المساعد الذكي…",
-                ticket: "تم إرسال التذكرة — سنرد خلال 2 إلى 4 ساعات"
+                ticket: "عرض تجريبي: لم يتم إرسال طلبك."
             }
         },
 
@@ -1216,12 +1235,12 @@ window.M3akTranslations = {
             housingTaxPaid: "رسم السكن (TH) مؤدّى",
             fiscalYear: "السنة المالية 2026/27",
             receipt: "الإيصال ↓",
-            latest: "آخر المعاملات المصادَق عليها من الخزينة العامة",
+            latest: "آخر الأداءات (أمثلة)",
             viewHistory: "عرض السجل ←",
             downloadReceipt: "تحميل الإيصال",
             downloadNotice: "تحميل الإشعار",
-            legal1: "✓ مطابق للقانون 43-20 • توقيع إلكتروني مؤهَّل للدولة المغربية",
-            legal2: "المملكة المغربية • الخزينة العامة للمملكة • المديرية العامة للضرائب",
+            legal1: "لا يتم هنا أي أداء أو توقيع حقيقي.",
+            legal2: "نموذج طلابي · بيانات تجريبية",
             rows: {
                 businessTax: "المديرية العامة للضرائب (DGI) • الرسم المهني",
                 businessTaxMeta: "15 أكتوبر 2026 • المرجع: 2026-TX-984128 • مختوم من الخزينة العامة",
@@ -1245,9 +1264,9 @@ window.M3akTranslations = {
                 asd: "إشعار إيداع الدعم الاجتماعي المباشر"
             },
             toast: {
-                pay: "أداء آمن لمبلغ {amount} — جارٍ التوجيه إلى بنك المغرب…",
-                download: "جارٍ التحميل: {name} (PDF مصادَق عليه)",
-                history: "جارٍ فتح السجل الكامل لمعاملات الخزينة العامة…"
+                pay: "عرض تجريبي: لا يتم أي أداء حقيقي ({amount}).",
+                download: "عرض تجريبي: «{name}» غير متاح في هذا النموذج.",
+                history: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج."
             }
         },
 
@@ -1287,17 +1306,17 @@ window.M3akTranslations = {
                 subscriptionsText: "دبِّر اشتراكاتك الدورية في النقل العمومي والخدمات."
             },
             toast: {
-                opening: "جارٍ فتح {name}…",
-                topUp: "جارٍ فتح خيارات شحن محفظة M3ak Pay",
-                history: "جارٍ فتح سجل أداءاتك الكامل"
+                opening: "عرض تجريبي: «{name}» غير متاح في هذا النموذج.",
+                topUp: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج.",
+                history: "عرض تجريبي: هذه الخطوة غير متاحة في هذا النموذج."
             }
         },
 
         health: {
             pageTitle: "ابحث عن طبيبك المختص — معاك المغرب",
             title: "ابحث عن طبيبك المختص",
-            subtitle: "استفد فوراً من خدمات صحية عالية الجودة في جميع أنحاء المغرب.",
-            official: "مزوِّد رسمي للخدمة العمومية",
+            subtitle: "ابحث عن طبيب حسب التخصص. الأطباء المعروضون هنا أمثلة فقط.",
+            official: "نموذج طلابي · بيانات تجريبية",
             searchPlaceholder: "ابحث عن أطباء أو تخصصات أو مصحات...",
             allDoctors: "جميع الأطباء",
             cardiology: "أمراض القلب",
@@ -1340,10 +1359,10 @@ window.M3akTranslations = {
             education: "التعليم",
             healthcare: "الصحة",
             payments: "الأداءات",
-            finance: "المالية",
-            emergencySupport: "دعم الطوارئ",
+            finance: "الضرائب",
+            emergencySupport: "الطوارئ",
             helpCenter: "مركز المساعدة",
-            aiAssistant: "المساعد الذكي",
+            aiAssistant: "اسأل المساعد",
             logout: "تسجيل الخروج",
             registry: "الحالة المدنية",
             interior: "الداخلية"
@@ -1374,12 +1393,12 @@ window.M3akTranslations = {
         landing: {
             pageTitle: "معاك المغرب",
             cardAlt: "بطاقة الهوية الرقمية",
-            status: "الحالة",
-            secured: "مؤمَّنة",
-            statusSecured: "الحالة: مؤمَّنة",
-            heroTitle: "هويتك الرقمية",
-            heroHighlight: "الموحَّدة",
-            heroText: "ادخل بأمان إلى جميع الخدمات الحكومية عبر ملف مواطن واحد محمي ببصمتك الحيوية. مصمَّم لتجربة مغربية عصرية.",
+            status: "مشروع",
+            secured: "نموذج تجريبي",
+            statusSecured: "نموذج طلابي",
+            heroTitle: "الخدمات العمومية المغربية",
+            heroHighlight: "في مكان واحد",
+            heroText: "ابحث عن الخدمة المناسبة، وتابع طلباتك، واسأل المساعد بالعربية أو الفرنسية أو الإنجليزية.",
             getStarted: "ابدأ الآن",
             haveAccount: "لديك حساب بالفعل؟",
             logIn: "تسجيل الدخول",
@@ -1387,15 +1406,15 @@ window.M3akTranslations = {
             encryption: "معيار التشفير",
             trouble: "تواجه مشكلة؟",
             chatSupport: "تحدث مع الدعم",
-            whyTitle: "لماذا تختار معاك؟",
-            securityTitle: "أعلى مستويات الأمان",
-            securityText: "تشفير بيومتري بمعايير حكومية يُبقي هويتك محمية في كل وقت.",
-            securityTextAlt: "تشفير بيومتري بمعايير حكومية يضمن أن تبقى هويتك ملكك وحدك.",
-            accessTitle: "وصول فوري",
-            accessText: "وداعاً للطوابير. ادخل إلى جميع البوابات الحكومية المغربية فوراً بتسجيل دخول واحد.",
-            cloudTitle: "سحابة موحَّدة",
-            cloudText: "وثائقك متزامنة دائماً وجاهزة أينما احتجت لإثبات وضعيتك.",
-            cloudTextAlt: "وثائقك متزامنة دائماً وجاهزة كلما احتجت لإثبات وضعيتك.",
+            whyTitle: "كيف يساعدك معاك؟",
+            securityTitle: "وضوح حول بياناتك",
+            securityText: "معاك نموذج طلابي. يبقى ملفك الشخصي في هذا المتصفح.",
+            securityTextAlt: "معاك نموذج طلابي. يبقى ملفك الشخصي في هذا المتصفح.",
+            accessTitle: "سهل الإيجاد",
+            accessText: "النقل والسكن والتشغيل والتعليم والصحة والأداءات في قائمة واحدة بسيطة.",
+            cloudTitle: "سهل المتابعة",
+            cloudText: "اطلع على طلباتك ومواعيدك وأداءاتك في صفحة واحدة.",
+            cloudTextAlt: "اطلع على طلباتك ومواعيدك وأداءاتك في صفحة واحدة.",
             contactTitle: "اتصل بنا",
             emailSupport: "الدعم عبر البريد الإلكتروني"
         },
@@ -1431,19 +1450,19 @@ window.M3akTranslations = {
             signup: {
                 pageTitle: "إنشاء حساب — معاك المغرب",
                 previewAlt: "معاينة الهوية الرقمية",
-                securityStatus: "حالة الأمان",
-                advancedProtection: "حماية متقدمة",
-                heroTitle: "أمِّن هويتك الرقمية",
-                heroText: "انضم إلى آلاف المواطنين المغاربة الذين يصلون إلى الخدمات الحكومية بسهولة وسرعة، مع أمان بيومتري من أعلى المستويات.",
+                securityStatus: "مشروع",
+                advancedProtection: "نموذج طلابي",
+                heroTitle: "أنشئ حسابك في معاك",
+                heroText: "أنشئ حساباً لتجربة نموذج معاك.",
                 secured: "مؤمَّن",
                 title: "إنشاء حساب",
-                subtitle: "ابدأ رحلتك في المنظومة الرقمية المغربية.",
+                subtitle: "يستغرق الأمر دقيقة واحدة. استعمل معلومات تجريبية.",
                 fullName: "الاسم الكامل",
                 fullNamePlaceholder: "محمد الإدريسي",
                 cni: "رقم البطاقة الوطنية (CNI)",
                 creating: "جارٍ إنشاء الحساب...",
-                encrypted: "آمن ومشفَّر بمعيار AES 256-bit",
-                terms: "بإنشائك حساباً، فإنك توافق على شروط الخدمة وسياسة الخصوصية. © 2026 الخدمات الرقمية للمملكة المغربية."
+                encrypted: "نموذج طلابي: لا تستعمل بيانات هوية حقيقية",
+                terms: "معاك مشروع طلابي وليس خدمة حكومية رسمية."
             },
             forgot: {
                 pageTitle: "نسيت كلمة المرور | معاك المغرب",
@@ -1481,14 +1500,14 @@ window.M3akTranslations = {
         emergency: {
             pageTitle: "مركز الطوارئ — معاك المغرب",
             title: "مركز الطوارئ",
-            subtitle: "مركز قيادة للمساعدة الفورية والموارد الحيوية.",
+            subtitle: "أرقام الطوارئ، والمساعدة القريبة منك، والخطوات الأولى.",
             countrySuffix: "، المغرب",
             sos: {
                 title: "تحتاج إلى مساعدة طارئة؟",
-                text: "اضغط مطولاً على الزر لمدة 3 ثوانٍ لإرسال تنبيه استغاثة إلى جميع مصالح الطوارئ وجهات الاتصال الرئيسية.",
+                text: "نموذج تجريبي: هذا الزر لا يتصل بأي أحد. في حالة طوارئ حقيقية، اتصل بـ 19 أو 15 أو 177.",
                 idle: "اضغط مطولاً للتفعيل",
                 holding: "واصل الضغط… {sec} ث",
-                sent: "تم إرسال التنبيه"
+                sent: "عرض تجريبي: لم يُرسل أي تنبيه"
             },
             calls: {
                 police: "الشرطة",
@@ -1588,14 +1607,14 @@ window.M3akTranslations = {
                 call19: "اتصل بـ 19",
                 call15: "اتصل بـ 15",
                 call177: "اتصل بـ 177",
-                sosTitle: "تنبيه استغاثة (SOS)",
-                sosText: "تم تفعيل تنبيه الطوارئ الخاص بك. ستتم مشاركة موقعك مع مصالح الطوارئ وجهات الاتصال الرئيسية.",
-                cancelAlert: "إلغاء التنبيه",
-                keepAlert: "إبقاء التنبيه مفعّلاً"
+                sosTitle: "لم يُرسل أي تنبيه",
+                sosText: "هذا نموذج تجريبي. لم يتم الاتصال بأي أحد ولم تتم مشاركة موقعك. إذا كنت بحاجة إلى المساعدة الآن، اتصل بـ: الشرطة 19، الإسعاف 15، الدرك 177.",
+                cancelAlert: "إغلاق",
+                keepAlert: "اتصل بـ 19"
             },
             toast: {
-                keep: "يبقى التنبيه مفعّلاً — يمكن لفرق التدخل تتبّع موقعك",
-                cancelled: "تم إلغاء التنبيه",
+                keep: "عرض تجريبي: لم يُرسل أي تنبيه",
+                cancelled: "عرض تجريبي: لم يُرسل أي تنبيه",
                 contactAdded: "تمت إضافة جهة الاتصال إلى قائمة التنبيه"
             }
         }
@@ -1611,7 +1630,7 @@ window.M3akTranslations = {
             short: "M3ak",
             logoAlt: "Logo M3ak Maroc",
             portal: "Portail des services citoyens",
-            kingdom: "Royaume du Maroc",
+            kingdom: "Prototype étudiant · données d'exemple",
             digitalIdentity: "Identité numérique M3ak"
         },
 
@@ -1641,7 +1660,7 @@ window.M3akTranslations = {
             hidePassword: "Masquer le mot de passe",
             backToHome: "Retour à l'accueil",
             select: "Choisir…",
-            opening: "Ouverture de {name}…",
+            opening: "Démo : « {name} » n'est pas disponible dans le prototype.",
             mad: "DH"
         },
 
@@ -1732,7 +1751,7 @@ window.M3akTranslations = {
             searchPlaceholder: "Rechercher des certificats et registres...",
             empty: "Aucun service ne correspond à votre recherche.",
             ctaTitle: "Besoin d'un document rapidement ?",
-            ctaText: "La plupart des certificats sont prêts à être retirés dans les 48 heures suivant votre demande.",
+            ctaText: "Voyez où en est votre demande.",
             ctaBtn: "Suivre ma demande",
             cards: {
                 birth: "Acte de naissance",
@@ -1752,7 +1771,7 @@ window.M3akTranslations = {
                 archive: "Archives de l'état civil",
                 archiveText: "Consultez les archives historiques de l'état civil et les anciens registres."
             },
-            toast: { track: "Vérification du statut de vos demandes en cours…" }
+            toast: { track: "Démo : cette étape n'est pas disponible dans le prototype." }
         },
 
         interior: {
@@ -1779,14 +1798,14 @@ window.M3akTranslations = {
                 civilProtection: "Protection civile",
                 civilProtectionText: "Inspections de sécurité incendie et demandes de services de protection civile."
             },
-            toast: { appointment: "Chargement des créneaux de rendez-vous disponibles…" }
+            toast: { appointment: "Démo : cette étape n'est pas disponible dans le prototype." }
         },
 
         housing: {
             pageTitle: "Logement et immobilier — M3ak Maroc",
             title: "Logement et immobilier",
-            subtitle: "Accédez aux programmes d'aide au logement, aux titres fonciers et aux services d'urbanisme partout au Maroc.",
-            verified: "Prestataire officiel du service public • Vérifié par Al Omrane et l'ANCFCC",
+            subtitle: "Trouvez les aides au logement, les documents de propriété et les démarches de location.",
+            verified: "Prototype étudiant · données d'exemple",
             filters: {
                 all: "Tous les services",
                 aid: "Aide au logement (aide directe)",
@@ -1803,7 +1822,7 @@ window.M3akTranslations = {
             muhafadatiText: "Protégez votre bien grâce à des alertes instantanées par SMS ou e-mail pour toute opération sur votre titre foncier, inscription d'hypothèque ou modification cadastrale.",
             manageDeeds: "Gérer mes titres fonciers",
             essentialTitle: "Services essentiels du logement et de l'immobilier",
-            essentialSub: "Procédures officielles validées par les ministères et les communes du Maroc",
+            essentialSub: "Les démarches de logement les plus courantes",
             seeAll: "Tout voir (18)",
             empty: "Aucun service ne correspond à cette catégorie.",
             cards: {
@@ -1854,18 +1873,18 @@ window.M3akTranslations = {
             pageTitle: "Accueil — M3ak Maroc",
             primaryNav: "Navigation principale",
             primaryNavMobile: "Navigation principale mobile",
-            about: "À propos",
+            about: "Mon Espace",
             features: "Fonctionnalités",
             services: "Services",
             help: "Aide",
             myProfile: "Mon profil",
             myDocuments: "Mes documents",
             settings: "Paramètres",
-            badge: "Nouveau : intégration de l'identité numérique",
-            heroTitle: "Votre porte d'entrée vers",
-            heroAccent: "le Maroc numérique.",
-            heroText: "Accédez aux services publics, gérez vos paiements et restez connecté à votre communauté grâce à une expérience citoyenne fluide et haut de gamme, pensée pour l'avenir.",
-            howItWorks: "Comment ça marche",
+            badge: "Prototype étudiant",
+            heroTitle: "De quoi avez-vous besoin",
+            heroAccent: "aujourd'hui ?",
+            heroText: "Choisissez un service, ou posez votre question à l'assistant en arabe, en français ou en anglais.",
+            howItWorks: "Demander à l'assistant",
             viewAllServices: "Voir tous les services",
             trust: "La confiance de millions de citoyens dans tout le Royaume.",
             heroAlt: "Maroc numérique",
@@ -1877,20 +1896,20 @@ window.M3akTranslations = {
                 uptime: "Disponibilité",
                 support: "Support dédié"
             },
-            superTitle: "Tout ce dont vous avez besoin, dans une seule super-app",
-            superText: "Nous avons unifié l'expérience citoyenne en réunissant des services dispersés dans un seul écosystème performant.",
-            idTitle: "Identité numérique sécurisée",
-            idText: "Le standard d'identité marocain protège vos données grâce à un chiffrement de pointe et à la vérification biométrique.",
-            learnSecurity: "Découvrir la sécurité",
-            payTitle: "Paiements instantanés",
-            payText: "Réglez vos factures, impôts et frais de scolarité en moins de 10 secondes avec M3ak Pay.",
-            transportTitle: "Transport intelligent",
-            transportText: "Suivi en temps réel des trains ONCF, des cars CTM et des bus urbains dans toutes les grandes villes.",
-            healthTitle: "Santé intégrée",
-            healthText: "Synchronisez votre dossier médical avec l'AMO/CNOPS et prenez rendez-vous instantanément auprès des prestataires de santé nationaux.",
+            superTitle: "Ce que vous pouvez faire avec M3ak",
+            superText: "Quatre exemples pour commencer.",
+            idTitle: "Votre profil et vos documents",
+            idText: "Retrouvez vos informations, votre carte et vos demandes dans Mon Espace.",
+            learnSecurity: "Ouvrir Mon Espace",
+            payTitle: "Paiements",
+            payText: "Voyez vos factures et vos anciens paiements sur une seule page.",
+            transportTitle: "Transport",
+            transportText: "Préparez un trajet à Agadir en bus ou en taxi.",
+            healthTitle: "Santé",
+            healthText: "Trouvez un médecin par spécialité.",
             exploreHealth: "Explorer le portail santé",
-            servicesTitle: "Explorer les services publics",
-            servicesText: "Accès direct à plus de 180 démarches administratives et services citoyens.",
+            servicesTitle: "Choisissez un service",
+            servicesText: "Cliquez sur une carte pour l'ouvrir.",
             reviewsTitle: "Ce que disent les citoyens",
             viewReviews: "Voir tous les avis",
             fiveStars: "5 étoiles sur 5",
@@ -1932,9 +1951,9 @@ window.M3akTranslations = {
                 documents: "Documents"
             },
             transport: {
-                title: "Transports publics en direct",
+                title: "Prochains départs",
                 viewMap: "Voir la carte",
-                live: "En direct",
+                live: "Exemple",
                 tram: "Tramway T1",
                 tramTowards: "Direction : Hassan II",
                 boraq: "Al Boraq 104",
@@ -1962,7 +1981,7 @@ window.M3akTranslations = {
             requestsShort: "Demandes",
             open: "Ouvrir",
             quick: {
-                title: "Services citoyens rapides",
+                title: "Services les plus utilisés",
                 civil: "État civil",
                 driving: "Permis de conduire",
                 tax: "Taxe foncière",
@@ -2053,8 +2072,8 @@ window.M3akTranslations = {
                 following: "Suivi de votre position",
                 stopFollowing: "Suivi de votre position arrêté",
                 apptAdded: "Rendez-vous ajouté à votre agenda",
-                newRequest: "Ouverture du formulaire de nouvelle demande",
-                comingSoon: "{name} — bientôt disponible",
+                newRequest: "Démo : cette étape n'est pas disponible dans le prototype.",
+                comingSoon: "Démo : « {name} » n'est pas disponible dans le prototype.",
                 saved: "Informations personnelles enregistrées"
             }
         },
@@ -2064,9 +2083,9 @@ window.M3akTranslations = {
             topSearchLabel: "Rechercher des services, dossiers ou registres",
             topSearchPlaceholder: "Rechercher des services, dossiers ou registres…",
             breadcrumb: "Emploi public et concours",
-            breadcrumbHere: "Portail national de recrutement",
+            breadcrumbHere: "Offres d'emploi",
             title: "Portail de l'emploi et du recrutement",
-            subtitle: "Accédez aux concours de la fonction publique marocaine et aux offres vérifiées du secteur privé grâce à votre identité numérique CNIE certifiée.",
+            subtitle: "Cherchez un emploi, comparez les offres et suivez vos candidatures. Les offres affichées sont des exemples.",
             digitalCv: "CV numérique certifié",
             jobAlert: "Créer une alerte emploi",
             keywordLabel: "Intitulé du poste ou mot-clé",
@@ -2124,7 +2143,7 @@ window.M3akTranslations = {
                 cnss: "Déclaré à la CNSS",
                 explore: "Explorer les offres certifiées"
             },
-            latest: "Dernières opportunités vérifiées",
+            latest: "Offres d'emploi",
             matchCount: " postes correspondent à votre recherche",
             sortBy: "Trier par",
             sort: {
@@ -2252,31 +2271,31 @@ window.M3akTranslations = {
                 law: "Droit administratif et Constitution marocaine"
             },
             toast: {
-                opening: "Ouverture — {name}…",
-                apply: "Candidature sécurisée lancée pour « {title} » — vérification via CNIE…",
+                opening: "Démo : « {name} » n'est pas disponible dans le prototype.",
+                apply: "Démo : aucune candidature n'est envoyée pour « {title} ».",
                 saved: "« {title} » ajouté à vos favoris",
                 matches: "{n} postes correspondent à votre recherche",
                 filtering: "Filtrage par {name}",
-                cv: "Génération de votre CV numérique certifié…",
-                alert: "Alerte créée — nous vous informerons des offres correspondantes",
+                cv: "Démo : cette étape n'est pas disponible dans le prototype.",
+                alert: "Démo : aucune alerte emploi n'est créée.",
                 sector: "Affichage du secteur {name}",
-                history: "Ouverture de l'historique complet de vos candidatures…",
-                qr: "Génération d'un QR code de vérification sécurisé…",
-                concours: "Ouverture de votre candidature au concours national unifié…",
-                referentiel: "Ouverture du référentiel des postes du concours…",
-                accelerator: "Ouverture des offres certifiées du secteur privé…",
-                more: "En savoir plus sur l'accélérateur d'emploi…"
+                history: "Démo : cette étape n'est pas disponible dans le prototype.",
+                qr: "Démo : cette étape n'est pas disponible dans le prototype.",
+                concours: "Démo : cette étape n'est pas disponible dans le prototype.",
+                referentiel: "Démo : cette étape n'est pas disponible dans le prototype.",
+                accelerator: "Démo : cette étape n'est pas disponible dans le prototype.",
+                more: "Démo : cette étape n'est pas disponible dans le prototype."
             }
         },
 
         education: {
             pageTitle: "Éducation — M3ak Maroc",
             ministry: "Ministère de l'Éducation nationale, du Préscolaire et des Sports · MESRSI",
-            portalBadge: "Portail national unifié Massar & Minhaty",
+            portalBadge: "Exemples de dossiers d'élèves",
             legalRef: "Réf. légale : Dahir n° 1-20-80 (loi 43-20)",
             citizenSpace: "Espace citoyen · Éducation nationale et enseignement supérieur",
             title: "Éducation et enseignement supérieur",
-            subtitle: "Un portail unifié pour l'inscription scolaire nationale, le suivi des élèves via Massar, la préinscription universitaire, les bourses (Minhaty) et les certificats authentifiés par Barid Al-Maghrib.",
+            subtitle: "Inscription scolaire, notes, bourses et diplômes au même endroit.",
             bacCert: "Attestation du Bac",
             newDossier: "Nouveau dossier",
             session: "Session 2026/2027 · Ouverte",
@@ -2329,7 +2348,7 @@ window.M3akTranslations = {
                 sync: "Synchroniser l'agenda gouvernemental"
             },
             servicesTitle: "Principaux services administratifs de l'éducation",
-            servicesSub: "Portails gouvernementaux officiels interconnectés via le cadre national d'identité numérique.",
+            servicesSub: "Choisissez le service dont vous avez besoin",
             cnieRequired: "Authentification CNIE requise",
             services: {
                 enrollment: "Inscription scolaire (Massar)",
@@ -2369,25 +2388,25 @@ window.M3akTranslations = {
                 r3Status: "En attente des notes du S2 du Bac",
                 editWishes: "Modifier les vœux"
             },
-            disclaimer: "Portail géré sous la supervision conjointe de l'État marocain, conforme à la loi n° 09-08 relative à la protection des données personnelles (CNDP) et à la loi n° 43-20 relative aux services de confiance pour les transactions électroniques.",
+            disclaimer: "Prototype étudiant. Cette page n'est pas gérée par l'État marocain et les dossiers affichés sont des exemples.",
             cndpRef: "Réf. CNDP : A-S-102/2023",
             assistance: "Assistance dédiée 0800",
             actions: {
-                bac: "Préparation de votre attestation du Bac…",
-                newDossier: "Création d'un nouveau dossier…",
-                eligibility: "Ouverture des critères d'éligibilité…",
-                minhaty: "Ouverture de la demande Minhaty…",
-                transcripts: "Ouverture des relevés et résultats…",
-                dossier: "Ouverture du dossier élève…",
-                sync: "Synchronisation de votre agenda gouvernemental…",
-                enrollment: "Ouverture de l'inscription scolaire (Massar)…",
-                equivalence: "Ouverture de l'équivalence et des diplômes…",
-                university: "Ouverture de la préinscription universitaire…",
-                vocational: "Ouverture de la formation professionnelle (OFPPT)…",
-                consult: "Ouverture du dossier MHT-2027-89412…",
-                qr: "Téléchargement du certificat QR du dossier EQV-2026-55021…",
-                wishes: "Modification des vœux du dossier TWJ-2027-01039…",
-                assistance: "Mise en relation avec l'assistance dédiée…"
+                bac: "Démo : cette étape n'est pas disponible dans le prototype.",
+                newDossier: "Démo : cette étape n'est pas disponible dans le prototype.",
+                eligibility: "Démo : cette étape n'est pas disponible dans le prototype.",
+                minhaty: "Démo : cette étape n'est pas disponible dans le prototype.",
+                transcripts: "Démo : cette étape n'est pas disponible dans le prototype.",
+                dossier: "Démo : cette étape n'est pas disponible dans le prototype.",
+                sync: "Démo : cette étape n'est pas disponible dans le prototype.",
+                enrollment: "Démo : cette étape n'est pas disponible dans le prototype.",
+                equivalence: "Démo : cette étape n'est pas disponible dans le prototype.",
+                university: "Démo : cette étape n'est pas disponible dans le prototype.",
+                vocational: "Démo : cette étape n'est pas disponible dans le prototype.",
+                consult: "Démo : cette étape n'est pas disponible dans le prototype.",
+                qr: "Démo : cette étape n'est pas disponible dans le prototype.",
+                wishes: "Démo : cette étape n'est pas disponible dans le prototype.",
+                assistance: "Démo : cette étape n'est pas disponible dans le prototype."
             }
         },
 
@@ -2405,7 +2424,7 @@ window.M3akTranslations = {
             findRoutes: "Trouver des itinéraires",
             chips: { home: "Domicile", office: "Bureau", marina: "Marina Mall" },
             liveTracking: "Suivi en direct",
-            liveTrackingSub: "Lignes actives dans votre zone",
+            liveTrackingSub: "Exemples pour Agadir",
             fastPass: "Pass Rapide",
             fastPassSub: "Trajets illimités pendant 24 h",
             buyNow: "Acheter",
@@ -2435,11 +2454,11 @@ window.M3akTranslations = {
                 swapped: "Départ et destination inversés",
                 noDestination: "Saisissez une destination pour voir les itinéraires",
                 searching: "Recherche d'itinéraires en {mode} vers {dest}",
-                tracking: "Suivi de la ligne L12 en temps réel",
+                tracking: "Démo : cette étape n'est pas disponible dans le prototype.",
                 noGeolocation: "La géolocalisation n'est pas prise en charge sur cet appareil",
                 locationUnavailable: "Position indisponible — affichage de {city}",
-                passAdded: "Pass Rapide ajouté à votre panier — 30 DH",
-                ticket: "Ouverture de l'achat de tickets"
+                passAdded: "Démo : rien n'est acheté.",
+                ticket: "Démo : cette étape n'est pas disponible dans le prototype."
             },
             route: {
                 mapTitle: "Google Maps",
@@ -2464,9 +2483,22 @@ window.M3akTranslations = {
         },
 
         assistant: {
+            chat: {
+                welcome: "Bonjour ! Je peux vous aider à trouver la bonne page dans M3ak.",
+                thinking: "Je réfléchis…",
+                failed: "L'assistant n'est pas disponible pour le moment.",
+                retry: "Réessayer",
+                try: "Essayez une de ces questions :",
+                ask1: "Comment aller à Marrakech en train ?",
+                ask2: "Où voir mes paiements ?",
+                ask3: "Qui appeler en cas d'urgence ?",
+                label: "Votre question",
+                warning: "L'assistant peut se tromper. N'écrivez jamais votre numéro de CIN ni un mot de passe.",
+                new: "Nouvelle conversation"
+            },
             pageTitle: "Assistant IA — M3ak Maroc",
-            title: "Assistant vocal IA",
-            subtitle: "Parlez naturellement avec M3ak pour gérer votre identité numérique et vos services.",
+            title: "Comment puis-je vous aider ?",
+            subtitle: "Écrivez votre question en arabe, en français ou en anglais.",
             chips: {
                 profile: "Ouvrir mon profil",
                 identity: "Statut de l'identité numérique",
@@ -2482,7 +2514,7 @@ window.M3akTranslations = {
             },
             transcript: "Transcription en direct de la conversation M3ak",
             reset: "Réinitialiser",
-            placeholder: "Écrivez un message ou parlez…",
+            placeholder: "Écrivez votre question…",
             speak: "Parler",
             send: "Envoyer",
             spokenLanguages: "Langues parlées",
@@ -2521,11 +2553,11 @@ window.M3akTranslations = {
             searchPlaceholder: "Rechercher de l'aide...",
             heroAlt: "L'équipe support de M3ak aide les citoyens",
             heroTitle: "Comment pouvons-nous vous aider aujourd'hui ?",
-            heroText: "Le support M3ak est disponible pour la vérification d'identité, les problèmes de compte et l'assistance technique. Votre sécurité numérique est notre priorité absolue.",
+            heroText: "Trouvez une réponse, ou demandez à l'assistant.",
             liveChat: "Chat en direct",
             liveChatText: "Échangez instantanément avec un spécialiste du support.",
             startChat: "Démarrer le chat",
-            aiText: "Parlez à l'assistant vocal IA de M3ak pour une aide immédiate.",
+            aiText: "Posez une question en arabe, en français ou en anglais.",
             openAi: "Ouvrir l'assistant IA",
             createAccount: "Créez un compte pour l'utiliser",
             ticketTitle: "Soumettre un ticket",
@@ -2558,16 +2590,16 @@ window.M3akTranslations = {
                 a1: "La vérification est simple. Allez dans « Identité » dans les paramètres de votre compte, puis suivez les étapes guidées pour scanner votre CNIE et confirmer vos données biométriques.",
                 q2: "Que se passe-t-il si je perds mon téléphone ?",
                 a2: "Vous pouvez récupérer votre compte à l'aide de votre e-mail enregistré. Sur la page de connexion, choisissez « Mot de passe oublié ? » et suivez les étapes de réinitialisation pour retrouver l'accès.",
-                q3: "Mes données biométriques sont-elles sécurisées ?",
-                a3: "Oui. Toutes les données biométriques sont chiffrées de bout en bout et stockées selon les normes de protection des données personnelles du Royaume du Maroc. Elles ne sont jamais partagées avec des tiers."
+                q3: "Mes données sont-elles réelles ou partagées ?",
+                a3: "M3ak est un prototype étudiant. Votre profil reste dans ce navigateur. N'entrez pas de vrai numéro de CIN, de mot de passe utilisé ailleurs ni de carte bancaire."
             },
             stillTitle: "Besoin d'aide supplémentaire ?",
             stillText: "Notre équipe support premium est prête à vous aider dès maintenant.",
             stillAlt: "Novo, guide du support M3ak",
             toast: {
-                chat: "Mise en relation avec un agent du support…",
+                chat: "Démo : cette étape n'est pas disponible dans le prototype.",
                 ai: "Lancement de l'assistant IA…",
-                ticket: "Ticket envoyé — nous répondrons sous 2 à 4 heures"
+                ticket: "Démo : votre ticket n'a pas été envoyé."
             }
         },
 
@@ -2601,12 +2633,12 @@ window.M3akTranslations = {
             housingTaxPaid: "Taxe d'habitation (TH) payée",
             fiscalYear: "Exercice fiscal 2026/27",
             receipt: "Reçu ↓",
-            latest: "Dernières transactions certifiées par la TGR",
+            latest: "Derniers paiements (exemples)",
             viewHistory: "Voir l'historique →",
             downloadReceipt: "Télécharger le reçu",
             downloadNotice: "Télécharger l'avis",
-            legal1: "✓ Conforme à la loi 43-20 • Signature électronique qualifiée de l'État marocain",
-            legal2: "Royaume du Maroc • Trésorerie Générale du Royaume • Direction Générale des Impôts",
+            legal1: "Aucun paiement ni aucune signature réelle ici.",
+            legal2: "Prototype étudiant · données d'exemple",
             rows: {
                 businessTax: "Direction Générale des Impôts (DGI) • Taxe professionnelle",
                 businessTaxMeta: "15 oct. 2026 • Réf. : 2026-TX-984128 • Visé par la TGR",
@@ -2630,9 +2662,9 @@ window.M3akTranslations = {
                 asd: "Avis de versement ASD"
             },
             toast: {
-                pay: "Paiement sécurisé de {amount} — redirection vers Bank Al-Maghrib…",
-                download: "Téléchargement : {name} (PDF certifié)",
-                history: "Ouverture de l'historique complet des transactions TGR…"
+                pay: "Démo : aucun vrai paiement n'est effectué ({amount}).",
+                download: "Démo : « {name} » n'est pas disponible dans le prototype.",
+                history: "Démo : cette étape n'est pas disponible dans le prototype."
             }
         },
 
@@ -2672,17 +2704,17 @@ window.M3akTranslations = {
                 subscriptionsText: "Gérez vos abonnements récurrents aux transports publics et services."
             },
             toast: {
-                opening: "Ouverture de {name}…",
-                topUp: "Ouverture des options de recharge de votre portefeuille M3ak Pay",
-                history: "Ouverture de votre historique de paiements complet"
+                opening: "Démo : « {name} » n'est pas disponible dans le prototype.",
+                topUp: "Démo : cette étape n'est pas disponible dans le prototype.",
+                history: "Démo : cette étape n'est pas disponible dans le prototype."
             }
         },
 
         health: {
             pageTitle: "Trouvez votre spécialiste — M3ak Maroc",
             title: "Trouvez votre spécialiste",
-            subtitle: "Accédez instantanément à des soins de qualité partout au Maroc.",
-            official: "Prestataire officiel du service public",
+            subtitle: "Trouvez un médecin par spécialité. Les médecins affichés sont des exemples.",
+            official: "Prototype étudiant · données d'exemple",
             searchPlaceholder: "Rechercher des médecins, spécialités ou cliniques...",
             allDoctors: "Tous les médecins",
             cardiology: "Cardiologie",
@@ -2725,10 +2757,10 @@ window.M3akTranslations = {
             education: "Éducation",
             healthcare: "Santé",
             payments: "Paiements",
-            finance: "Finances",
+            finance: "Impôts",
             emergencySupport: "Urgences",
             helpCenter: "Centre d'aide",
-            aiAssistant: "Assistant IA",
+            aiAssistant: "Assistant",
             logout: "Déconnexion",
             registry: "État civil",
             interior: "Intérieur"
@@ -2759,12 +2791,12 @@ window.M3akTranslations = {
         landing: {
             pageTitle: "M3ak Maroc",
             cardAlt: "Carte d'identité numérique",
-            status: "Statut",
-            secured: "Sécurisée",
-            statusSecured: "Statut : sécurisée",
-            heroTitle: "Votre identité numérique",
-            heroHighlight: "unifiée",
-            heroText: "Accédez en toute sécurité à tous les services publics avec un profil citoyen unique protégé par votre biométrie. Conçu pour le Maroc moderne.",
+            status: "Projet",
+            secured: "Prototype",
+            statusSecured: "Prototype étudiant",
+            heroTitle: "Les services publics marocains",
+            heroHighlight: "au même endroit",
+            heroText: "Trouvez le bon service, suivez vos demandes et posez vos questions à l'assistant en arabe, en français ou en anglais.",
             getStarted: "Commencer",
             haveAccount: "Vous avez déjà un compte ?",
             logIn: "Se connecter",
@@ -2772,15 +2804,15 @@ window.M3akTranslations = {
             encryption: "Standard de chiffrement",
             trouble: "Un problème ?",
             chatSupport: "Discuter avec le support",
-            whyTitle: "Pourquoi choisir M3ak ?",
-            securityTitle: "Sécurité maximale",
-            securityText: "Un chiffrement biométrique aux normes gouvernementales protège votre identité en permanence.",
-            securityTextAlt: "Un chiffrement biométrique aux normes gouvernementales garantit que votre identité n'appartient qu'à vous.",
-            accessTitle: "Accès instantané",
-            accessText: "Fini les files d'attente. Accédez instantanément à tous les portails publics marocains avec une seule connexion.",
-            cloudTitle: "Cloud unifié",
-            cloudText: "Vos documents sont toujours synchronisés et prêts partout où vous devez justifier de votre situation.",
-            cloudTextAlt: "Vos documents sont toujours synchronisés et prêts dès que vous devez justifier de votre situation.",
+            whyTitle: "Comment M3ak vous aide-t-il ?",
+            securityTitle: "Clair sur vos données",
+            securityText: "M3ak est un prototype étudiant. Votre profil reste dans ce navigateur.",
+            securityTextAlt: "M3ak est un prototype étudiant. Votre profil reste dans ce navigateur.",
+            accessTitle: "Rapide à trouver",
+            accessText: "Transport, logement, emploi, éducation, santé et paiements dans un seul menu simple.",
+            cloudTitle: "Facile à suivre",
+            cloudText: "Voyez vos demandes, vos rendez-vous et vos paiements sur une seule page.",
+            cloudTextAlt: "Voyez vos demandes, vos rendez-vous et vos paiements sur une seule page.",
             contactTitle: "Nous contacter",
             emailSupport: "Support par e-mail"
         },
@@ -2816,19 +2848,19 @@ window.M3akTranslations = {
             signup: {
                 pageTitle: "Créer un compte — M3ak Maroc",
                 previewAlt: "Aperçu de l'identité numérique",
-                securityStatus: "Statut de sécurité",
-                advancedProtection: "Protection avancée",
-                heroTitle: "Sécurisez votre identité numérique",
-                heroText: "Rejoignez des milliers de citoyens marocains qui accèdent aux services publics facilement et rapidement, avec une sécurité biométrique de haut niveau.",
+                securityStatus: "Projet",
+                advancedProtection: "Prototype étudiant",
+                heroTitle: "Créez votre compte M3ak",
+                heroText: "Créez un compte pour essayer le prototype M3ak.",
                 secured: "Sécurisé",
                 title: "Créer un compte",
-                subtitle: "Commencez votre parcours dans l'écosystème numérique marocain.",
+                subtitle: "Cela prend une minute. Utilisez des informations d'exemple.",
                 fullName: "Nom complet",
                 fullNamePlaceholder: "Mohamed Idrissi",
                 cni: "N° de carte nationale (CNI)",
                 creating: "Création du compte...",
-                encrypted: "Sécurisé et chiffré en AES 256 bits",
-                terms: "En créant un compte, vous acceptez les Conditions d'utilisation et la Politique de confidentialité. © 2026 Services numériques du Royaume du Maroc."
+                encrypted: "Prototype étudiant : n'utilisez pas de vraies données d'identité",
+                terms: "M3ak est un projet étudiant, pas un service officiel de l'État."
             },
             forgot: {
                 pageTitle: "Mot de passe oublié | M3ak Maroc",
@@ -2866,14 +2898,14 @@ window.M3akTranslations = {
         emergency: {
             pageTitle: "Centre d'urgence — M3ak Maroc",
             title: "Centre d'urgence",
-            subtitle: "Un centre de commande pour l'assistance immédiate et les ressources vitales.",
+            subtitle: "Numéros d'urgence, aide près de vous et premiers gestes.",
             countrySuffix: ", Maroc",
             sos: {
                 title: "Besoin d'une aide d'urgence ?",
-                text: "Maintenez le bouton appuyé pendant 3 secondes pour envoyer une alerte de détresse à tous les services d'urgence et à vos contacts principaux.",
+                text: "Prototype : ce bouton ne contacte personne. En cas d'urgence réelle, appelez le 19, le 15 ou le 177.",
                 idle: "Maintenir pour activer",
                 holding: "Continuez d'appuyer… {sec} s",
-                sent: "Alerte envoyée"
+                sent: "Démo : aucune alerte envoyée"
             },
             calls: {
                 police: "Police",
@@ -2973,14 +3005,14 @@ window.M3akTranslations = {
                 call19: "Appeler le 19",
                 call15: "Appeler le 15",
                 call177: "Appeler le 177",
-                sosTitle: "Alerte de détresse (SOS)",
-                sosText: "Votre alerte d'urgence a été activée. Votre position sera partagée avec les services d'urgence et vos contacts principaux.",
-                cancelAlert: "Annuler l'alerte",
-                keepAlert: "Maintenir l'alerte active"
+                sosTitle: "Aucune alerte envoyée",
+                sosText: "Ceci est un prototype. Personne n'a été contacté et votre position n'a pas été partagée. Si vous avez besoin d'aide, appelez : Police 19, Ambulance 15, Gendarmerie 177.",
+                cancelAlert: "Fermer",
+                keepAlert: "Appeler le 19"
             },
             toast: {
-                keep: "L'alerte reste active — les secours peuvent suivre votre position",
-                cancelled: "Alerte annulée",
+                keep: "Démo : aucune alerte envoyée",
+                cancelled: "Démo : aucune alerte envoyée",
                 contactAdded: "Contact ajouté à votre liste d'alerte"
             }
         }

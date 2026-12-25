@@ -10,6 +10,7 @@
   <script src="/js/theme.js"></script>
   <script src="/js/translations.js"></script>
   <script src="/js/i18n.js"></script>
+  <script src="/js/prototype.js" defer></script>
 
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,6 +21,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
   <style type="text/tailwindcss">
+        /* Phones: let the cards shrink to the screen */
+        .dashboard-grid > * { min-width: 0; }
+        .panel-card-head { flex-wrap: wrap; }
+        [hidden] { display: none !important; }
 
     /* Theme toggle — icon only on mobile, pill switch on tablet/desktop */
         .theme-toggle{
@@ -72,7 +77,7 @@
 
     /* ── My Space: settings-style fields (ported from the Account page) ── */
     .field-label {
-      @apply block font-semibold text-[10px] uppercase tracking-[0.6px] text-muted dark:text-mist-300 mb-1.5;
+      @apply block font-semibold text-xs uppercase tracking-[0.6px] text-muted dark:text-mist-300 mb-1.5;
     }
 
     .field-row {
@@ -144,7 +149,7 @@
     .app-sidebar { @apply fixed inset-y-0 start-0 z-50 flex w-64 flex-col overflow-y-auto border-e border-[#E2E8F0] dark:border-[#232824e6] bg-white dark:bg-[#090D0B] px-3 py-5 transition-transform duration-300 lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-4rem)] lg:w-56 lg:translate-x-0; }
     .sidebar-top { @apply mb-5 px-2; }
     .sidebar-title { @apply text-base font-extrabold text-brand dark:text-accent-400; }
-    .sidebar-sub { @apply text-[11px] text-muted dark:text-mist-300; }
+    .sidebar-sub { @apply text-xs text-muted dark:text-mist-300; }
     .nav-item--active { @apply flex items-center gap-3 rounded-xl border border-transparent bg-brand dark:bg-brand px-3 py-2.5 font-medium text-white dark:text-white shadow-sm ring-1 ring-brand-dark hover:bg-brand-dark; }
     .nav-item--danger { @apply flex items-center gap-3 rounded-xl border border-[#DC2626]/30 bg-[#DC2626]/10 px-3 py-2.5 text-sm font-medium text-[#DC2626] shadow-sm transition hover:bg-[#DC2626]/20 focus-visible:ring-2 focus-visible:ring-[#DC2626]/40; }
     .nav-icon-mask { @apply size-[18px] shrink-0 bg-[#DC2626]; }
@@ -176,10 +181,10 @@
     .kpi-icon--brand { @apply grid size-9 place-items-center rounded-xl bg-brand-soft dark:bg-accent-400/15 text-brand dark:text-accent-400; }
     .kpi-icon--blue { @apply grid size-9 place-items-center rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400; }
     .kpi-icon--amber { @apply grid size-9 place-items-center rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400; }
-    .kpi-delta--up { @apply rounded-full flex items-center gap-1 bg-brand-soft dark:bg-accent-400/15 px-2 py-0.5 text-[10px] font-bold text-brand dark:text-accent-400; }
-    .kpi-delta--down { @apply rounded-full flex items-center gap-1 bg-[#BA1A1A]/30 dark:bg-[#9C3C3B]/10 px-2 py-0.5 text-[10px] font-bold text-[#BA1A1A]; }
+    .kpi-delta--up { @apply rounded-full flex items-center gap-1 bg-brand-soft dark:bg-accent-400/15 px-2 py-0.5 text-xs font-bold text-brand dark:text-accent-400; }
+    .kpi-delta--down { @apply rounded-full flex items-center gap-1 bg-[#BA1A1A]/30 dark:bg-[#9C3C3B]/10 px-2 py-0.5 text-xs font-bold text-[#BA1A1A]; }
     .kpi-delta-icon { @apply w-[11.7px] h-[7px]; }
-    .kpi-label { @apply mt-3 text-[10px] font-semibold uppercase tracking-[0.6px] text-muted dark:text-mist-300; }
+    .kpi-label { @apply mt-3 text-xs font-semibold uppercase tracking-[0.6px] text-muted dark:text-mist-300; }
     .kpi-value { @apply mt-0.5 text-xl font-extrabold; }
 
     .dashboard-grid { @apply mt-5 grid gap-5 lg:grid-cols-3; }
@@ -191,13 +196,13 @@
     .panel-link-btn { @apply rounded text-sm font-semibold text-brand dark:text-accent-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40; }
     .panel-link { @apply text-sm font-semibold text-brand dark:text-accent-400 hover:underline; }
     .panel-sub { @apply mt-0.5 text-xs text-muted dark:text-mist-300; }
-    .total-badge { @apply rounded-full bg-brand-soft dark:bg-accent-400/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand dark:text-accent-400; }
+    .total-badge { @apply rounded-full bg-brand-soft dark:bg-accent-400/15 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-accent-400; }
     .activity-chart { @apply mt-5 flex h-40 items-end justify-between gap-2 sm:gap-4; }
     .divided-list { @apply mt-4 divide-y divide-black/5 dark:divide-white/10; }
     .summary-list { @apply mt-4 space-y-2.5; }
 
-    .view-map-btn { @apply ms-auto rounded-full border border-black/10 dark:border-white/15 px-2.5 py-1 text-[11px] font-semibold text-muted dark:text-mist-300 transition hover:border-brand dark:hover:border-accent-400 hover:text-brand dark:hover:text-accent-400; }
-    .live-badge { @apply inline-flex items-center gap-1.5 rounded-full bg-brand-soft dark:bg-accent-400/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand dark:text-accent-400; }
+    .view-map-btn { @apply ms-auto rounded-full border border-black/10 dark:border-white/15 px-2.5 py-1 text-xs font-semibold text-muted dark:text-mist-300 transition hover:border-brand dark:hover:border-accent-400 hover:text-brand dark:hover:text-accent-400; }
+    .live-badge { @apply inline-flex items-center gap-1.5 rounded-full bg-brand-soft dark:bg-accent-400/15 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-accent-400; }
     .live-dot { @apply size-1.5 animate-pulse rounded-full bg-brand dark:bg-accent-400; }
     .transport-grid { @apply mt-4 grid gap-3 sm:grid-cols-2; }
     .transit-card { @apply rounded-xl bg-canvas dark:bg-night-700 p-3.5; }
@@ -208,14 +213,14 @@
     .progress-track { @apply mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/10 dark:bg-white/10; }
     .progress-fill--brand { @apply block h-full rounded-full bg-brand dark:bg-accent-400; }
     .progress-fill--blue { @apply block h-full rounded-full bg-blue-600; }
-    .transit-sub { @apply mt-2 text-[11px] text-muted dark:text-mist-300; }
+    .transit-sub { @apply mt-2 text-xs text-muted dark:text-mist-300; }
 
     .map-modal { @apply fixed inset-0 z-[60] items-center justify-center bg-ink/50 p-0 backdrop-blur-sm sm:p-6; }
     .map-modal-panel { @apply flex h-full w-full flex-col overflow-hidden bg-white dark:bg-night-800 shadow-2xl sm:h-[80vh] sm:max-w-4xl sm:rounded-2xl; }
     .map-modal-head { @apply flex items-center gap-3 border-b border-black/5 dark:border-white/10 px-4 py-3; }
     .map-modal-icon-badge { @apply grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft dark:bg-accent-400/15 text-brand dark:text-accent-400; }
     .map-modal-title-wrap { @apply min-w-0 flex-1; }
-    .map-modal-status { @apply truncate text-[11px] text-muted dark:text-mist-300; }
+    .map-modal-status { @apply truncate text-xs text-muted dark:text-mist-300; }
     .map-modal-close { @apply grid size-9 shrink-0 place-items-center rounded-full text-muted dark:text-mist-300 transition hover:bg-canvas dark:hover:bg-night-700 hover:text-ink dark:hover:text-mist-100 focus-visible:ring-2 focus-visible:ring-brand/40; }
     .close-glyph { @apply text-xl leading-none; }
     .live-map-canvas { @apply min-h-0 flex-1 bg-canvas dark:bg-night-700; }
@@ -246,13 +251,13 @@
 
     .cin-card { @apply scroll-mt-24 relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand to-brand-dark p-6 text-white lg:p-7; }
     .cin-top-row { @apply flex items-start justify-between gap-4; }
-    .cin-kicker { @apply text-[10px] font-semibold uppercase tracking-[1px] text-white/70; }
+    .cin-kicker { @apply text-xs font-semibold uppercase tracking-[1px] text-white/70; }
     .cin-title { @apply mt-1 text-xl font-extrabold lg:text-2xl; }
-    .cin-active-badge { @apply inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-semibold; }
+    .cin-active-badge { @apply inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold; }
     .cin-active-dot { @apply size-1.5 rounded-full bg-accent-400; }
     .cin-details-row { @apply mt-4 flex flex-wrap items-end justify-between gap-4; }
     .cin-fields { @apply flex gap-8; }
-    .cin-field-label { @apply text-[10px] uppercase tracking-[0.6px] text-white/60; }
+    .cin-field-label { @apply text-xs uppercase tracking-[0.6px] text-white/60; }
     .cin-field-value { @apply mt-0.5 text-sm font-bold; }
     .cin-icon-badge { @apply hidden sm:grid size-[52px] shrink-0 place-items-center rounded-[14px] bg-white/15; }
     .cin-icon-img { @apply size-6 object-contain; }
@@ -262,8 +267,8 @@
 
     .account-grid { @apply grid gap-5 lg:grid-cols-2; }
     .settings-label { @apply text-sm font-semibold; }
-    .settings-sub { @apply mt-0.5 text-[11px] text-muted dark:text-mist-300; }
-    .settings-sub--active { @apply mt-0.5 text-[11px] font-medium text-brand dark:text-accent-400; }
+    .settings-sub { @apply mt-0.5 text-xs text-muted dark:text-mist-300; }
+    .settings-sub--active { @apply mt-0.5 text-xs font-medium text-brand dark:text-accent-400; }
     .settings-link-btn { @apply text-xs font-semibold text-brand dark:text-accent-400 hover:underline; }
     .notif-row { @apply mt-2 flex items-center justify-between gap-3; }
     .notif-row--spaced { @apply mt-2.5 flex items-center justify-between gap-3; }
@@ -361,7 +366,7 @@
       align-items: center;
       gap: .25rem;
       padding: .375rem .75rem;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 500;
       color: #6B7A73;
     }
@@ -370,70 +375,10 @@
       color: #7C8981;
     }
 
-    /* Icon rail: collapsed at rest, expands automatically on hover/focus */
-    @media (min-width: 1024px) {
-
-      /* Collapsed rail: every service card becomes a centered circle */
-      #sidebar a {
-        transition: width .2s ease, padding .2s ease;
-      }
-
-      #sidebar:not(:hover):not(:focus-within) a {
-        width: 2.75rem;
-        height: 2.75rem;
-        padding: 0;
-        gap: 0;
-        margin-left: auto;
-        margin-right: auto;
-        justify-content: center;
-        border-radius: 9999px;
-      }
-
-      #sidebar {
-        width: 5rem;
-        transition: width .2s ease;
-      }
-
-      #sidebar:hover,
-      #sidebar:focus-within {
-        width: 14rem;
-      }
-
-      #sidebar a svg,
-      #sidebar a img {
-        flex-shrink: 0;
-      }
-
-      #sidebar .sidebar-text,
-      #sidebar .nav-label {
-        display: inline-block;
-        width: 0;
-        overflow: hidden;
-        white-space: nowrap;
-        opacity: 0;
-        transition: opacity .15s ease;
-      }
-
-      #sidebar:hover .sidebar-text,
-      #sidebar:hover .nav-label,
-      #sidebar:focus-within .sidebar-text,
-      #sidebar:focus-within .nav-label {
-        width: auto;
-        opacity: 1;
-      }
-
-      #sidebar .sidebar-head,
-      #sidebar a {
-        justify-content: center;
-      }
-
-      #sidebar:hover .sidebar-head,
-      #sidebar:hover a,
-      #sidebar:focus-within .sidebar-head,
-      #sidebar:focus-within a {
-        justify-content: flex-start;
-      }
-    }
+    /* Desktop: the menu stays open so every service shows its name */
+        @media (min-width: 1024px) {
+            #sidebar { width: 14.5rem; height: calc(100vh - 6rem); flex-shrink: 0; }
+        }
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -521,6 +466,13 @@
             style="filter:brightness(0) invert(1)" />
           <span class="nav-label" data-i18n="nav.mySpace">My Space</span>
         </a>
+        <a href="/pages/app/assistant.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" class="nav-icon-svg">
+            <path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z" /><path d="M9 11h7M9 14h4" />
+          </svg>
+          <span class="nav-label" data-i18n="nav.aiAssistant">Ask the assistant</span>
+        </a>
         <a href="/pages/app/transport.html" class="nav-item">
           <img src="/assets/images/ui/nav/transport.png" alt="Transport" data-i18n-alt="nav.transport" class="nav-icon" />
           <span class="nav-label" data-i18n="nav.transport">Transport</span>
@@ -547,7 +499,7 @@
         </a>
         <a href="/pages/app/finance.html" class="nav-item">
           <img src="/assets/images/ui/nav/finance.png" alt="Finance" data-i18n-alt="nav.finance" class="nav-icon" />
-          <span class="nav-label" data-i18n="nav.finance">Finance</span>
+          <span class="nav-label" data-i18n="nav.finance">Taxes</span>
         </a>
       </nav>
 
@@ -557,19 +509,11 @@
           <span class="nav-icon-mask"
             style="-webkit-mask-image:url(/assets/images/ui/nav/emergency.png);mask-image:url(/assets/images/ui/nav/emergency.png);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;"
             aria-hidden="true"></span>
-          <span class="nav-label whitespace-nowrap" data-i18n="nav.emergencySupport">Emergency Support</span>
+          <span class="nav-label whitespace-nowrap" data-i18n="nav.emergencySupport">Emergency</span>
         </a>
         <a href="/pages/app/support.html" class="nav-item">
           <img src="/assets/images/ui/nav/help-center.png" alt="icon-help-center" class="nav-icon-sm" />
           <span class="nav-label" data-i18n="nav.helpCenter">Help Center</span>
-        </a>
-        <a href="/pages/app/assistant.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" class="nav-icon-svg">
-            <rect x="9" y="2" width="6" height="12" rx="3" />
-            <path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
-          </svg>
-          <span class="nav-label" data-i18n="nav.aiAssistant">AI Assistant</span>
         </a>
         <a href="/pages/auth/login.html" class="nav-item text-danger" data-action="logout">
           <img src="/assets/images/ui/nav/logout.png" alt="icon-logout" class="nav-icon-sm rtl:-scale-x-100" />
@@ -639,17 +583,35 @@
         <!-- ═══════ PANEL: OVERVIEW ═══════ -->
         <section id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0" class="mt-6">
 
+          <!-- Quick services -->
+          <section class="fade-up panel-card quick-first">
+            <h2 class="panel-title" data-i18n="overview.quick.title">Most used services</h2>
+            <div class="quick-grid">
+              <a href="/pages/app/registry.html" class="group quick-btn">
+                <img src="/assets/images/pages/my-space/icon-civil.png" alt="icon-civil-status" class="quick-icon" />
+                <span class="quick-label" data-i18n="overview.quick.civil">Civil Status</span>
+              </a>
+              <a href="/pages/app/interior.html" class="group quick-btn">
+                <img src="/assets/images/pages/my-space/icon-driving.png" alt="icon-driving-license" class="quick-icon" />
+                <span class="quick-label" data-i18n="overview.quick.driving">Driving License</span>
+              </a>
+              <a href="/pages/app/finance.html" class="group quick-btn">
+                <img src="/assets/images/pages/my-space/icon-tax.png" alt="icon-tax" class="quick-icon" />
+                <span class="quick-label" data-i18n="overview.quick.tax">Property Tax</span>
+              </a>
+              <a href="/pages/app/coming-soon.html?feature=Social%20Security" class="group quick-btn">
+                <img src="/assets/images/pages/my-space/icon-social-sec.png" alt="icon-social-security" class="quick-icon" />
+                <span class="quick-label" data-i18n="overview.quick.social">Social Security</span>
+              </a>
+            </div>
+          </section>
+
           <!-- KPI row -->
-          <div class="kpi-grid">
+          <div class="kpi-grid mt-5">
             <article class="fade-up kpi-card">
               <div class="kpi-top-row">
                 <span class="kpi-icon--brand">
                   <img src="/assets/images/pages/my-space/icon-citizens.png" alt="icon-citizens" class="icon-img-xs" />
-                </span>
-                <span class="kpi-delta--up">
-                  +12.5%
-                  <img src="/assets/images/pages/my-space/icon-card-citizens.png" class="kpi-delta-icon" alt="citizen">
-
                 </span>
               </div>
               <p class="kpi-label" data-i18n="overview.kpi.requests">Active
@@ -662,10 +624,6 @@
                 <span class="kpi-icon--blue">
                   <img src="/assets/images/pages/my-space/icon-payment.png" alt="icon-payment" class="icon-img-xs" />
                 </span>
-                <span class="kpi-delta--up">
-                  +8.1%
-                  <img src="/assets/images/pages/my-space/icon-card-citizens.png" class="kpi-delta-icon" alt="citizen">
-                </span>
               </div>
               <p class="kpi-label" data-i18n="overview.kpi.paid">Paid
                 This Month</p>
@@ -677,10 +635,6 @@
                 <span class="kpi-icon--amber">
                   <img src="/assets/images/pages/my-space/icon-rate.png" alt="icon-rating" class="icon-img-xs" />
                 </span>
-                <span class="kpi-delta--up">
-                  94%
-                  <img src="/assets/images/pages/my-space/icon-card-citizens.png" class="kpi-delta-icon" alt="citizen">
-                </span>
               </div>
               <p class="kpi-label" data-i18n="overview.kpi.appointments">
                 Upcoming Appointments</p>
@@ -691,10 +645,6 @@
               <div class="kpi-top-row">
                 <span class="kpi-icon--brand">
                   <img src="/assets/images/pages/my-space/icon-time.png" alt="icon-time" class="icon-img-xs" />
-                </span>
-                <span class="kpi-delta--down">
-                  -2.4%
-                  <img src="/assets/images/pages/my-space/icon-card-time.png" class="kpi-delta-icon" alt="citizen">
                 </span>
               </div>
               <p class="kpi-label" data-i18n="overview.kpi.documents">
@@ -711,12 +661,12 @@
                 <span class="kpi-icon--blue">
                   <img src="/assets/images/ui/nav/transport.png" alt="icon-transport" class="icon-img-sm" />
                 </span>
-                <h2 class="panel-title" data-i18n="overview.transport.title">Public Transport Live Status</h2>
+                <h2 class="panel-title" data-i18n="overview.transport.title">Next departures</h2>
                 <button id="openMap" type="button" class="view-map-btn" data-i18n="overview.transport.viewMap">
                   View Map
                 </button>
                 <span class="live-badge" data-i18n="overview.transport.live">
-                  <span class="live-dot"></span>Live Now
+                  <span class="live-dot"></span>Example
                 </span>
               </div>
 
@@ -798,7 +748,7 @@
             </section>
 
             <!-- Activity this week -->
-            <section class="fade-up panel-card--wide">
+            <section class="fade-up panel-card--wide" hidden>
               <div class="panel-head-row">
                 <div>
                   <h2 class="panel-title" data-i18n="overview.activity.title">Your Activity</h2>
@@ -827,29 +777,6 @@
                 <button type="button" data-goto-tab="tab-requests" class="panel-link-btn" data-i18n="overview.open">Open</button>
               </div>
               <div id="reqSummary" class="summary-list"></div>
-            </section>
-
-            <!-- Quick services -->
-            <section class="fade-up panel-card--wide">
-              <h2 class="panel-title" data-i18n="overview.quick.title">Quick Citizen Services</h2>
-              <div class="quick-grid">
-                <button type="button" data-service="Civil Status" class="quick group quick-btn">
-                  <img src="/assets/images/pages/my-space/icon-civil.png" alt="icon-civil-status" class="quick-icon" />
-                  <span class="quick-label" data-i18n="overview.quick.civil">Civil Status</span>
-                </button>
-                <button type="button" data-service="Driving License" class="quick group quick-btn">
-                  <img src="/assets/images/pages/my-space/icon-driving.png" alt="icon-driving-license" class="quick-icon" />
-                  <span class="quick-label" data-i18n="overview.quick.driving">Driving License</span>
-                </button>
-                <button type="button" data-service="Property Tax" class="quick group quick-btn">
-                  <img src="/assets/images/pages/my-space/icon-tax.png" alt="icon-tax" class="quick-icon" />
-                  <span class="quick-label" data-i18n="overview.quick.tax">Property Tax</span>
-                </button>
-                <button type="button" data-service="Social Security" class="quick group quick-btn">
-                  <img src="/assets/images/pages/my-space/icon-social-sec.png" alt="icon-social-security" class="quick-icon" />
-                  <span class="quick-label" data-i18n="overview.quick.social">Social Security</span>
-                </button>
-              </div>
             </section>
           </div>
         </section>
@@ -918,7 +845,7 @@
               <div>
                 <label for="email" class="field-label" data-i18n="auth.email">Email Address</label>
                 <div class="field-row">
-                  <input id="email" type="email" class="field-value" value="amine.mansouri@m3ak.gov.ma" data-user-email
+                  <input id="email" type="email" class="field-value" value="amine.mansouri@example.com" data-user-email
                     readonly>
                   <button type="button" class="field-edit" data-edit-field="email" aria-label="Edit email address" data-i18n-aria-label="overview.edit.email">
                     <img src="/assets/images/pages/my-space/icon-change-light.png" alt="icon-change"
@@ -990,7 +917,7 @@
           <section id="digital-id" class="cin-card">
             <div class="cin-top-row">
               <div>
-                <p class="cin-kicker" data-i18n="brand.kingdom">Kingdom of Morocco</p>
+                <p class="cin-kicker" data-i18n="brand.kingdom">Student prototype · sample data</p>
                 <h2 class="cin-title" data-i18n="overview.cin.title">Digital Identity CIN</h2>
               </div>
               <span class="cin-active-badge" data-i18n="overview.cin.active">
@@ -1194,7 +1121,7 @@
         Pending: "bg-red-50 dark:bg-danger/15 text-danger",
         Cancelled: "bg-black/5 dark:bg-white/10 text-muted dark:text-mist-300"
       };
-      return `<span class="rounded-md px-2 py-0.5 text-[10px] font-bold ${map[s] || map.Cancelled}">${statusLabel(s)}</span>`;
+      return `<span class="rounded-md px-2 py-0.5 text-xs font-bold ${map[s] || map.Cancelled}">${statusLabel(s)}</span>`;
     }
 
     function reqChip(s) {
@@ -1204,7 +1131,7 @@
         "Pending documents": "bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400",
         "Rejected": "bg-red-50 dark:bg-danger/15 text-danger"
       };
-      return `<span class="shrink-0 rounded-md px-2 py-0.5 text-[10px] font-bold ${map[s] || map["In review"]}">${statusLabel(s)}</span>`;
+      return `<span class="shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${map[s] || map["In review"]}">${statusLabel(s)}</span>`;
     }
 
     /* ── Rendu appointments ── */
@@ -1212,12 +1139,12 @@
       return `
       <li class="flex items-center gap-3 rounded-xl bg-canvas dark:bg-night-700 p-3">
         <div class="grid w-12 shrink-0 place-items-center rounded-lg bg-white dark:bg-night-800 py-1.5 ring-1 ring-black/5 dark:ring-white/10">
-          <span class="text-[9px] font-bold uppercase tracking-wider text-danger">${tr("overview.months." + a.month, a.month)}</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-danger">${tr("overview.months." + a.month, a.month)}</span>
           <span class="text-lg font-extrabold leading-none">${a.day}</span>
         </div>
         <div class="min-w-0 flex-1">
           <p class="truncate text-sm font-semibold">${itemText("appts", a, "title")}</p>
-          <p class="mt-0.5 flex items-center gap-1 text-[11px] text-muted dark:text-mist-300">
+          <p class="mt-0.5 flex items-center gap-1 text-xs text-muted dark:text-mist-300">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3 shrink-0"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
             <span class="truncate">${itemText("appts", a, "place")}</span>
           </p>
@@ -1243,7 +1170,7 @@
         </span>
         <div class="min-w-0 flex-1">
           <p class="truncate text-sm font-semibold">${itemText("payments", p, "label")}</p>
-          <p class="text-[11px] text-muted dark:text-mist-300">${itemText("payments", p, "date")}</p>
+          <p class="text-xs text-muted dark:text-mist-300">${itemText("payments", p, "date")}</p>
         </div>
         <p class="shrink-0 text-sm font-bold"><bdi>- ${p.amount.toFixed(2)}</bdi> ${tr("finance.dh", "DH")}</p>
       </li>`).join("");
@@ -1258,7 +1185,7 @@
             <p class="truncate text-sm font-semibold">${itemText("requestsData", r, "title")}</p>
             ${reqChip(r.status)}
           </div>
-          <p class="mt-1 text-[11px] text-muted dark:text-mist-300">${r.ref} · ${itemText("requestsData", r, "dept")} · ${itemText("requestsData", r, "date")}</p>
+          <p class="mt-1 text-xs text-muted dark:text-mist-300">${r.ref} · ${itemText("requestsData", r, "dept")} · ${itemText("requestsData", r, "date")}</p>
         </div>
       </li>`).join("");
     }
@@ -1286,7 +1213,7 @@
       $("#activityChart").innerHTML = ACTIVITY.map(a => `
         <div class="flex h-full flex-1 flex-col items-center justify-end gap-2">
           <div class="w-2.5 rounded-full bg-brand dark:bg-accent-400 transition-[height] duration-700 ease-out" style="height:0%" data-h="${Math.round(a.value / max * 100)}"></div>
-          <span class="text-[10px] text-muted dark:text-mist-300">${tr("overview.days." + a.day, a.day)}</span>
+          <span class="text-xs text-muted dark:text-mist-300">${tr("overview.days." + a.day, a.day)}</span>
         </div>`).join("");
       requestAnimationFrame(() => {
         $("#activityChart").querySelectorAll("[data-h]").forEach(bar => {
@@ -1404,16 +1331,16 @@
       renderAppointments();
       toast(tr("overview.toast.apptAdded", "Appointment added to your schedule"));
     });
-    $("#newRequest").addEventListener("click", () => toast(tr("overview.toast.newRequest", "Opening the new service request form")));
+    $("#newRequest").addEventListener("click", () => toast(tr("overview.toast.newRequest", "Demo: this step is not available in the prototype.")));
 
     document.querySelectorAll(".quick").forEach(b =>
-      b.addEventListener("click", () => toast(tr("common.opening", "Opening {name}…", { name: b.querySelector(".quick-label").textContent.trim() })))
+      b.addEventListener("click", () => toast(tr("common.opening", "Demo: “{name}” is not available in the prototype.", { name: b.querySelector(".quick-label").textContent.trim() })))
     );
     document.querySelectorAll("[data-doc-action]").forEach(b =>
-      b.addEventListener("click", () => toast(tr("overview.toast.comingSoon", "{name} — coming soon", { name: b.dataset.docAction })))
+      b.addEventListener("click", () => toast(tr("overview.toast.comingSoon", "Demo: “{name}” is not available in the prototype.", { name: b.dataset.docAction })))
     );
     document.querySelectorAll("[data-account-action]").forEach(b =>
-      b.addEventListener("click", () => toast(tr("overview.toast.comingSoon", "{name} — coming soon", { name: b.dataset.accountAction })))
+      b.addEventListener("click", () => toast(tr("overview.toast.comingSoon", "Demo: “{name}” is not available in the prototype.", { name: b.dataset.accountAction })))
     );
 
     /* ── Biometric toggle ── */
@@ -1485,7 +1412,7 @@
             <div class="flex flex-col items-center gap-2 text-center md:flex-row md:justify-between md:gap-6 md:border-b md:border-black/10 md:pb-5 md:text-start md:dark:border-white/10">
                 <p class="text-base font-extrabold tracking-tight text-[#0B6B45] dark:text-[#2ED573] md:text-lg" data-i18n="brand.name">M3ak Morocco</p>
 
-                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
+                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.privacy">Privacy Policy</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.terms">Terms of Service</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.legal">Legal Notice</a>
@@ -1493,11 +1420,11 @@
                     <a href="/pages/app/support.html" class="font-semibold text-[#0B6B45] transition-colors hover:underline dark:text-[#2ED573]" data-i18n="footer.helpCenter">Help Center</a>
                 </nav>
 
-                <p class="hidden text-[11px] text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
+                <p class="hidden text-xs text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
             </div>
 
             <!-- Compact info — phones only -->
-            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-[11px] dark:border-white/10 md:hidden">
+            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-xs dark:border-white/10 md:hidden">
                 <p class="flex items-center justify-center gap-1.5" data-i18n="footer.address">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
                     Vala Bleu · Agadir, Morocco
@@ -1516,14 +1443,14 @@
                         +212 5 22 XX XX XX
                     </a>
                 </p>
-                <p class="pt-1 text-[10px] text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
+                <p class="pt-1 text-xs text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
             </div>
 
             <!-- Full columns — tablet and up -->
             <div class="mt-8 hidden gap-8 md:grid md:grid-cols-3">
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
                     <p class="mb-1 flex items-center gap-2 text-[13px]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
                         <a href="mailto:support@m3ak.ma" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]">support@m3ak.ma</a>
@@ -1535,7 +1462,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
                     <p class="mb-1 text-[13px]" data-i18n="footer.weekdays">Monday - Friday: 8am - 8pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.saturday">Saturday: 10am - 4pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.sunday">Sunday: Closed</p>
@@ -1543,7 +1470,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
                     <p class="mb-1 text-[13px]">Vala Bleu</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.agadir">Agadir</p>
                     <p class="text-[13px]" data-i18n="footer.morocco">Morocco</p>

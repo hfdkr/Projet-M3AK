@@ -10,6 +10,7 @@
     <script src="/js/theme.js"></script>
     <script src="/js/translations.js"></script>
     <script src="/js/i18n.js"></script>
+    <script src="/js/prototype.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -90,7 +91,7 @@
             @apply text-2xl font-extrabold text-ink dark:text-mist-100 lg:text-[32px];
         }
         .stat-label {
-            @apply mt-1 text-[11px] font-semibold uppercase tracking-wide text-muted dark:text-mist-300;
+            @apply mt-1 text-xs font-semibold uppercase tracking-wide text-muted dark:text-mist-300;
         }
 
         /* Service directory card */
@@ -160,7 +161,7 @@
         .hero-image { @apply w-full rounded-3xl shadow-xl ring-1 ring-black/5 dark:ring-white/10; }
         .hero-transaction-card { @apply absolute -end-2 top-6 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-lg ring-1 ring-black/5 dark:bg-night-700/95 dark:ring-white/10 lg:-end-6; }
         .hero-transaction-icon { @apply grid size-9 place-items-center rounded-full bg-royal text-white; }
-        .hero-transaction-label { @apply block text-[11px] text-muted dark:text-mist-300; }
+        .hero-transaction-label { @apply block text-xs text-muted dark:text-mist-300; }
         .hero-transaction-amount { @apply block text-sm font-bold text-brand dark:text-accent-400; }
 
         /* Stats */
@@ -232,7 +233,7 @@
             <a href="/pages/app/home.html" class="site-brand" data-i18n="brand.name">M3ak Morocco</a>
 
             <nav class="primary-nav" aria-label="Primary" data-i18n-aria-label="home.primaryNav">
-                <a href="/pages/app/overview.html" class="top-link" data-i18n="home.about">About</a>
+                <a href="/pages/app/overview.html" class="top-link" data-i18n="home.about">My Space</a>
                 <a href="#super-app" class="top-link" data-i18n="home.features">Features</a>
                 <a href="#services" class="top-link" data-i18n="home.services">Services</a>
                 <a href="/pages/app/support.html" class="top-link" data-i18n="home.help">Help</a>
@@ -282,7 +283,7 @@
 
         <!-- Mobile navbar -->
         <nav id="mobileNav" hidden aria-label="Primary mobile" data-i18n-aria-label="home.primaryNavMobile" class="mobile-nav">
-            <a href="/pages/app/overview.html" class="mobile-nav-link" data-i18n="home.about">About</a>
+            <a href="/pages/app/overview.html" class="mobile-nav-link" data-i18n="home.about">My Space</a>
             <a href="#super-app" class="mobile-nav-link" data-i18n="home.features">Features</a>
             <a href="#services" class="mobile-nav-link" data-i18n="home.services">Services</a>
             <a href="/pages/app/support.html" class="mobile-nav-link" data-i18n="home.help">Help</a>
@@ -298,23 +299,21 @@
                 <div class="hero-copy">
                     <span class="hero-badge" data-i18n="home.badge">
                         <span class="hero-badge-dot"></span>
-                        New: Digital ID Integration
+                        Student prototype
                     </span>
 
                     <h1 class="hero-title" data-i18n="home.heroTitle">
-                        Your Gateway to
-                        <span class="hero-title-accent" data-i18n="home.heroAccent">Digital Morocco.</span>
+                        What do you need
+                        <span class="hero-title-accent" data-i18n="home.heroAccent">today?</span>
                     </h1>
 
                     <p class="hero-desc" data-i18n="home.heroText">
-                        Access government services, manage payments, and stay connected with your
-                        community through a seamless, premium citizen experience built for the future.
+                        Choose a service, or ask the assistant in Arabic, French or English.
                     </p>
 
                     <div class="hero-actions">
-                        <a href="/pages/app/coming-soon.html" class="hero-btn-primary" data-i18n="home.howItWorks">
-                            <img src="/assets/images/ui/icon-howitwork.png" alt="icon-how-it-works">
-                            How it works
+                        <a href="/pages/app/assistant.html" class="hero-btn-primary" data-i18n="home.howItWorks">
+                            Ask the assistant
                         </a>
                         <a href="#services" class="link-more" data-i18n="home.viewAllServices">
                             View all services
@@ -322,111 +321,12 @@
                         </a>
                     </div>
 
-                    <p class="hero-trust" data-i18n="home.trust">Trusted by millions of citizens nationwide.
-                    </p>
                 </div>
 
                 <div class="hero-media">
                     <img src="/assets/images/ui/image-maroc.png" alt="Digital Morocco" data-i18n-alt="home.heroAlt" class="hero-image" />
 
-                    <div class="hero-transaction-card">
-                        <span class="hero-transaction-icon">
-                            <img src="/assets/images/ui/icon-cash.png" alt="icon-cash"> </span>
-                        <span class="leading-tight">
-                            <span class="hero-transaction-label" data-i18n="home.lastTransaction">Last Transaction</span>
-                            <span class="hero-transaction-amount" data-i18n="home.lastAmount">+1,240 MAD</span>
-                        </span>
-                    </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- ══════════ STATS ══════════ -->
-        <section class="stats-section">
-            <div class="stats-grid">
-                <div>
-                    <p class="stat-value">5M+</p>
-                    <p class="stat-label" data-i18n="home.stats.users">Active Users</p>
-                </div>
-                <div>
-                    <p class="stat-value">150+</p>
-                    <p class="stat-label" data-i18n="home.stats.services">Public Services</p>
-                </div>
-                <div>
-                    <p class="stat-value">99.9%</p>
-                    <p class="stat-label" data-i18n="home.stats.uptime">Uptime Reliability</p>
-                </div>
-                <div>
-                    <p class="stat-value">24/7</p>
-                    <p class="stat-label" data-i18n="home.stats.support">Expert Support</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ══════════ SUPER APP ══════════ -->
-        <section id="super-app" class="section-block">
-            <div class="section-head-center">
-                <h2 class="section-title" data-i18n="home.superTitle">Everything you need in one Super App</h2>
-                <p class="section-lead mx-auto text-center" data-i18n="home.superText">
-                    We've unified the citizen experience, bringing fragmented services into a single,
-                    high-performance ecosystem.
-                </p>
-            </div>
-
-            <div class="super-app-grid">
-
-                <div class="feature-card-wide">
-                    <span class="feature-icon-badge">
-                        <img src="/assets/images/ui/icon-digital.png" alt="icon-digital" class="icon-img-sm" />
-                    </span>
-                    <h3 class="feature-title-lg" data-i18n="home.idTitle">Secure Digital Identity</h3>
-                    <p class="feature-desc" data-i18n="home.idText">
-                        The Morocco ID standard ensures your data is protected with state-of-the-art
-                        encryption and biometric verification.
-                    </p>
-                    <a href="/pages/app/overview.html#digital-id" class="link-more mt-4" data-i18n="home.learnSecurity">
-                        Learn about security
-                        <img src="/assets/images/ui/icon-right.png" alt="icon-arrow-right" class="icon-img-xs" />
-                    </a>
-                    <img src="/assets/images/ui/icon-id.png" alt="icon-digital-id" class="feature-watermark">
-                </div>
-
-                <article class="feature-card-royal">
-                    <span class="feature-icon-badge-white">
-                        <img src="/assets/images/ui/icon-instant-payment.png" alt="icon-instant-payment" class="icon-img-sm" />
-                    </span>
-                    <h3 class="feature-title-sm" data-i18n="home.payTitle">Instant Payments</h3>
-                    <p class="feature-desc-white" data-i18n="home.payText">
-                        Pay utility bills, taxes, and school fees in under 10 seconds with M3ak Pay.
-                    </p>
-                </article>
-
-                <article class="feature-card-brand">
-                    <span class="feature-icon-badge-white">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" class="icon-img-sm">
-                            <rect x="3" y="4" width="18" height="12" rx="2" />
-                            <path d="M3 11h18M7 16v2M17 16v2" />
-                        </svg>
-                    </span>
-                    <h3 class="feature-title-sm" data-i18n="home.transportTitle">Smart Transport</h3>
-                    <p class="feature-desc-white" data-i18n="home.transportText">
-                        Real-time tracking for ONCF, CTM, and urban buses in every major city.
-                    </p>
-                </article>
-
-                <article class="feature-card-dark">
-                    <div>
-                        <h3 class="feature-title-sm" data-i18n="home.healthTitle">Integrated Health</h3>
-                        <p class="feature-desc-dark" data-i18n="home.healthText">
-                            Sync your medical history with AMO/CNOPS and book appointments with national
-                            health providers instantly.
-                        </p>
-                    </div>
-                    <a href="/pages/app/health.html" class="feature-link-btn" data-i18n="home.exploreHealth">
-                        Explore Health Portal
-                    </a>
-                </article>
             </div>
         </section>
 
@@ -434,9 +334,9 @@
         <section id="services" class="section-block">
             <div class="section-head-row">
                 <div>
-                    <h2 class="section-title" data-i18n="home.servicesTitle">Explore Public Services</h2>
+                    <h2 class="section-title" data-i18n="home.servicesTitle">Choose a service</h2>
                     <p class="section-lead" data-i18n="home.servicesText">
-                        Direct access to more than 180 administrative procedures and citizen utilities.
+                        Click on a card to open it.
                     </p>
                 </div>
                 <a href="/pages/app/overview.html" class="link-more" data-i18n="home.viewAllServices">
@@ -467,110 +367,75 @@
                 </a>
                 <a href="/pages/app/finance.html" class="service-card">
                     <span class="service-card__icon"><img src="/assets/images/pages/home/icon-finance.png" alt="icon-finance" /></span>
-                    <span class="service-card__label" data-i18n="nav.finance">Finance</span>
+                    <span class="service-card__label" data-i18n="nav.finance">Taxes</span>
                 </a>
             </div>
         </section>
 
-        <!-- ══════════ TESTIMONIALS ══════════ -->
-        <section class="testimonials-section">
-            <div class="section-block">
-                <div class="section-head-row">
-                    <h2 class="section-title" data-i18n="home.reviewsTitle">What Citizens are saying</h2>
-                    <a href="#" class="link-more" data-i18n="home.viewReviews">
-                        View All Reviews
+        <!-- ══════════ SUPER APP ══════════ -->
+        <section id="super-app" class="section-block">
+            <div class="section-head-center">
+                <h2 class="section-title" data-i18n="home.superTitle">What you can do with M3ak</h2>
+                <p class="section-lead mx-auto text-center" data-i18n="home.superText">
+                    Four examples to start with.
+                </p>
+            </div>
+
+            <div class="super-app-grid">
+
+                <div class="feature-card-wide">
+                    <span class="feature-icon-badge">
+                        <img src="/assets/images/ui/icon-digital.png" alt="icon-digital" class="icon-img-sm" />
+                    </span>
+                    <h3 class="feature-title-lg" data-i18n="home.idTitle">Your profile and documents</h3>
+                    <p class="feature-desc" data-i18n="home.idText">
+                        See your information, your card and your requests in My Space.
+                    </p>
+                    <a href="/pages/app/overview.html#digital-id" class="link-more mt-4" data-i18n="home.learnSecurity">
+                        Open My Space
                         <img src="/assets/images/ui/icon-right.png" alt="icon-arrow-right" class="icon-img-xs" />
                     </a>
+                    <img src="/assets/images/ui/icon-id.png" alt="icon-digital-id" class="feature-watermark">
                 </div>
 
-                <div class="testimonials-grid">
+                <article class="feature-card-royal">
+                    <span class="feature-icon-badge-white">
+                        <img src="/assets/images/ui/icon-instant-payment.png" alt="icon-instant-payment" class="icon-img-sm" />
+                    </span>
+                    <h3 class="feature-title-sm" data-i18n="home.payTitle">Payments</h3>
+                    <p class="feature-desc-white" data-i18n="home.payText">
+                        See your bills and your past payments on one page.
+                    </p>
+                </article>
 
-                    <article class="review-card">
-                        <div class="review-stars" aria-label="5 out of 5 stars" data-i18n-aria-label="home.fiveStars">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                        </div>
-                        <p class="review-quote" data-i18n="home.quote1">
-                            "Finally an app that works as best as we do. Paying bills and renewing my
-                            passport was never this easy."
-                        </p>
-                        <div class="testimonial-info-row">
-                            <span class="testimonial-avatar">AR</span>
-                            <span class="leading-tight">
-                                <span class="review-name" data-i18n="home.reviewers.ahmed">Ahmed R.</span>
-                                <span class="review-role" data-i18n="home.reviewers.ahmedRole">Casablanca Resident</span>
-                            </span>
-                        </div>
-                    </article>
+                <article class="feature-card-brand">
+                    <span class="feature-icon-badge-white">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" class="icon-img-sm">
+                            <rect x="3" y="4" width="18" height="12" rx="2" />
+                            <path d="M3 11h18M7 16v2M17 16v2" />
+                        </svg>
+                    </span>
+                    <h3 class="feature-title-sm" data-i18n="home.transportTitle">Transport</h3>
+                    <p class="feature-desc-white" data-i18n="home.transportText">
+                        Plan a trip in Agadir by bus or taxi.
+                    </p>
+                </article>
 
-                    <article class="review-card">
-                        <div class="review-stars" aria-label="5 out of 5 stars" data-i18n-aria-label="home.fiveStars">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                        </div>
-                        <p class="review-quote" data-i18n="home.quote2">
-                            "The digital ID feature is a game changer for university students.
-                            Everything is in my pocket now."
+                <article class="feature-card-dark">
+                    <div>
+                        <h3 class="feature-title-sm" data-i18n="home.healthTitle">Health</h3>
+                        <p class="feature-desc-dark" data-i18n="home.healthText">
+                            Find a doctor by specialty.
                         </p>
-                        <div class="testimonial-info-row">
-                            <span class="testimonial-avatar">SB</span>
-                            <span class="leading-tight">
-                                <span class="review-name" data-i18n="home.reviewers.sara">Sara B.</span>
-                                <span class="review-role" data-i18n="home.reviewers.saraRole">Student, Rabat</span>
-                            </span>
-                        </div>
-                    </article>
-
-                    <article class="review-card">
-                        <div class="review-stars" aria-label="5 out of 5 stars" data-i18n-aria-label="home.fiveStars">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                        </div>
-                        <p class="review-quote" data-i18n="home.quote2">
-                            "The digital ID feature is a game changer for university students.
-                            Everything is in my pocket now."
-                        </p>
-                        <div class="testimonial-info-row">
-                            <span class="testimonial-avatar">NB</span>
-                            <span class="leading-tight">
-                                <span class="review-name" data-i18n="home.reviewers.nora">Nora B.</span>
-                                <span class="review-role" data-i18n="home.reviewers.noraRole">Student, Tanger</span>
-                            </span>
-                        </div>
-                    </article>
-
-                    <article class="review-card">
-                        <div class="review-stars" aria-label="5 out of 5 stars" data-i18n-aria-label="home.fiveStars">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                            <img src="/assets/images/ui/icon-star.png" class="size-4 object-contain alt="icon-star">
-                        </div>
-                        <p class="review-quote" data-i18n="home.quote2">
-                            "The digital ID feature is a game changer for university students.
-                            Everything is in my pocket now."
-                        </p>
-                        <div class="testimonial-info-row">
-                            <span class="testimonial-avatar">HK</span>
-                            <span class="leading-tight">
-                                <span class="review-name" data-i18n="home.reviewers.hafid">Hafid K.</span>
-                                <span class="review-role" data-i18n="home.reviewers.hafidRole">Student, Agadir</span>
-                            </span>
-                        </div>
-                    </article>
-                </div>
+                    </div>
+                    <a href="/pages/app/health.html" class="feature-link-btn" data-i18n="home.exploreHealth">
+                        Explore Health Portal
+                    </a>
+                </article>
             </div>
         </section>
+
 
     </main>
 
@@ -611,7 +476,7 @@
             <div class="flex flex-col items-center gap-2 text-center md:flex-row md:justify-between md:gap-6 md:border-b md:border-black/10 md:pb-5 md:text-start md:dark:border-white/10">
                 <p class="text-base font-extrabold tracking-tight text-[#0B6B45] dark:text-[#2ED573] md:text-lg" data-i18n="brand.name">M3ak Morocco</p>
 
-                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
+                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.privacy">Privacy Policy</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.terms">Terms of Service</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.legal">Legal Notice</a>
@@ -619,11 +484,11 @@
                     <a href="/pages/app/support.html" class="font-semibold text-[#0B6B45] transition-colors hover:underline dark:text-[#2ED573]" data-i18n="footer.helpCenter">Help Center</a>
                 </nav>
 
-                <p class="hidden text-[11px] text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
+                <p class="hidden text-xs text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
             </div>
 
             <!-- Compact info — phones only -->
-            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-[11px] dark:border-white/10 md:hidden">
+            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-xs dark:border-white/10 md:hidden">
                 <p class="flex items-center justify-center gap-1.5" data-i18n="footer.address">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
                     Vala Bleu · Agadir, Morocco
@@ -642,14 +507,14 @@
                         +212 5 22 XX XX XX
                     </a>
                 </p>
-                <p class="pt-1 text-[10px] text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
+                <p class="pt-1 text-xs text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
             </div>
 
             <!-- Full columns — tablet and up -->
             <div class="mt-8 hidden gap-8 md:grid md:grid-cols-3">
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
                     <p class="mb-1 flex items-center gap-2 text-[13px]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
                         <a href="mailto:support@m3ak.ma" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]">support@m3ak.ma</a>
@@ -661,7 +526,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
                     <p class="mb-1 text-[13px]" data-i18n="footer.weekdays">Monday - Friday: 8am - 8pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.saturday">Saturday: 10am - 4pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.sunday">Sunday: Closed</p>
@@ -669,7 +534,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
                     <p class="mb-1 text-[13px]">Vala Bleu</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.agadir">Agadir</p>
                     <p class="text-[13px]" data-i18n="footer.morocco">Morocco</p>

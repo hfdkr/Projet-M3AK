@@ -10,6 +10,7 @@
     <script src="/js/theme.js"></script>
     <script src="/js/translations.js"></script>
     <script src="/js/i18n.js"></script>
+    <script src="/js/prototype.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -81,7 +82,7 @@
         .app-sidebar.is-open { @apply translate-x-0; }
         .sidebar-head  { @apply mb-5 px-2; }
         .sidebar-title { @apply text-base font-extrabold text-brand dark:text-accent-400; }
-        .sidebar-sub   { @apply text-[11px] text-muted dark:text-mist-300; }
+        .sidebar-sub   { @apply text-xs text-muted dark:text-mist-300; }
         .sidebar-nav   { @apply space-y-0.5; }
         .sidebar-foot  { @apply mt-auto space-y-0.5 pt-6; }
         .nav-item      { @apply flex items-center gap-3 rounded-[999px] border border-transparent px-3 py-2.5 text-sm font-medium text-muted dark:text-mist-300
@@ -120,14 +121,14 @@
         .ticket-form   { @apply mt-4 rounded-2xl bg-white dark:bg-night-800 p-5 ring-1 ring-black/5 dark:ring-white/10; }
         .ticket-input  { @apply rounded-lg border border-black/10 dark:border-white/15 bg-canvas dark:bg-night-700 px-3.5 py-2.5 text-sm outline-none placeholder:text-muted dark:placeholder:text-mist-300 focus-visible:border-brand dark:focus-visible:border-accent-400; }
 
-        .support-eyebrow  { @apply text-[11px] font-bold uppercase tracking-wider text-brand dark:text-accent-400; }
+        .support-eyebrow  { @apply text-xs font-bold uppercase tracking-wider text-brand dark:text-accent-400; }
         .support-h2       { @apply mt-1 text-lg font-extrabold; }
         .support-link     { @apply text-xs font-semibold text-brand dark:text-accent-400 hover:underline; }
         .quick-grid       { @apply mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3; }
         .quick-help       { @apply rounded-xl bg-white dark:bg-night-800 p-4 ring-1 ring-black/5 dark:ring-white/10 transition hover:-translate-y-0.5 hover:shadow-md; }
         .quick-badge      { @apply grid size-9 place-items-center rounded-lg bg-brand-soft dark:bg-accent-400/15; }
         .quick-title      { @apply mt-2.5 text-xs font-bold; }
-        .quick-text       { @apply mt-0.5 text-[11px] text-muted dark:text-mist-300 hidden lg:block; }
+        .quick-text       { @apply mt-0.5 text-xs text-muted dark:text-mist-300 hidden lg:block; }
 
         .faq-wrap    { @apply mt-5 divide-y divide-black/5 dark:divide-white/10 rounded-2xl bg-white dark:bg-night-800 ring-1 ring-black/5 dark:ring-white/10; }
         .faq-item    { @apply p-5; }
@@ -140,7 +141,7 @@
         .still-help      { @apply relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand to-brand-dark dark:from-night-700 dark:to-night-800 p-7 text-white lg:flex lg:items-center lg:justify-between lg:gap-8 lg:p-10; }
         .still-help-btn  { @apply mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand transition hover:bg-brand-soft; }
 
-        .contact-label { @apply text-[11px] font-bold uppercase tracking-wider text-muted dark:text-mist-300; }
+        .contact-label { @apply text-xs font-bold uppercase tracking-wider text-muted dark:text-mist-300; }
 
         /* ---------- Site footer ---------- */
         .site-footer      { @apply mt-16 border-t border-black/5 dark:border-white/10 bg-white dark:bg-night-800; }
@@ -196,36 +197,9 @@
         .contact-grid { @apply grid gap-6 sm:grid-cols-3; }
         .footer-contact-link { @apply hover:text-brand dark:hover:text-accent-400; }
 
-        /* Desktop: the docked sidebar collapses to an icon rail at rest and
-           auto-opens (widens, labels appear) only while hovered / focused. */
+        /* Desktop: the menu stays open so every service shows its name */
         @media (min-width: 1024px) {
-
-            /* Collapsed rail: every service card becomes a centered circle */
-            #sidebar a { transition: width .2s ease, padding .2s ease; }
-            #sidebar:not(:hover):not(:focus-within) a {
-                width: 2.75rem;
-                height: 2.75rem;
-                padding: 0;
-                gap: 0;
-                margin-left: auto;
-                margin-right: auto;
-                justify-content: center;
-                border-radius: 9999px;
-            }
-            #sidebar { width: 5rem; transition: width .2s ease; }
-            #sidebar:hover, #sidebar:focus-within { width: 14rem; }
-            #sidebar .nav-item > span,
-            #sidebar .sidebar-head {
-                width: 0; overflow: hidden; white-space: nowrap;
-                opacity: 0; transition: width .2s ease, opacity .15s ease;
-            }
-            #sidebar:hover .nav-item > span,
-            #sidebar:hover .sidebar-head,
-            #sidebar:focus-within .nav-item > span,
-            #sidebar:focus-within .sidebar-head { width: auto; opacity: 1; }
-            #sidebar .nav-item { justify-content: center; }
-            #sidebar:hover .nav-item,
-            #sidebar:focus-within .nav-item { justify-content: flex-start; }
+            #sidebar { width: 14.5rem; height: calc(100vh - 6rem); flex-shrink: 0; }
         }
     </style>
 </head>
@@ -287,6 +261,10 @@
                     <img src="/assets/images/ui/nav/my-space.png" alt="icon-my-space" class="nav-icon">
                     <span data-i18n="nav.mySpace">My Space</span>
                 </a>
+                <a href="/pages/app/assistant.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon-svg"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z" /><path d="M9 11h7M9 14h4" /></svg>
+                    <span data-i18n="nav.aiAssistant">Ask the assistant</span>
+                </a>
                 <a href="/pages/app/transport.html" class="nav-item">
                     <img src="/assets/images/ui/nav/transport.png" alt="icon-transport" class="nav-icon">
                     <span data-i18n="nav.transport">Transport</span>
@@ -313,22 +291,18 @@
                 </a>
                 <a href="/pages/app/finance.html" class="nav-item">
                     <img src="/assets/images/ui/nav/finance.png" alt="icon-finance" class="nav-icon">
-                    <span data-i18n="nav.finance">Finance</span>
+                    <span data-i18n="nav.finance">Taxes</span>
                 </a>
             </nav>
 
             <div class="sidebar-foot">
                 <a href="/pages/app/emergence.html" class="nav-item nav-item--emergency">
                     <i class="nav-icon-mask" style="display:inline-block;-webkit-mask-image:url(/assets/images/ui/nav/emergency.png);mask-image:url(/assets/images/ui/nav/emergency.png);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;" aria-hidden="true"></i>
-                    <span data-i18n="nav.emergencySupport">Emergency Support</span>
+                    <span data-i18n="nav.emergencySupport">Emergency</span>
                 </a>
                 <a href="/pages/app/support.html" class="nav-item nav-item--active" aria-current="page">
                     <img src="/assets/images/ui/nav/help-center.png" alt="icon-help-center" class="nav-icon">
                     <span data-i18n="nav.helpCenter">Help Center</span>
-                </a>
-                <a href="/pages/app/assistant.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon-svg"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v4" /></svg>
-                    <span data-i18n="nav.aiAssistant">AI Assistant</span>
                 </a>
                 <a href="/pages/auth/login.html" class="nav-item" data-action="logout">
                     <img src="/assets/images/ui/nav/logout.png" alt="icon-logout" class="nav-icon rtl:-scale-x-100">
@@ -350,8 +324,7 @@
                     <div class="support-hero-copy">
                         <h1 class="support-hero-title" data-i18n="support.heroTitle">How can we help you today?</h1>
                         <p class="support-hero-text" data-i18n="support.heroText">
-                            M3ak support is available for identity verification, account issues, and technical
-                            assistance. Your digital security is our top priority.
+                            Find an answer, or ask the assistant.
                         </p>
                     </div>
                 </div>
@@ -378,9 +351,9 @@
                                 <img src="/assets/images/pages/support/ai-assistant.png" alt="Ai assistant" data-i18n-alt="nav.aiAssistant"
                                     class="support-card-icon">
                             </span>
-                            <p class="support-card-title" data-i18n="nav.aiAssistant">AI Assistant</p>
+                            <p class="support-card-title" data-i18n="nav.aiAssistant">Ask the assistant</p>
                         </div>
-                        <p class="support-card-text" data-i18n="support.aiText">Talk to the M3ak AI voice assistant for instant help.</p>
+                        <p class="support-card-text" data-i18n="support.aiText">Ask a question in Arabic, French or English.</p>
                         <a href="/pages/app/assistant.html" class="support-btn support-btn--dark" data-auth="user" data-i18n="support.openAi">Open AI Assistant</a>
                         <a href="/pages/auth/signup.html" class="support-btn support-btn--dark" data-auth="guest" data-i18n="support.createAccount">Create an account to use it</a>
                     </div>
@@ -494,13 +467,12 @@
                     </details>
                     <details class="faq-item group">
                         <summary class="faq-summary" data-i18n="support.faq.q3">
-                            Is my biometric data secure?
+                            Is my data real or shared?
                             <img src="/assets/images/pages/support/drop-down.png" alt="icon-chevron-down" class="faq-chevron faq-chevron--light">
                             <img src="/assets/images/pages/support/icon-down-white.svg" alt="icon-chevron-down" class="faq-chevron faq-chevron--dark">
                         </summary>
                         <p class="faq-answer" data-i18n="support.faq.a3">
-                            Yes. All biometric data is encrypted end-to-end and stored under Kingdom of Morocco data
-                            protection standards. It is never shared with third parties.
+                            M3ak is a student prototype. Your profile stays in this browser. Do not enter a real ID number, a password you use elsewhere or a bank card.
                         </p>
                     </details>
                 </div>
@@ -562,7 +534,7 @@
             btn.addEventListener("click", function () {
                 var action = btn.getAttribute("data-support-action");
                 if (action === "chat") { toast(M3akI18n.t("support.toast.chat")); }
-                if (action === "ai") { toast(M3akI18n.t("support.toast.ai")); }
+                if (action === "ai") { window.location.href = "/pages/app/assistant.html"; }
             });
         });
 
@@ -597,7 +569,7 @@
             <div class="flex flex-col items-center gap-2 text-center md:flex-row md:justify-between md:gap-6 md:border-b md:border-black/10 md:pb-5 md:text-start md:dark:border-white/10">
                 <p class="text-base font-extrabold tracking-tight text-[#0B6B45] dark:text-[#2ED573] md:text-lg" data-i18n="brand.name">M3ak Morocco</p>
 
-                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
+                <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs md:gap-x-6 md:text-xs" aria-label="Footer" data-i18n-aria-label="footer.label">
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.privacy">Privacy Policy</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.terms">Terms of Service</a>
                     <a href="#" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]" data-i18n="footer.legal">Legal Notice</a>
@@ -605,11 +577,11 @@
                     <a href="/pages/app/support.html" class="font-semibold text-[#0B6B45] transition-colors hover:underline dark:text-[#2ED573]" data-i18n="footer.helpCenter">Help Center</a>
                 </nav>
 
-                <p class="hidden text-[11px] text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
+                <p class="hidden text-xs text-slate-500 dark:text-slate-400 md:block md:whitespace-nowrap" data-i18n="footer.rights">© 2026 M3ak Digital Identity. All rights reserved.</p>
             </div>
 
             <!-- Compact info — phones only -->
-            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-[11px] dark:border-white/10 md:hidden">
+            <div class="mt-4 space-y-1.5 border-t border-black/10 pt-4 text-center text-xs dark:border-white/10 md:hidden">
                 <p class="flex items-center justify-center gap-1.5" data-i18n="footer.address">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
                     Vala Bleu · Agadir, Morocco
@@ -628,14 +600,14 @@
                         +212 5 22 XX XX XX
                     </a>
                 </p>
-                <p class="pt-1 text-[10px] text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
+                <p class="pt-1 text-xs text-slate-500 dark:text-slate-500" data-i18n="footer.copyCompact">© 2026 M3ak Digital Identity · All times GMT+1</p>
             </div>
 
             <!-- Full columns — tablet and up -->
             <div class="mt-8 hidden gap-8 md:grid md:grid-cols-3">
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.contactUs">Contact Us</h2>
                     <p class="mb-1 flex items-center gap-2 text-[13px]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-[#0B6B45] dark:text-[#2ED573]" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>
                         <a href="mailto:support@m3ak.ma" class="transition-colors hover:text-[#0B6B45] dark:hover:text-[#2ED573]">support@m3ak.ma</a>
@@ -647,7 +619,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.workingHours">Working Hours</h2>
                     <p class="mb-1 text-[13px]" data-i18n="footer.weekdays">Monday - Friday: 8am - 8pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.saturday">Saturday: 10am - 4pm</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.sunday">Sunday: Closed</p>
@@ -655,7 +627,7 @@
                 </section>
 
                 <section>
-                    <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.09em] text-slate-900 dark:text-white" data-i18n="footer.hq">Global HQ</h2>
                     <p class="mb-1 text-[13px]">Vala Bleu</p>
                     <p class="mb-1 text-[13px]" data-i18n="footer.agadir">Agadir</p>
                     <p class="text-[13px]" data-i18n="footer.morocco">Morocco</p>
