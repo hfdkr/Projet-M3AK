@@ -1,13 +1,39 @@
 {
   "name": "m3ak-morocco",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "start": "node --env-file=.env server.js",
-    "offline": "node server.js --offline"
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=24"
   },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.25.0",
-    "express": "^5.3.0"
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build -w frontend",
+    "dev": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "start": "npm start -w backend",
+    "db:generate": "npm run db:generate -w backend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "admin:create": "npm run admin:create -w backend",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck -w frontend",
+    "test:backend": "npm test -w backend",
+    "test:frontend": "npm test -w frontend",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:e2e": "playwright test -c e2e/playwright.config.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "typescript-eslint": "8.77.0"
   }
 }
