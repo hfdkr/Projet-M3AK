@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+
+/* Design tokens. Documented in docs/DESIGN_SYSTEM.md: change both together.
+   Components use the semantic names only, so dark mode needs no per-component rules. */
+:root {
+  --canvas: #f4f7f3;
+  --surface: #ffffff;
+  --sunken: #e8eee8;
+  --line: #d3ddd5;
+  --line-strong: #7b8c82;
+  --ink: #0e1f17;
+  --muted: #4b5e54;
+  --brand: #0b6b45;
+  --brand-strong: #084f34;
+  --brand-soft: #dff0e6;
+  --on-brand: #ffffff;
+  --majorelle: #3d36c4;
+  --majorelle-soft: #e8e7fb;
+  --saffron: #f2b01e;
+  --success: #0b6b45;
+  --success-soft: #dff0e6;
+  --warning: #7a4b00;
+  --warning-soft: #fdf0cf;
+  --danger: #b3261e;
+  --danger-soft: #fce8e6;
+  color-scheme: light;
+}
+.dark {
+  --canvas: #0a120e;
+  --surface: #121c17;
+  --sunken: #1b2822;
+  --line: #2a3a32;
+  --line-strong: #74877c;
+  --ink: #eaf2ed;
+  --muted: #a5b6ac;
+  --brand: #4fc78e;
+  --brand-strong: #7ddcae;
+  --brand-soft: #143526;
+  --on-brand: #06120c;
+  --majorelle: #a9a4ff;
+  --majorelle-soft: #22204a;
+  --saffron: #f2b01e;
+  --success: #4fc78e;
+  --success-soft: #143526;
+  --warning: #f5c55a;
+  --warning-soft: #362a0d;
+  --danger: #ff9b92;
+  --danger-soft: #3f1a17;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-majorelle: var(--majorelle);
+  --color-majorelle-soft: var(--majorelle-soft);
+  --color-saffron: var(--saffron);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+@theme {
+  --font-sans: "Hanken Grotesk Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-h1: clamp(2rem, 1.55rem + 1.7vw, 2.75rem);
+  --text-h1--line-height: 1.12;
+  --text-h2: clamp(1.625rem, 1.4rem + 0.95vw, 2.125rem);
+  --text-h2--line-height: 1.2;
+  --text-h3: clamp(1.25rem, 1.18rem + 0.3vw, 1.4375rem);
+  --text-h3--line-height: 1.3;
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.4;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --shadow-float: 0 12px 32px -12px rgb(6 30 20 / 0.28);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scrollbar-gutter: stable; }
+  body { @apply bg-canvas font-sans text-body text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-bold text-balance; }
+  h1, h2 { letter-spacing: -0.02em; }
+  /* Arabic letters join: negative tracking breaks them, and they need more height. */
+  :lang(ar) :is(h1, h2) { letter-spacing: 0; line-height: 1.4; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--majorelle); outline-offset: 2px; border-radius: 4px; }
+  button, [role="button"], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  [dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+  dialog::backdrop { background: rgb(6 18 12 / 0.55); }
+}
+
+@utility shell { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+@utility card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
+
+/* Skeletons: the sheen moves with transform only, so it costs no layout or paint. */
+.skeleton { position: relative; overflow: hidden; background: var(--sunken); border-radius: 0.5rem; }
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 65%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: sheen 1.5s infinite;
+}
+@keyframes sheen { to { transform: translateX(100%); } }
+
+/* Page change: a short cross-fade made by the browser (React Router viewTransition). */
+::view-transition-old(root) { animation-duration: 90ms; }
+::view-transition-new(root) { animation-duration: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .skeleton::after { display: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
