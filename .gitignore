@@ -8,3 +8,6 @@ text.txt
 
 node_modules/
 .env
+
+# Local backups must never be published
+.backup/
