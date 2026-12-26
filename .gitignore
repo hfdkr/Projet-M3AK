@@ -9,6 +9,7 @@ text.txt
 node_modules/
 .env
 
+
 # Local AI Agent Skills
 .agents/skills/
 .claude/skills/
@@ -23,3 +24,4 @@ test-results/
 backend/backups/
 .env.*
 !.env.example
+
