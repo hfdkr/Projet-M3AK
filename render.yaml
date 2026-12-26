@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Render Blueprint of M3AK 2.0. It does nothing until a Blueprint is created from it in the Render Dashboard.
+# Read docs/RENDER_DEPLOYMENT_PLAN.md first. This file must never contain a secret.
+
+previews:
+  generation: "off" # A preview would create a second paid service and database.
+
+services:
+  # One service for the site and the API. Two addresses under onrender.com count as two sites for a browser,
+  # which would then not send the sign-in cookie.
+  - type: web
+    name: m3ak-production
+    runtime: node
+    plan: 0.5c-512mb # Paid: a free service sleeps and cannot run the migration step.
+    region: frankfurt # The closest to Morocco. Same region as the database. Cannot be changed later.
+    numInstances: 1
+    autoDeployTrigger: "off" # A push never changes the live site; each release is started by hand.
+    buildCommand: npm ci --include=dev && npm run db:generate && npm run build
+    preDeployCommand: npm run db:release # If it fails, the version online stays online.
+    initialDeployHook: npm run db:seed # Once, after the first successful deployment.
+    # Without npm in between, so the stop signal reaches the server. The heap limit keeps memory under the 512 MB of the plan.
+    startCommand: node --max-old-space-size=256 backend/src/server.js
+    healthCheckPath: /api/v1/health
+    maxShutdownDelaySeconds: 30
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: m3ak-production-db
+          property: connectionString
+      - key: TRUST_PROXY
+        value: "1" # Provisional: measure it after the first deployment, as the plan explains.
+      # Set by hand in the Dashboard, only when needed: APP_ORIGIN (custom domain), ANTHROPIC_API_KEY (secret).
+
+databases:
+  - name: m3ak-production-db
+    databaseName: m3ak_production # npm run db:release refuses any other name.
+    plan: 0.1c-256mb # Paid: continuous backups. A free one expires after 30 days.
+    diskSizeGB: 5
+    storageAutoscalingEnabled: true # A full disk suspends the database. Growth is billed.
+    region: frankfurt
+    postgresMajorVersion: "18"
+    ipAllowList: [] # Only services in the same Render region can connect.

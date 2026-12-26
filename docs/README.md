@@ -18,5 +18,6 @@ Start with the [IMPLEMENTATION_REPORT](IMPLEMENTATION_REPORT.md).
 | [SECURITY_AUDIT](SECURITY_AUDIT.md) | Findings, address protection, open points |
 | [DEPENDENCIES](DEPENDENCIES.md) | Packages, Dependabot, known alerts |
 | [DEPLOYMENT](DEPLOYMENT.md) | Settings, steps, warning about the live site |
+| [RENDER_DEPLOYMENT_PLAN](RENDER_DEPLOYMENT_PLAN.md) | Render: configuration, costs, steps, what was tested |
 | [ENGINEERING_QUALITY_REPORT](ENGINEERING_QUALITY_REPORT.md) | Test results and measurements |
 | [PROJECT_AUDIT](PROJECT_AUDIT.md), [REACT_MIGRATION_REPORT](REACT_MIGRATION_REPORT.md) | The first version and the move to React |

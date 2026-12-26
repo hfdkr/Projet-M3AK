@@ -8,6 +8,7 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
+    "db:release": "node scripts/release-target.js && prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "db:validate": "prisma validate",
     "db:seed": "node --env-file-if-exists=.env prisma/seed.js",

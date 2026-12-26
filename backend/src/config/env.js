@@ -35,7 +35,8 @@ const schema = z
     message: "must be an https:// origin in production",
   });
 
-const parsed = schema.safeParse(process.env);
+// Render gives a service its own public address; APP_ORIGIN replaces it once there is a custom domain.
+const parsed = schema.safeParse({ ...process.env, APP_ORIGIN: process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL });
 if (!parsed.success) {
   // Names and reasons only: values may be secrets.
   const problems = parsed.error.issues.map((issue) => `  ${issue.path.join(".")}: ${issue.message}`);
