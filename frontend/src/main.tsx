@@ -1,11 +1,23 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@/app/App";
+import { preloadOnIntent } from "@/app/preload";
+import { sessionQuery } from "@/features/auth/session";
+import { en } from "@/i18n/en";
 import { initialLang, loadDictionary } from "@/i18n/i18n";
+import { queryClient } from "@/lib/query";
 import "@/styles/app.css";
 
-const lang = initialLang();
-const dictionary = await loadDictionary(lang);
+// Asked at once, while the translation and the page load: private pages wait for this answer.
+void queryClient.prefetchQuery(sessionQuery());
+preloadOnIntent();
+
+const saved = initialLang();
+// A translation that cannot be downloaded must not leave a blank page.
+const { lang, dictionary } = await loadDictionary(saved).then(
+  (loaded) => ({ lang: saved, dictionary: loaded }),
+  () => ({ lang: "en" as const, dictionary: en }),
+);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

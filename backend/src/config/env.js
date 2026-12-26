@@ -8,6 +8,7 @@ const schema = z
     PORT: z.coerce.number().int().min(0).max(65535).default(3000),
     DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//, "must be a postgresql:// URL"),
     APP_ORIGIN: z.url().optional(),
+    SITE_DIR: z.string().min(1).optional(),
     TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
     DB_POOL_MAX: positive(10),
     DB_CONNECT_TIMEOUT_MS: positive(5_000),

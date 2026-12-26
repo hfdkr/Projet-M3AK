@@ -4,6 +4,7 @@ import express from "express";
 import helmet from "helmet";
 import prisma from "./config/database.js";
 import env from "./config/env.js";
+import { assets } from "./middleware/assets.middleware.js";
 import { loadUser } from "./middleware/auth.middleware.js";
 import { privateByDefault } from "./middleware/cache.middleware.js";
 import { csrfGuard } from "./middleware/csrf.middleware.js";
@@ -19,9 +20,8 @@ import serviceRoutes from "./modules/services/services.routes.js";
 import userRoutes from "./modules/users/users.routes.js";
 import { legacyRedirects } from "./utils/legacy-redirects.js";
 
-const SITE = fileURLToPath(new URL("../../frontend/dist", import.meta.url));
+const SITE = env.SITE_DIR ?? fileURLToPath(new URL("../../frontend/dist", import.meta.url));
 const DAY_MS = 86_400_000;
-const YEAR_MS = 365 * DAY_MS;
 
 const securityHeaders = helmet({
   contentSecurityPolicy: {
@@ -41,7 +41,7 @@ const securityHeaders = helmet({
       ...(env.isProduction && { upgradeInsecureRequests: [] }),
     },
   },
-  strictTransportSecurity: env.isProduction && { maxAge: YEAR_MS / 1000, includeSubDomains: true },
+  strictTransportSecurity: env.isProduction && { maxAge: (365 * DAY_MS) / 1000, includeSubDomains: true },
   referrerPolicy: { policy: "strict-origin-when-cross-origin" },
 });
 
@@ -75,8 +75,7 @@ export function createApp() {
   app.use("/api/v1", createApi(protection));
   app.use("/api", apiNotFound);
   app.use(legacyRedirects);
-  // Files under /assets carry a content hash in their name.
-  app.use("/assets", express.static(path.join(SITE, "assets"), { immutable: true, maxAge: YEAR_MS }));
+  app.use("/assets", assets(path.join(SITE, "assets")));
   app.use(express.static(SITE, { index: false, maxAge: DAY_MS }));
   // Every other address is a page of the single-page app, which has its own "not found" screen.
   app.get(/^\/(?!.*\.[a-z0-9]+$)/, (req, res) => res.set("Cache-Control", "no-cache").sendFile(path.join(SITE, "index.html")));

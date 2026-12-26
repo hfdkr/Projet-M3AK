@@ -65,8 +65,11 @@ describe("login and logout", () => {
   });
 
   it("revokes the session on the server at logout", async () => {
-    const { post, agent } = await signedIn(app);
-    const cookie = agent.jar.getCookie("m3ak_session", { path: "/", secure: false, script: false }).toValueString();
+    const { email } = await signedIn(app);
+    const { post } = client(app);
+    const login = await post("/auth/login", { email, password: PASSWORD }).expect(200);
+    const [cookie] = login.headers["set-cookie"][0].split(";");
+    await client(app).get("/users/me").set("Cookie", cookie).expect(200);
     await post("/auth/logout").expect(204);
     await client(app).get("/users/me").set("Cookie", cookie).expect(401);
   });

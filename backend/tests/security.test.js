@@ -69,7 +69,7 @@ describe("IP protection", () => {
     const bot = "203.0.113.30";
     const first = proxied();
     await times(RULES.register.limit + 1, () => register(first.from(bot)));
-    await prisma.blockedIp.updateMany({ data: { expiresAt: new Date(Date.now() - 1000) } });
+    await prisma.blockedIp.updateMany({ data: { blockedAt: new Date(Date.now() - 2000), expiresAt: new Date(Date.now() - 1000) } });
     const second = proxied();
     await second.from(bot).get("/categories").expect(200);
     await cleanUpSecurityData();

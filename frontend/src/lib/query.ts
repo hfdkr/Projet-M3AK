@@ -1,7 +1,10 @@
-import { MutationCache, QueryCache, QueryClient, type Query } from "@tanstack/react-query";
+import { MutationCache, QueryCache, QueryClient, onlineManager, type Query } from "@tanstack/react-query";
 import type { PersistedClient, Persister } from "@tanstack/react-query-persist-client";
 import { del, get, set } from "idb-keyval";
 import { ApiError, isTransient } from "./api";
+
+// The library assumes a connection until an event says otherwise: a page opened offline gets none.
+onlineManager.setOnline(navigator.onLine);
 
 const MINUTE = 60_000;
 export const DAY = 24 * 60 * MINUTE;

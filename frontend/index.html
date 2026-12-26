@@ -10,7 +10,21 @@
     <script src="/boot.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shown until the app starts, then replaced: the frame of a page instead of a blank screen. -->
+    <div id="root">
+      <div class="h-8 bg-[#063d2a]"></div>
+      <div class="h-16 border-b border-line bg-surface">
+        <div class="shell flex h-full items-center gap-2 text-xl font-extrabold tracking-tight">
+          <svg viewBox="0 0 48 48" aria-hidden="true" class="size-8 text-brand" fill="currentColor"><path d="M24 2l6.44 6.44H39.56v9.12L46 24l-6.44 6.44v9.12h-9.12L24 46l-6.44-6.44H8.44v-9.12L2 24l6.44-6.44V8.44h9.12z" /></svg>
+          M3ak
+        </div>
+      </div>
+      <div class="shell grid gap-6 py-10" aria-hidden="true">
+        <span class="skeleton block h-10 w-64 max-w-full"></span>
+        <span class="skeleton block h-5 w-96 max-w-full"></span>
+        <span class="skeleton block h-72 rounded-card"></span>
+      </div>
+    </div>
     <noscript>M3ak needs JavaScript. In an emergency in Morocco call 19 (police), 15 (ambulance, fire) or 177 (gendarmerie).</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

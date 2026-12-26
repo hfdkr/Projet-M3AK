@@ -11,8 +11,10 @@ export const ORIGIN = env.APP_ORIGIN;
 export const PASSWORD = "a long test password";
 
 // These tests empty the database. Refuse anything not clearly made for that.
-if (!env.isTest || !/test/.test(new URL(env.DATABASE_URL).pathname)) {
-  throw new Error("Tests need NODE_ENV=test and a DATABASE_URL whose database name contains 'test'");
+const target = new URL(env.DATABASE_URL);
+const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(target.hostname);
+if (!env.isTest || !isLocal || !/test/.test(target.pathname)) {
+  throw new Error("Tests need NODE_ENV=test and a local DATABASE_URL whose database name contains 'test'");
 }
 
 export async function resetDatabase() {

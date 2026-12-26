@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement;
   var read = function (key) {
-    try { return localStorage.getItem(key); } catch (e) { return null; }
+    try { return localStorage.getItem(key); } catch { return null; }
   };
   var theme = read("m3ak.theme");
   if (theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) root.classList.add("dark");
@@ -10,5 +10,5 @@
   if (lang === "fr" || lang === "ar") root.lang = lang;
   if (lang === "ar") root.dir = "rtl";
   // Left by M3ak 1.x: a local copy of the profile, medical details included.
-  try { localStorage.removeItem("m3ak.session"); } catch (e) { /* storage blocked */ }
+  try { localStorage.removeItem("m3ak.session"); } catch { /* storage blocked */ }
 })();

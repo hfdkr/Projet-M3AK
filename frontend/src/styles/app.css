@@ -29,27 +29,28 @@
   --danger-soft: #fce8e6;
   color-scheme: light;
 }
+/* Dark mode is the deep green of glazed tiles, not black: surfaces get lighter as they come closer. */
 .dark {
-  --canvas: #0a120e;
-  --surface: #121c17;
-  --sunken: #1b2822;
-  --line: #2a3a32;
-  --line-strong: #74877c;
+  --canvas: #0b2a20;
+  --surface: #123629;
+  --sunken: #1a4535;
+  --line: #27523f;
+  --line-strong: #86a899;
   --ink: #eaf2ed;
-  --muted: #a5b6ac;
-  --brand: #4fc78e;
-  --brand-strong: #7ddcae;
-  --brand-soft: #143526;
+  --muted: #b0c6ba;
+  --brand: #7ddcae;
+  --brand-strong: #a3ebc8;
+  --brand-soft: #1d4d3a;
   --on-brand: #06120c;
-  --majorelle: #a9a4ff;
-  --majorelle-soft: #22204a;
+  --majorelle: #c2beff;
+  --majorelle-soft: #33316b;
   --saffron: #f2b01e;
-  --success: #4fc78e;
-  --success-soft: #143526;
+  --success: #7ddcae;
+  --success-soft: #1d4d3a;
   --warning: #f5c55a;
-  --warning-soft: #362a0d;
-  --danger: #ff9b92;
-  --danger-soft: #3f1a17;
+  --warning-soft: #4a3a12;
+  --danger: #ffb8b0;
+  --danger-soft: #55261f;
   color-scheme: dark;
 }
 
