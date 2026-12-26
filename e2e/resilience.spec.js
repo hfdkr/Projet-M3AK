@@ -68,7 +68,7 @@ test("emergency numbers work offline, in Arabic too, and no API answer is in the
 
 test("old addresses lead to the new pages", async ({ page }) => {
   await page.goto("/pages/app/housing.html");
-  await expect(page).toHaveURL(/\/services\?category=housing/);
+  await expect(page).toHaveURL(/\/en\/services\?category=housing/);
   await page.goto("/pages/auth/login.html");
-  await expect(page).toHaveURL(/\/login$/);
+  await expect(page).toHaveURL(/\/en\/login$/);
 });

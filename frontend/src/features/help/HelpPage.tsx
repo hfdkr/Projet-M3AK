@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/i18n";
 export default function HelpPage() {
   const { t } = useI18n();
   return (
-    <div className="shell grid gap-8 py-10">
+    <div className="shell page">
       <PageHeader title={t.help.title} lead={t.help.lead} />
       <div className="max-w-3xl divide-y divide-line border-y border-line">
         {t.help.faq.map(({ q, a }) => (
@@ -19,8 +19,8 @@ export default function HelpPage() {
         ))}
       </div>
       <section className="card flex max-w-3xl flex-wrap items-center justify-between gap-4 p-6">
-        <div><h2 className="text-h3">{t.help.stillTitle}</h2><p className="text-muted">{t.help.stillText}</p></div>
-        <ButtonLink to="/assistant" variant="secondary">{t.nav.assistant}</ButtonLink>
+        <div><h2>{t.help.stillTitle}</h2><p className="text-muted">{t.help.stillText}</p></div>
+        <div className="flex flex-wrap gap-3"><ButtonLink to="/assistant" variant="secondary">{t.nav.assistant}</ButtonLink><ButtonLink to="/contact" variant="secondary">{t.nav.contact}</ButtonLink></div>
       </section>
     </div>
   );

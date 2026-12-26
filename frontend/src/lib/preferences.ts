@@ -1,5 +1,5 @@
 /** Theme and language only. Nothing personal goes to localStorage. */
-type Preference = "m3ak.theme" | "m3ak.language" | "m3ak.notice";
+type Preference = "m3ak.theme" | "m3ak.language";
 
 export function readPreference(key: Preference) {
   try {

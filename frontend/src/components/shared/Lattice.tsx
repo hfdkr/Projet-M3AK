@@ -1,16 +1,17 @@
 import { useId } from "react";
-import { KHATAM_PATH } from "@/components/ui/Khatam";
+import { CROSS, PITCH, STAR, toPath } from "@/lib/zellige";
 
-/** Zellige background: stars joined by crosses, drawn as one repeated SVG tile. */
+/** The star-and-cross pattern as a quiet line drawing, repeated from one SVG tile. */
 export function Lattice({ className = "" }: { className?: string }) {
   const id = useId();
+  const half = PITCH / 2;
   return (
     <svg aria-hidden="true" className={className}>
       <defs>
-        <pattern id={id} width="88" height="88" patternUnits="userSpaceOnUse">
-          <g fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d={KHATAM_PATH} transform="translate(20 20)" />
-            <path d="M66 44h22M0 44h22M44 0v22M44 66v22" />
+        <pattern id={id} width={PITCH} height={PITCH} patternUnits="userSpaceOnUse" patternTransform="scale(2)">
+          <g fill="none" stroke="currentColor" strokeWidth="0.7">
+            <path d={toPath(STAR, half, half)} />
+            {[[0, 0], [PITCH, 0], [0, PITCH], [PITCH, PITCH]].map(([x, y]) => <path key={`${x}-${y}`} d={toPath(CROSS, x, y)} />)}
           </g>
         </pattern>
       </defs>

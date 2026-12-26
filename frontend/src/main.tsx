@@ -4,7 +4,8 @@ import { App } from "@/app/App";
 import { preloadOnIntent } from "@/app/preload";
 import { sessionQuery } from "@/features/auth/session";
 import { en } from "@/i18n/en";
-import { initialLang, loadDictionary } from "@/i18n/i18n";
+import { loadDictionary, preferredLang } from "@/i18n/i18n";
+import { langInPath } from "@/lib/navigation";
 import { queryClient } from "@/lib/query";
 import "@/styles/app.css";
 
@@ -12,10 +13,10 @@ import "@/styles/app.css";
 void queryClient.prefetchQuery(sessionQuery());
 preloadOnIntent();
 
-const saved = initialLang();
+const wanted = langInPath(location.pathname) ?? preferredLang();
 // A translation that cannot be downloaded must not leave a blank page.
-const { lang, dictionary } = await loadDictionary(saved).then(
-  (loaded) => ({ lang: saved, dictionary: loaded }),
+const { lang, dictionary } = await loadDictionary(wanted).then(
+  (loaded) => ({ lang: wanted, dictionary: loaded }),
   () => ({ lang: "en" as const, dictionary: en }),
 );
 

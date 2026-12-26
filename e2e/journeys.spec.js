@@ -38,7 +38,9 @@ test("an administrator answers and the citizen sees it", async ({ page, browser 
 
   const adminPage = await (await browser.newContext()).newPage();
   await signIn(adminPage, createAdmin());
-  await expect(adminPage).toHaveURL(/\/admin$/);
+  await expect(adminPage).toHaveURL(/\/en\/admin$/);
+  await expect(adminPage.getByRole("link", { name: /Requests to open/ })).toBeVisible();
+  await adminPage.getByRole("navigation", { name: "Administration sections" }).getByRole("link", { name: "Requests" }).click();
   await adminPage.getByLabel("Search", { exact: true }).fill(reference);
   await adminPage.getByRole("button", { name: "Search" }).click();
   await adminPage.getByRole("link", { name: reference }).click();
@@ -53,6 +55,11 @@ test("an administrator answers and the citizen sees it", async ({ page, browser 
 
   await page.goto("/dashboard");
   await expect(page.getByText(/Something is missing/)).toBeVisible();
+  await page.getByRole("link", { name: "Notifications, 1 unread", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Notifications", level: 1 })).toBeVisible();
+  await page.getByRole("main").getByRole("link", { name: /Birth certificate/ }).click();
+  await expect(page.getByText("Please give the year of the record.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Notifications", exact: true })).toBeVisible();
   await page.goto(requestUrl);
   await expect(page.getByText("Please give the year of the record.")).toBeVisible();
 });
@@ -60,7 +67,12 @@ test("an administrator answers and the citizen sees it", async ({ page, browser 
 test("an administrator edits a service and visitors see the change", async ({ page }) => {
   await signIn(page, createAdmin());
   await page.goto("/admin/services");
-  await page.getByRole("button", { name: "Next" }).click();
+  const wanted = page.getByRole("button", { name: "Edit: Vehicle registration" });
+  while (!(await wanted.isVisible())) {
+    const [next] = [page.getByRole("button", { name: "Next" })];
+    await Promise.all([page.waitForResponse((response) => response.url().includes("/admin/services")), next.click()]);
+    await page.waitForTimeout(200);
+  }
   await page.getByRole("button", { name: "Edit: Vehicle registration" }).click();
   const summary = `Register a vehicle. Updated ${crypto.randomUUID().slice(0, 6)}`;
   await page.getByLabel("Summary (English)").fill(summary);
@@ -76,7 +88,7 @@ test("two people on one browser never see each other's data", async ({ page }) =
   const requestPath = new URL(page.url()).pathname;
   await page.getByRole("button", { name: "Account menu" }).click();
   await page.getByRole("button", { name: "Sign out" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/en$/);
 
   await signUp(page, "Youssef Bennani");
   await page.goto("/requests");

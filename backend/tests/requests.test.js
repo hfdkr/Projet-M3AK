@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { client, createApp, findService, prisma, requestBody, resetDatabase, signedIn } from "./helpers.js";
+import { CATALOGUE, client, createApp, findService, prisma, requestBody, resetDatabase, signedIn } from "./helpers.js";
 
 const app = createApp();
 let citizen, stranger, admin;
@@ -17,7 +17,7 @@ describe("catalogue", () => {
   it("is public, cacheable, and finds services in the three languages", async () => {
     const visitor = client(app);
     const categories = await visitor.get("/categories").expect(200);
-    assert.equal(categories.body.data.length, 8);
+    assert.equal(categories.body.data.length, CATALOGUE.length);
     assert.match(categories.headers["cache-control"], /public/);
     for (const q of ["birth", "NAISSANCE", "الولادة", "certificat residence"]) {
       const res = await visitor.get(`/services?q=${encodeURIComponent(q)}`).expect(200);

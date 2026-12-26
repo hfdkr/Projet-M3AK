@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { Alert } from "@/components/ui/Feedback";
 import { Input } from "@/components/ui/Field";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useI18n } from "@/i18n/i18n";
@@ -20,18 +21,32 @@ export default function TransportPage() {
   const form = useRef<HTMLFormElement>(null);
   const [trip, setTrip] = useState<Trip | null>(null);
 
+  const [isRefused, setRefused] = useState(false);
+  const startFromHere = () => {
+    setRefused(false);
+    if (!("geolocation" in navigator)) return setRefused(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => { (form.current!.elements.namedItem("from") as HTMLInputElement).value = `${coords.latitude.toFixed(4)}, ${coords.longitude.toFixed(4)}`; },
+      () => setRefused(true),
+      { timeout: 12_000, maximumAge: 5 * 60_000 },
+    );
+  };
   const swap = () => {
     const { from, to } = form.current!.elements as unknown as Record<"from" | "to", HTMLInputElement>;
     [from.value, to.value] = [to.value, from.value];
   };
 
   return (
-    <div className="shell grid gap-8 py-10">
+    <div className="shell page">
       <PageHeader title={t.transport.title} lead={t.transport.lead} />
       <div className="grid items-start gap-6 lg:grid-cols-[24rem_minmax(0,1fr)]">
         <form ref={form} className="card grid gap-5 p-6" onSubmit={(event) => setTrip(readForm(event, "from", "to", "mode") as Trip)}>
           <Input label={t.transport.from} name="from" required maxLength={120} placeholder={t.transport.fromPlaceholder} />
-          <Button variant="quiet" className="justify-self-start" onClick={swap}><Icon name="swap" />{t.transport.swap}</Button>
+          <div className="-mt-3 flex flex-wrap">
+            <Button variant="quiet" className="px-2" onClick={startFromHere}><Icon name="locate" />{t.transport.here}</Button>
+            <Button variant="quiet" className="px-2" onClick={swap}><Icon name="swap" />{t.transport.swap}</Button>
+          </div>
+          {isRefused && <Alert tone="warning">{t.transport.hereRefused}</Alert>}
           <Input label={t.transport.to} name="to" required maxLength={120} placeholder={t.transport.toPlaceholder} />
           <fieldset className="grid gap-1">
             <legend className="mb-1.5 font-semibold">{t.transport.mode}</legend>

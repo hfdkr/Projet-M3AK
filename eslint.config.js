@@ -8,7 +8,7 @@ export default tseslint.config(
   { ignores: ["**/dist/**", "**/node_modules/**", ".backup/**", "js/**", "server.js", "pages/**"] },
   js.configs.recommended,
   {
-    files: ["**/*.js"],
+    files: ["**/*.{js,mjs}"],
     languageOptions: { globals: globals.node },
     rules: { "no-unused-vars": ["error", { argsIgnorePattern: "^(req|res|next|_)$" }], eqeqeq: "error", "no-console": "off" },
   },

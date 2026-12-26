@@ -1,5 +1,7 @@
 # M3AK 2.0: final report
 
+> Describes 2.0 as committed on 25 December 2026 (`da467d1`). Later work: [IMPLEMENTATION_REPORT](IMPLEMENTATION_REPORT.md).
+
 26 December 2026. Version 2.0 is on the local branch `m3ak-2.0`. It has not been pushed or deployed.
 
 ## Built and tested

@@ -8,7 +8,7 @@ export function FirstRequest() {
   return (
     <section className="card grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-2">
       <div className="grid gap-3">
-        <h2 className="text-h2">{t.dashboard.startTitle}</h2>
+        <h2>{t.dashboard.startTitle}</h2>
         <p className="text-muted">{t.dashboard.startText}</p>
         <div className="mt-2 flex flex-wrap gap-3">
           <ButtonLink to="/services">{t.dashboard.startAction}</ButtonLink>

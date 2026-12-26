@@ -7,7 +7,7 @@ export default function NotFoundPage() {
   const { t } = useI18n();
   useTitle(t.errors.notFoundTitle);
   return (
-    <div className="shell py-16">
+    <div className="shell page">
       <EmptyState
         isPage
         icon="search"

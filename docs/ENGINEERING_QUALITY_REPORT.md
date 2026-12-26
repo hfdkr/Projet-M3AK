@@ -1,5 +1,7 @@
 # Quality report
 
+> Describes 2.0 as committed on 25 December 2026 (`da467d1`). Later work: [IMPLEMENTATION_REPORT](IMPLEMENTATION_REPORT.md).
+
 Measured on 26 December 2026 on one Windows 11 computer: Node 24.15, PostgreSQL 19, Edge. The server and database ran on the same machine, so real network delays to a host are **not** included. Measure again after deployment.
 
 ## Checks

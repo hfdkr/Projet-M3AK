@@ -5,7 +5,7 @@ import type { RequestStatus } from "@/types/api";
 
 /** How many of the four stars are reached. */
 const REACHED: Record<RequestStatus, number> = { SUBMITTED: 1, IN_REVIEW: 2, ACTION_REQUIRED: 2, APPROVED: 3, REJECTED: 3, COMPLETED: 4, CANCELLED: 0 };
-const TONE: Partial<Record<RequestStatus, string>> = { ACTION_REQUIRED: "text-saffron", REJECTED: "text-danger" };
+const TONE: Partial<Record<RequestStatus, string>> = { ACTION_REQUIRED: "text-honey", REJECTED: "text-danger" };
 
 /** M3ak's signature: a request travels along four zellige stars that fill as it advances. */
 export function RequestPath({ status }: { status: RequestStatus }) {
@@ -31,7 +31,7 @@ export function RequestPath({ status }: { status: RequestStatus }) {
               </span>
             )}
             <Khatam filled={isDone} className={`z-10 size-9 transition-colors duration-500 ${tone}`}>
-              {isDone && <Icon name={isCurrent && TONE[status] ? "alert" : "check"} className={`size-4.5 ${status === "ACTION_REQUIRED" && isCurrent ? "text-[#0e1f17]" : "text-on-brand"}`} />}
+              {isDone && <Icon name={isCurrent && TONE[status] ? "alert" : "check"} className={`size-4.5 ${status === "ACTION_REQUIRED" && isCurrent ? "text-night" : "text-on-brand"}`} />}
             </Khatam>
             <span className={`text-caption font-semibold sm:text-small ${isDone ? "text-ink" : "text-muted"}`}>{label}</span>
           </li>

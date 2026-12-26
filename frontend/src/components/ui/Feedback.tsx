@@ -6,7 +6,7 @@ import { Icon, type IconName } from "./Icon";
 import { Khatam } from "./Khatam";
 
 const TONES = {
-  info: { box: "bg-majorelle-soft text-ink", icon: "text-majorelle", name: "info" },
+  info: { box: "bg-lagoon-soft text-ink", icon: "text-lagoon", name: "info" },
   success: { box: "bg-success-soft text-ink", icon: "text-success", name: "check" },
   warning: { box: "bg-warning-soft text-ink", icon: "text-warning", name: "alert" },
   danger: { box: "bg-danger-soft text-ink", icon: "text-danger", name: "alert" },
@@ -18,7 +18,7 @@ export function Alert({ tone = "info", title, children }: { tone?: keyof typeof 
     <div role={tone === "danger" ? "alert" : "status"} className={`flex gap-3 rounded-card p-4 ${box}`}>
       <Icon name={name} className={`mt-0.5 size-5 ${icon}`} />
       <div className="grid gap-1">
-        {title && <p className="font-bold">{title}</p>}
+        {title && <p className="font-semibold">{title}</p>}
         {children && <div>{children}</div>}
       </div>
     </div>
@@ -46,7 +46,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
   return (
     <div role="alert" className="card grid justify-items-center gap-3 px-6 py-12 text-center">
       <Icon name="alert" className="size-8 text-danger" />
-      <h2 className="text-h3">{t.errors.title}</h2>
+      <h2 className="text-h2">{t.errors.title}</h2>
       <p className="max-w-md text-muted">{errorText(error)}</p>
       {onRetry && <Button variant="secondary" onClick={onRetry}>{t.common.retry}</Button>}
     </div>

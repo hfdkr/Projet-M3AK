@@ -1,4 +1,5 @@
-import { Link, Navigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import { Link, Navigate } from "@/lib/navigation";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Feedback";
 import { Input, PasswordInput } from "@/components/ui/Field";

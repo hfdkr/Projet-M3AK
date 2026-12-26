@@ -3,6 +3,7 @@ import env from "../../config/env.js";
 import { HttpError } from "../../utils/errors.js";
 import { logger } from "../../utils/logger.js";
 import { offlineAnswer } from "./offline-answers.js";
+import { suggestServices } from "./suggestions.js";
 
 const LANGUAGES = { en: "English", fr: "French", ar: "Arabic" };
 const TIMEOUT_MS = 20_000;
@@ -11,8 +12,9 @@ const SYSTEM = `You are the assistant of M3ak Morocco, a student prototype of a 
 You help visitors find the right page and understand how the app works.
 
 Pages of the app: Home (dashboard), Services (catalogue: civil registry, identity and travel,
-housing, education, employment, health, taxes and payments, driving and transport), My requests,
-Trip planner, Emergency, Help, Profile.
+housing, education, employment, health, social support, taxes, bills, business, law, family,
+administration, youth, skills, driving and transport), Guides, Nearby (map of hospitals, pharmacies,
+police and offices), My requests, Saved services, Trip planner, Emergency, Help, Contact, Profile.
 To submit a request: open Services, choose a service, press "Start a request", fill the form.
 To follow a request: open My requests.
 
@@ -31,7 +33,8 @@ const client = env.ANTHROPIC_API_KEY
 
 /** Conversations are neither stored nor logged; the browser holds the history. */
 export async function ask({ question, history, lang }) {
-  if (!client) return { answer: offlineAnswer(question, lang), mode: "offline" };
+  const services = await suggestServices(question);
+  if (!client) return { answer: offlineAnswer(question, lang, services), mode: "offline", services };
   try {
     const reply = await client.messages.create({
       model: env.ASSISTANT_MODEL,
@@ -44,7 +47,7 @@ export async function ask({ question, history, lang }) {
     });
     const block = reply.content.find((item) => item.type === "text");
     if (!block) throw new Error("empty reply");
-    return { answer: block.text, mode: "ai" };
+    return { answer: block.text, mode: "ai", services };
   } catch (error) {
     logger.error("assistant.provider_error", { code: error.status ?? error.name });
     throw new HttpError(502, "ASSISTANT_UNAVAILABLE", "The assistant is not available right now");

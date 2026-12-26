@@ -1,8 +1,15 @@
 # Documentation
 
+Start with the [IMPLEMENTATION_REPORT](IMPLEMENTATION_REPORT.md).
+
 | Page | Answers |
 |---|---|
-| [FINAL_PROJECT_REPORT](FINAL_PROJECT_REPORT.md) | What is done, what is not, what needs a decision |
+| [IMPLEMENTATION_REPORT](IMPLEMENTATION_REPORT.md) | The latest work: what changed, test results, limits |
+| [MASTER_IMPLEMENTATION_PLAN](MASTER_IMPLEMENTATION_PLAN.md) | Phases, state, next steps |
+| [FEATURE_INVENTORY](FEATURE_INVENTORY.md), [V1_V2_COMPARISON](V1_V2_COMPARISON.md) | Every feature; what version 1 had |
+| [SERVICE_CATALOGUE_SOURCES](SERVICE_CATALOGUE_SOURCES.md) | Every service with its label and official source; open data |
+| [CREATIVE_RESEARCH](CREATIVE_RESEARCH.md), [M3AK_CREATIVE_DIRECTION](M3AK_CREATIVE_DIRECTION.md) | Sites studied; the design idea |
+| [FINAL_PROJECT_REPORT](FINAL_PROJECT_REPORT.md) | The first delivery of 2.0 (25 December) |
 | [ARCHITECTURE](ARCHITECTURE.md) | How the parts fit, folders, routes, conventions |
 | [API](API.md) | Every endpoint |
 | [DATABASE_DESIGN](DATABASE_DESIGN.md) | Tables, rules, migrations, backups |

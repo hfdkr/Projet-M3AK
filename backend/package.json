@@ -11,6 +11,7 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:validate": "prisma validate",
     "db:seed": "node --env-file-if-exists=.env prisma/seed.js",
+    "catalogue:report": "node scripts/catalogue-report.js",
     "admin:create": "node --env-file-if-exists=.env scripts/create-admin.js",
     "test": "node --env-file-if-exists=.env.test --test --test-concurrency=1 \"tests/**/*.test.js\"",
     "ip:unblock": "node --env-file-if-exists=.env scripts/unblock-ip.js",

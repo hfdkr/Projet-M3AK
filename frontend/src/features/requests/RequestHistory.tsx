@@ -7,7 +7,7 @@ export function RequestHistory({ history }: { history: HistoryEntry[] }) {
   const { t, formatDateTime } = useI18n();
   return (
     <section className="card grid gap-4 p-6">
-      <h2 className="text-h3">{t.requests.history}</h2>
+      <h2 className="text-h2">{t.requests.history}</h2>
       <ol className="grid gap-5 border-s-2 border-line ps-5">
         {history.toReversed().map(({ id, toStatus, note, createdAt, changedBy }) => (
           <li key={id} className="grid justify-items-start gap-1.5">

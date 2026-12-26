@@ -17,6 +17,9 @@ Scope: the old static site and the new application, reviewed during development 
 | 9 | Medium | Catalogue admin | An `officialUrl` such as `javascript:…` would run on a citizen's page | http(s) only, checked by the API and the database | `requests.test.js`, `database.test.js` |
 | 10 | Medium | Requests | Double submission, or two administrators deciding at once | Unique submission id; the status is part of the update condition | Tests with simultaneous requests |
 | 11 | Medium | Browser caches | One person's data shown to the next on a shared computer | API answers `no-store`; private data stays in memory and is dropped at sign-out; only the public catalogue is kept | e2e "two people on one browser never see each other's data" |
+| 13 | Medium | Contact form | Open to everyone, so open to spam | 5 messages per hour and address, strict fields, read only by administrators | `content.test.js` |
+| 14 | Medium | Suspended account | A session opened before the suspension could go on | Suspending ends every session at once; administrators cannot be suspended | `content.test.js` |
+| 15 | Medium | Emergency card, position, viewed services | Health and location data | The card is never stored or sent. The position is asked only on a press, blurred, and sent only to OpenStreetMap. Views are counted without any identity; the personal list stays in the tab | e2e checks the card; code review for the rest |
 | 12 | High (advisory), low in practice | `prisma` 7.10.1 with `effect` and `mysql2` | `npm audit`: 4 high alerts. The packages are installed in production, but the running server loads neither | **Open.** Patched versions work in a copy and wait for approval. See [DEPENDENCIES](DEPENDENCIES.md) | Loaded packages recorded in the server and in Prisma commands |
 
 SQL injection: every query goes through Prisma with parameters. Cross-site scripting: React escapes text and there is no `dangerouslySetInnerHTML`.
@@ -33,6 +36,8 @@ SQL injection: every query goes through Prisma with parameters. Cross-site scrip
 | Requests the site never sends (bad origin, broken JSON, unknown endpoint, access denied) | 10 | Address blocked |
 | Search | 300 | Only search answers 429 |
 | Administration | 1000 | Only administration answers 429 |
+| Service views | 300 | Only the counter answers 429 |
+| Contact form | 5 per hour | Only the form answers 429 |
 | Sign-in | 8 per account and address, 100 per address | Only sign-in answers 429 |
 | New requests | 20 per hour per person | Only sending answers 429 |
 
@@ -60,6 +65,16 @@ Checked on 26 December 2026. Commit `4e50e40` of 25 December added the two files
 | Forks, Internet Archive | None found | |
 
 **Recommendation: do not rewrite the history.** The backup is 28 earlier copies of files that are public anyway, plus the matching patch. A search for keys, tokens, passwords, database addresses, real email addresses and computer paths found none. A search for keys in the history of every branch found only the placeholders in example settings. Rewriting would break clones and pull requests to hide nothing. If a secret is ever found in it, replace the secret first: someone may already have a copy.
+
+## Outside services
+
+| Service | When | What it receives |
+|---|---|---|
+| OpenStreetMap map images and Overpass search | On the Nearby page | The visitor's IP address, the area shown, the kind of place |
+| Google Maps | Only when a link is pressed | The trip or the search |
+| Anthropic | Only if the owner sets a key | The question typed in the assistant |
+
+The content security policy names the two OpenStreetMap addresses and no other outside address.
 
 ## Not done
 

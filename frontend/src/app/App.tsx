@@ -8,7 +8,7 @@ import type { Lang } from "@/types/api";
 import { router } from "./router";
 
 /** Change this when the shape of a public answer changes: older caches are then ignored. */
-const CACHE_VERSION = "1";
+const CACHE_VERSION = "2";
 
 export function App({ lang, dictionary }: { lang: Lang; dictionary: Dictionary }) {
   return (

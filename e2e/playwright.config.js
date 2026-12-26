@@ -19,6 +19,7 @@ export default defineConfig({
     command: "node src/server.js",
     cwd: "../backend",
     url: `http://localhost:${PORT}/api/v1/health`,
-    env: { NODE_ENV: "test", PORT: String(PORT), APP_ORIGIN: `http://localhost:${PORT}`, DATABASE_URL: process.env.DATABASE_URL ?? "", RATE_LIMIT_REGISTER: "1000", ...(process.env.SITE_DIR && { SITE_DIR: process.env.SITE_DIR }) },
+    // All tests share one address: the limits for a single visitor would block the second run. They have their own tests in backend/tests.
+    env: { NODE_ENV: "test", PORT: String(PORT), APP_ORIGIN: `http://localhost:${PORT}`, DATABASE_URL: process.env.DATABASE_URL ?? "", RATE_LIMIT_API: "50000", RATE_LIMIT_REGISTER: "1000", RATE_LIMIT_CONTACT: "1000", ...(process.env.SITE_DIR && { SITE_DIR: process.env.SITE_DIR }) },
   },
 });

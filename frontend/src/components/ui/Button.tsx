@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { Link, type LinkProps } from "react-router";
+import { Link, type LinkProps } from "@/lib/navigation";
 
 const BASE =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 py-2.5 text-center font-semibold transition duration-150 active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100";

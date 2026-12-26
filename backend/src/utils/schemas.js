@@ -22,5 +22,5 @@ export const localizedList = z.strictObject({ en: list, fr: list, ar: list });
 export const idParams = z.object({ id: z.uuid() });
 export const pagination = {
   page: z.coerce.number().int().min(1).max(10_000).default(1),
-  pageSize: z.coerce.number().int().min(1).max(50).default(20),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
 };

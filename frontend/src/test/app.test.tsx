@@ -18,19 +18,37 @@ describe("routes", () => {
     await userEvent.type(screen.getByLabelText("Password"), "a long password");
     await userEvent.click(main().getByRole("button", { name: "Sign in" }));
     expect(await screen.findByText("You have not sent any request yet")).toBeTruthy();
-    expect(router.state.location.pathname).toBe("/requests");
+    expect(router.state.location.pathname).toBe("/en/requests");
   });
 
   it("does not follow a return address on another site", async () => {
     stubApi({ "GET /auth/me": ok({ user: amina }), "GET /dashboard": emptyDashboard, "GET /categories": categories });
     const router = renderApp("/login?next=//evil.example");
-    await waitFor(() => expect(router.state.location.pathname).toBe("/dashboard"));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/en/dashboard"));
   });
 
   it("hides administration from citizens", async () => {
     stubApi({ "GET /auth/me": ok({ user: amina }) });
     renderApp("/admin");
     expect(await screen.findByText("You do not have access to this page.")).toBeTruthy();
+  });
+
+  it("keeps the address of an old link and adds the language", async () => {
+    stubApi(visitor);
+    const router = renderApp("");
+    await router.navigate("/help?from=mail");
+    await waitFor(() => expect(router.state.location.pathname + router.state.location.search).toBe("/en/help?from=mail"));
+  });
+
+  it("changes the texts, the direction and the address together", async () => {
+    stubApi(visitor);
+    const router = renderApp("/help");
+    await screen.findByRole("heading", { level: 1, name: "Help" });
+    await router.navigate("/ar/help");
+    await waitFor(() => expect(document.documentElement.dir).toBe("rtl"));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("المساعدة");
+    await router.navigate("/en/help");
+    await waitFor(() => expect(document.documentElement.dir).toBe("ltr"));
   });
 
   it("has a page for unknown addresses", async () => {
@@ -45,7 +63,7 @@ describe("dashboard", () => {
     stubApi({ "GET /auth/me": ok({ user: amina }), "GET /dashboard": emptyDashboard, "GET /categories": categories });
     renderApp("/dashboard");
     expect(await screen.findByText("Let's send your first request")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Choose a service" }).getAttribute("href")).toBe("/services");
+    expect(screen.getByRole("link", { name: "Choose a service" }).getAttribute("href")).toBe("/en/services");
   });
 
   it("shows topics while the requests are still loading", async () => {
@@ -121,7 +139,7 @@ describe("cache isolation", () => {
   it("an ended session clears private data at the next refused call", async () => {
     stubApi({ "GET /auth/me": ok({ user: amina }), "GET /dashboard": fail(401, "UNAUTHENTICATED"), "GET /categories": categories });
     const router = renderApp("/dashboard");
-    await waitFor(() => expect(router.state.location.pathname).toBe("/login"));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/en/login"));
     expect(queryClient.getQueryCache().findAll({ queryKey: ["user"] })).toHaveLength(0);
   });
 });

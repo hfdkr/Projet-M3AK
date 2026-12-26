@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Link } from "@/lib/navigation";
 import { useI18n } from "@/i18n/i18n";
 import { Icon } from "./Icon";
 
@@ -23,8 +23,8 @@ export function PageHeader({ title, lead, action, back }: Props) {
         </Link>
       )}
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="grid max-w-2xl gap-2">
-          <h1 className="text-h1">{title}</h1>
+        <div className="grid max-w-2xl min-w-0 grid-cols-[minmax(0,1fr)] gap-2">
+          <h1>{title}</h1>
           {lead && <p className="text-lead text-muted">{lead}</p>}
         </div>
         {action}

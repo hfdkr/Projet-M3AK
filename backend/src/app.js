@@ -10,11 +10,15 @@ import { privateByDefault } from "./middleware/cache.middleware.js";
 import { csrfGuard } from "./middleware/csrf.middleware.js";
 import { apiNotFound, createErrorHandler } from "./middleware/error.middleware.js";
 import adminRoutes from "./modules/admin/admin.routes.js";
+import articleRoutes from "./modules/articles/articles.routes.js";
 import assistantRoutes from "./modules/assistant/assistant.routes.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import categoryRoutes from "./modules/categories/categories.routes.js";
 import dashboardRoutes from "./modules/dashboard/dashboard.routes.js";
+import messageRoutes from "./modules/messages/messages.routes.js";
+import notificationRoutes from "./modules/notifications/notifications.routes.js";
 import requestRoutes from "./modules/requests/requests.routes.js";
+import savedRoutes from "./modules/saved/saved.routes.js";
 import { createProtection } from "./modules/security/protection.middleware.js";
 import serviceRoutes from "./modules/services/services.routes.js";
 import userRoutes from "./modules/users/users.routes.js";
@@ -22,6 +26,9 @@ import { legacyRedirects } from "./utils/legacy-redirects.js";
 
 const SITE = env.SITE_DIR ?? fileURLToPath(new URL("../../frontend/dist", import.meta.url));
 const DAY_MS = 86_400_000;
+// The "nearby" page, and only that page, talks to OpenStreetMap.
+const MAP_TILES = "https://tile.openstreetmap.org";
+const MAP_PLACES = "https://overpass-api.de";
 
 const securityHeaders = helmet({
   contentSecurityPolicy: {
@@ -30,9 +37,9 @@ const securityHeaders = helmet({
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'"],
-      imgSrc: ["'self'", "data:"],
+      imgSrc: ["'self'", "data:", MAP_TILES],
       fontSrc: ["'self'"],
-      connectSrc: ["'self'"],
+      connectSrc: ["'self'", MAP_PLACES],
       frameSrc: ["https://www.google.com", "https://maps.google.com"],
       objectSrc: ["'none'"],
       baseUri: ["'none'"],
@@ -58,6 +65,10 @@ function createApi(protection) {
   api.use("/users", userRoutes);
   api.use("/categories", categoryRoutes);
   api.use("/services", serviceRoutes(protection));
+  api.use("/articles", articleRoutes);
+  api.use("/saved", savedRoutes);
+  api.use("/notifications", notificationRoutes);
+  api.use("/messages", messageRoutes(protection));
   api.use("/requests", requestRoutes(protection));
   api.use("/dashboard", dashboardRoutes);
   api.use("/assistant", assistantRoutes(protection));

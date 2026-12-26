@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import { useNavigate } from "@/lib/navigation";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Feedback";
 import { Input } from "@/components/ui/Field";
@@ -19,8 +20,8 @@ function HowItWorks() {
     <ol className="grid gap-6 md:grid-cols-3">
       {t.welcome.how.map(({ title, text }, index) => (
         <li key={title} className="card grid content-start gap-3 p-6">
-          <Khatam className="size-11 text-brand"><span className="font-bold text-on-brand">{index + 1}</span></Khatam>
-          <h3 className="text-h4">{title}</h3>
+          <Khatam className="size-11 text-brand"><span className="font-semibold text-on-brand">{index + 1}</span></Khatam>
+          <h3 className="text-h3">{title}</h3>
           <p className="text-muted">{text}</p>
         </li>
       ))}
@@ -68,7 +69,7 @@ export default function WelcomePage() {
   const lead = [t.welcome.whatLead, undefined, t.welcome.aboutLead][step - 1];
 
   return (
-    <div className="shell grid gap-8 py-10">
+    <div className="shell page">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="grid gap-2">
           <h1 className="text-h1">{title}</h1>

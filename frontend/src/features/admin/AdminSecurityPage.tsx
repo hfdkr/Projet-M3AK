@@ -28,7 +28,7 @@ function BlockedAddresses() {
   });
   return (
     <section className="grid gap-4">
-      <div className="max-w-2xl"><h2 className="text-h3">{t.admin.blocked}</h2><p className="text-muted">{t.admin.blockedLead}</p></div>
+      <div className="max-w-2xl"><h2 className="text-h2">{t.admin.blocked}</h2><p className="text-muted">{t.admin.blockedLead}</p></div>
       {release.error && <Alert tone="danger">{errorText(release.error)}</Alert>}
       <PagedTable
         query={useQuery(blockedIpsQuery(key, page))}
@@ -57,7 +57,7 @@ function Events() {
   const [page, setPage] = useState(1);
   return (
     <section className="grid gap-4">
-      <h2 className="text-h3">{t.admin.events}</h2>
+      <h2 className="text-h2">{t.admin.events}</h2>
       <PagedTable
         query={useQuery(securityEventsQuery(useAdminKey(), page))}
         caption={t.admin.events}

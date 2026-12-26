@@ -20,6 +20,8 @@ const schema = z
     RATE_LIMIT_SUSPICIOUS: positive(10),
     RATE_LIMIT_SEARCH: positive(300),
     RATE_LIMIT_ADMIN: positive(1_000),
+    RATE_LIMIT_VIEWS: positive(300),
+    RATE_LIMIT_CONTACT: positive(5),
     RATE_LIMIT_LOGIN_ACCOUNT: positive(8),
     RATE_LIMIT_LOGIN_IP: positive(100),
     RATE_LIMIT_USER_WRITES: positive(20),

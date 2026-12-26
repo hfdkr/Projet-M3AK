@@ -7,22 +7,25 @@ export function Khatam({ className = "size-9", filled = true, children }: { clas
   return (
     <span className={`relative inline-grid shrink-0 place-items-center ${className}`}>
       <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 size-full">
-        <path d={KHATAM_PATH} fill={filled ? "currentColor" : "var(--surface)"} stroke="currentColor" strokeWidth={filled ? 0 : 2} strokeLinejoin="round" />
+        <path d={KHATAM_PATH} fill={filled ? "currentColor" : "var(--surface)"} stroke="currentColor" strokeWidth={filled ? 0 : 2} />
       </svg>
       {children && <span className="relative grid place-items-center">{children}</span>}
     </span>
   );
 }
 
-export function Logo({ name }: { name: string }) {
+/** Four stars, one of them being laid: many offices, one place. */
+export function Logo({ name, isOnDark = false, isCompact = false }: { name: string; isOnDark?: boolean; isCompact?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-ink">
-      <Khatam className="size-8 text-brand">
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 text-on-brand" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 13l4 4L19 7" />
-        </svg>
-      </Khatam>
-      {name}
+    <span className={`inline-flex items-center gap-2.5 font-display text-[1.625rem] leading-none font-bold ${isOnDark ? "text-white" : "text-ink"}`}>
+      <svg viewBox="0 0 92 92" aria-hidden="true" className="size-8">
+        <path d={KHATAM_PATH} fill={isOnDark ? "#fff" : "var(--brand)"} />
+        <path d={KHATAM_PATH} transform="translate(44 0)" fill="var(--honey)" />
+        <path d={KHATAM_PATH} transform="translate(0 44)" fill="var(--turquoise)" />
+        <path d={KHATAM_PATH} transform="translate(44 44)" fill={isOnDark ? "#fff" : "var(--brand)"} />
+      </svg>
+      {/* The narrowest phones keep the sign only when the header also holds the account. */}
+      <span className={isCompact ? "max-[22.5rem]:hidden" : ""}>{name}</span>
     </span>
   );
 }

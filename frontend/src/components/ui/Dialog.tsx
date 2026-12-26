@@ -10,7 +10,7 @@ export function Dialog({ isOpen, title, onClose, children }: { isOpen: boolean; 
   }, [isOpen]);
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="dialog-title" className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-card bg-surface p-6 text-ink shadow-float">
-      <h2 id="dialog-title" className="text-h3">{title}</h2>
+      <h2 id="dialog-title" className="text-h2">{title}</h2>
       {children}
     </dialog>
   );

@@ -1,6 +1,6 @@
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, use } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "@/lib/navigation";
 import { api } from "@/lib/api";
 import { announceSessionChange, clearPrivateData, endSession, keys } from "@/lib/query";
 import type { User } from "@/types/api";

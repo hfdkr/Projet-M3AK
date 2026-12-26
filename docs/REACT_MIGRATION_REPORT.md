@@ -1,5 +1,7 @@
 # From static pages to React
 
+> Describes 2.0 as committed on 25 December 2026 (`da467d1`). Later work: [IMPLEMENTATION_REPORT](IMPLEMENTATION_REPORT.md).
+
 ## Why
 
 The first version had 22 HTML pages and 13 scripts with the same header, sidebar and footer copied in each. A change to the menu meant 22 edits, translations were swapped into the page after loading, and session state was handled by hand. With real accounts and requests, these pages would also have needed data loading, errors and access checks, each written 22 times.

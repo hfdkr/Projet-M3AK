@@ -1,4 +1,5 @@
-import { Link, Navigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import { Link, Navigate } from "@/lib/navigation";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Feedback";
 import { Input, PasswordInput } from "@/components/ui/Field";
@@ -31,7 +32,7 @@ export default function LoginPage() {
         {signIn.error && <Alert tone="danger">{errorText(signIn.error)}</Alert>}
         <Input label={t.auth.email} name="email" type="email" dir="ltr" autoComplete="username" required error={fieldError("email")} />
         <PasswordInput label={t.auth.password} name="password" autoComplete="current-password" required error={fieldError("password")} />
-        <Link to="/forgot-password" className="w-fit font-semibold text-brand underline-offset-4 hover:underline">{t.auth.forgot}</Link>
+        <Link to="/forgot-password" className="text-link inline-flex min-h-11 w-fit items-center">{t.auth.forgot}</Link>
         <Button type="submit" pendingText={signIn.isPending && t.auth.signingIn}>{t.nav.login}</Button>
       </form>
       <p className="text-muted">

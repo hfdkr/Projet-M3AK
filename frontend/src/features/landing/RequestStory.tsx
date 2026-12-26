@@ -1,7 +1,7 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { RequestPath } from "@/components/shared/RequestPath";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { Icon } from "@/components/ui/Icon";
+import { TopicTile } from "@/components/shared/TopicTile";
 import { useI18n } from "@/i18n/i18n";
 import type { RequestStatus } from "@/types/api";
 import { useScrollEffects } from "./useScrollEffects";
@@ -13,10 +13,10 @@ function SampleRequest({ stage, isPressed }: { stage: number; isPressed: boolean
   const { t } = useI18n();
   const status = STAGES[stage];
   return (
-    <div className="card grid gap-8 p-5 shadow-float sm:p-8">
+    <div className="card grid gap-8 p-5 text-ink shadow-float sm:p-8">
       <div className="flex flex-wrap items-center gap-4">
-        <span className="grid size-12 place-items-center rounded-control bg-brand-soft text-brand"><Icon name="registry" className="size-6" /></span>
-        <span className="grid flex-1"><span className="text-small text-muted">{t.landing.sampleLabel}</span><span className="text-h4 font-bold">{t.landing.sampleTitle}</span></span>
+        <TopicTile slug="civil-registry" icon="registry" />
+        <span className="grid flex-1"><span className="text-small text-muted">{t.landing.sampleLabel}</span><span className="text-h4 font-semibold">{t.landing.sampleTitle}</span></span>
         {/* Announced when a step is pressed, silent while scrolling. */}
         <span aria-live={isPressed ? "polite" : "off"}><StatusBadge status={status} /></span>
       </div>
@@ -26,41 +26,28 @@ function SampleRequest({ stage, isPressed }: { stage: number; isPressed: boolean
   );
 }
 
-/**
- * The one memorable thing on this page: a request that stays in view from the headline to its last
- * step. Scrolling moves it on large screens, pressing a step moves it everywhere.
- */
-export function RequestStory({ children }: { children: ReactNode }) {
+/** Scrolling moves the request on large screens; pressing a step moves it everywhere. */
+export function RequestStory() {
   const { t, lang } = useI18n();
   const [{ stage, isPressed }, setStage] = useState({ stage: 0, isPressed: false });
   const steps = useRef<HTMLOListElement>(null);
   useScrollEffects(steps, lang, (next) => setStage({ stage: next, isPressed: false }));
-
-
   return (
-    <div className="shell grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_28rem]">
-      <div className="py-14 lg:flex lg:min-h-[calc(100svh-8rem)] lg:flex-col lg:justify-center lg:py-16 max-lg:pb-0">{children}</div>
-      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <div className="lg:sticky lg:top-24 lg:flex lg:min-h-[calc(100svh-8rem)] lg:flex-col lg:justify-center"><SampleRequest stage={stage} isPressed={isPressed} /></div>
-      </div>
-      <section className="grid content-start gap-8 pt-6 lg:pt-20 lg:pb-[16svh]">
-        <div className="grid gap-3"><h2 className="text-h1">{t.landing.pathTitle}</h2><p className="max-w-xl text-lead text-muted">{t.landing.pathLead}</p></div>
-        <ol ref={steps} className="grid gap-2 lg:gap-6">
+    <section className="on-dark bg-night py-16 text-white lg:py-24">
+      <div className="shell grid grid-cols-[minmax(0,1fr)] gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
+        <div className="grid gap-3 lg:col-span-2"><h2 className="max-w-[20ch] text-section">{t.landing.pathTitle}</h2><p className="max-w-xl text-lead text-white/80">{t.landing.pathLead}</p></div>
+        <div className="lg:col-start-2 lg:row-start-2"><div className="lg:sticky lg:top-28"><SampleRequest stage={stage} isPressed={isPressed} /></div></div>
+        <ol ref={steps} className="grid gap-1 lg:col-start-1 lg:row-start-2 motion-safe:lg:pb-24">
           {t.landing.path.map(({ title, text }, index) => (
             <li key={index}>
-              <button
-                type="button"
-                aria-pressed={stage === index}
-                onClick={() => setStage({ stage: index, isPressed: true })}
-                className="grid w-full gap-1 border-s-4 border-line px-5 py-4 text-start transition-colors duration-300 hover:border-brand aria-pressed:border-brand lg:min-h-40 lg:content-center"
-              >
-                <span className="text-h3 font-bold">{title}</span>
-                <span className="text-muted">{text}</span>
+              <button type="button" aria-pressed={stage === index} onClick={() => setStage({ stage: index, isPressed: true })} className="grid w-full gap-1 border-s-4 border-white/25 px-5 py-4 text-start text-white/75 transition-colors duration-300 hover:text-white aria-pressed:border-honey aria-pressed:text-white lg:min-h-28 lg:content-center motion-safe:lg:min-h-44">
+                <span className="text-h3 font-semibold">{title}</span>
+                <span>{text}</span>
               </button>
             </li>
           ))}
         </ol>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

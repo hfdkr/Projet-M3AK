@@ -7,6 +7,7 @@ flowchart LR
   N -->|built files| B
   N --> D[(PostgreSQL)]
   N -.->|only with a key| A[Anthropic API]
+  B -.->|Nearby page| O[OpenStreetMap<br/>map and places]
 ```
 
 One Node process serves the site and the API on one origin: no CORS, a simple cookie, and one thing to deploy. The process keeps nothing that matters in memory, so several copies can run.
@@ -23,6 +24,7 @@ One Node process serves the site and the API on one origin: no CORS, a simple co
 | `backend/src/middleware`, `utils`, `config` | Shared server code |
 | `backend/prisma` | Schema, migrations, catalogue seed |
 | `backend/scripts` | Administrator account, unblock, backup, restore |
+| `frontend/src/data` | Open data with its source and date |
 | `e2e` | Browser tests |
 | `index.html`, `pages/`, `js/`, `assets/`, `server.js` at the root | The old site, kept until 2.0 is deployed and checked |
 
@@ -32,11 +34,13 @@ Security headers → blocked address? → general limit → origin and JSON chec
 
 ## Routes of the site
 
+Every address starts with the language: `/ar`, `/fr` or `/en`. An address without it is completed with the saved language, then the browser's. `lib/navigation.tsx` adds the prefix, so pages write `/services`.
+
 | Access | Routes |
 |---|---|
-| Everyone | `/`, `/services`, `/services/:slug`, `/transport`, `/emergency`, `/assistant`, `/help`, `/login`, `/signup`, `/forgot-password` |
-| Signed in | `/welcome`, `/dashboard`, `/services/:slug/request`, `/requests`, `/requests/:id`, `/profile` |
-| Administrator | `/admin`, `/admin/requests/:id`, `/admin/services`, `/admin/categories`, `/admin/users`, `/admin/security` |
+| Everyone | `/`, `/services`, `/services/:slug`, `/guides`, `/guides/:slug`, `/nearby`, `/transport`, `/emergency`, `/assistant`, `/help`, `/contact`, `/how-it-works`, `/about`, `/data`, `/privacy`, `/terms`, `/login`, `/signup`, `/forgot-password` |
+| Signed in | `/welcome`, `/dashboard`, `/services/:slug/request`, `/requests`, `/requests/:id`, `/saved`, `/notifications`, `/profile` |
+| Administrator | `/admin`, `/admin/requests`, `/admin/requests/:id`, `/admin/services`, `/admin/categories`, `/admin/articles`, `/admin/messages`, `/admin/users`, `/admin/security` |
 
 Hiding a page in the browser is a convenience. The API makes the decision.
 

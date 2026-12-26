@@ -1,7 +1,7 @@
-import { randomInt } from "node:crypto";
 import prisma from "../../config/database.js";
 import { badRequest, conflict, notFound } from "../../utils/errors.js";
 import { toMeta, toSkipTake } from "../../utils/pagination.js";
+import { createReference } from "../../utils/reference.js";
 import { PUBLIC_CATEGORY } from "../categories/categories.service.js";
 import { ADMIN_TRANSITIONS, CITIZEN_CANCELLABLE, NOTE_REQUIRED } from "./request-status.js";
 
@@ -10,11 +10,6 @@ const SUMMARY = { id: true, reference: true, status: true, createdAt: true, upda
 // Citizens see what changed and why, never which administrator did it.
 const HISTORY = { orderBy: { createdAt: "asc" }, select: { id: true, fromStatus: true, toStatus: true, note: true, createdAt: true } };
 const DETAIL = { ...SUMMARY, details: true, contactPhone: true, city: true, history: HISTORY };
-
-// No 0/O or 1/I: references get read aloud and copied by hand.
-const REFERENCE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-const createReference = () =>
-  `M3-${Array.from({ length: 8 }, () => REFERENCE_ALPHABET[randomInt(REFERENCE_ALPHABET.length)]).join("")}`;
 
 const withCancelFlag = (request) => ({ ...request, canCancel: CITIZEN_CANCELLABLE.includes(request.status) });
 
@@ -32,7 +27,7 @@ export async function createRequest(userId, { serviceId, ...fields }) {
         ...fields,
         serviceId,
         userId,
-        reference: createReference(),
+        reference: createReference("M3"),
         history: { create: { toStatus: "SUBMITTED", changedById: userId } },
       },
       select: DETAIL,
@@ -66,11 +61,12 @@ export async function getOwnRequest(userId, id) {
 }
 
 /** The status is part of the WHERE clause, so two simultaneous changes cannot both succeed. */
-async function moveStatus({ id, from, to, note, changedById }) {
+async function moveStatus({ id, from, to, note, changedById, notifyUserId }) {
   await prisma.$transaction(async (tx) => {
     const { count } = await tx.serviceRequest.updateMany({ where: { id, status: from }, data: { status: to } });
     if (count === 0) throw conflict("STATUS_CHANGED", "The request changed in the meantime. Reload it.");
     await tx.requestStatusHistory.create({ data: { requestId: id, fromStatus: from, toStatus: to, note, changedById } });
+    if (notifyUserId) await tx.notification.create({ data: { userId: notifyUserId, requestId: id, status: to } });
   });
 }
 
@@ -118,6 +114,6 @@ export async function updateStatus(adminId, id, { status, note }) {
     throw conflict("INVALID_TRANSITION", `A request cannot go from ${current.status} to ${status}`);
   }
   if (NOTE_REQUIRED.includes(status) && !note) throw badRequest("NOTE_REQUIRED", "Explain this decision to the citizen");
-  await moveStatus({ id, from: current.status, to: status, note, changedById: adminId });
+  await moveStatus({ id, from: current.status, to: status, note, changedById: adminId, notifyUserId: current.user.id });
   return getAnyRequest(id);
 }

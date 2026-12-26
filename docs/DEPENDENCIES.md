@@ -74,8 +74,10 @@ Until this is fixed, CI shows high findings without failing, and fails on critic
 
 **Backend.** `express` (HTTP), `helmet` (security headers), `zod` (input rules), `@prisma/client` + `@prisma/adapter-pg` + `prisma` (database and migrations), `@node-rs/argon2` (password hashes), `@anthropic-ai/sdk` (assistant; used only with a key). Test: `supertest`.
 
-**Frontend.** `react`, `react-dom`, `react-router`; `@tanstack/react-query` with its persistence package and `idb-keyval` (data and catalogue cache); `gsap` and `lenis` (landing page scroll only, loaded separately); two `@fontsource` fonts (served from the site instead of Google). Build: `vite`, `typescript`, `tailwindcss`. Test: `vitest`, `jsdom`, Testing Library.
+**Frontend.** `react`, `react-dom`, `react-router`; `@tanstack/react-query` with its persistence package and `idb-keyval` (data and catalogue cache); `gsap` (landing page scroll) and `three` (landing page relief), both loaded separately and late; `leaflet` (map, only on the Nearby page); two `@fontsource-variable` fonts, Reem Kufi and Readex Pro (served from the site instead of Google). Build: `vite`, `typescript`, `tailwindcss`. Test: `vitest`, `jsdom`, Testing Library.
 
 **Root.** `eslint` and plugins, `@playwright/test`, `@axe-core/playwright`.
+
+Removed on 26 December 2026: `lenis`, because the page keeps the browser's own scrolling, and the two fonts used before.
 
 Not used, on purpose: an icon package (icons are drawn in `Icon.tsx`), a component library, a form library, a rate-limit package (counters must be shared and must tell password mistakes from abuse) and Redis.

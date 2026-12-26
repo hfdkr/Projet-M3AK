@@ -11,12 +11,13 @@ import { LANGUAGES, useI18n } from "@/i18n/i18n";
 import { api } from "@/lib/api";
 import { useErrorText, useFieldErrors } from "@/lib/errors";
 import { readForm } from "@/lib/forms";
+import { useSwitchLanguage } from "@/lib/navigation";
 import type { Lang } from "@/types/api";
 import { useAction } from "@/lib/useAction";
 
 const Section = ({ title, lead, children }: { title: string; lead?: string; children: ReactNode }) => (
   <section className="grid gap-4 border-t border-line py-8 lg:grid-cols-[18rem_minmax(0,34rem)] lg:gap-12">
-    <div><h2 className="text-h3">{title}</h2>{lead && <p className="mt-1 text-muted">{lead}</p>}</div>
+    <div><h2 className="text-h2">{title}</h2>{lead && <p className="mt-1 text-muted">{lead}</p>}</div>
     <div>{children}</div>
   </section>
 );
@@ -79,17 +80,18 @@ function PasswordForm() {
 }
 
 export default function ProfilePage() {
-  const { t, lang, setLang } = useI18n();
+  const { t, lang } = useI18n();
+  const switchLanguage = useSwitchLanguage();
   const signOut = useSignOut();
   return (
-    <div className="shell py-10">
+    <div className="shell page">
       <div className="pb-8"><PageHeader title={t.profile.title} /></div>
       <Section title={t.profile.details} lead={t.profile.detailsLead}><DetailsForm /></Section>
       <Section title={t.profile.password} lead={t.profile.passwordLead}><PasswordForm /></Section>
       <Section title={t.profile.preferences}>
         <div className="flex items-end gap-3">
           <div className="flex-1">
-            <Select label={t.common.language} name="language" value={lang} onChange={(event) => void setLang(event.target.value as Lang)}>
+            <Select label={t.common.language} name="language" value={lang} onChange={(event) => void switchLanguage(event.target.value as Lang).catch(() => undefined)}>
               {LANGS.map((code) => <option key={code} value={code}>{LANGUAGES[code].label}</option>)}
             </Select>
           </div>

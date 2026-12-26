@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useParams } from "react-router";
+import { useNavigate } from "@/lib/navigation";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Alert, EmptyState, ErrorState } from "@/components/ui/Feedback";
 import { Input, Textarea } from "@/components/ui/Field";
@@ -60,10 +61,10 @@ export default function NewRequestPage() {
   const { data, error, refetch } = useQuery(serviceQuery(slug));
   const isMissing = error instanceof ApiError && error.status === 404;
   if (isMissing || data?.isRequestable === false) {
-    return <div className="shell py-10"><EmptyState isPage icon="search" title={isMissing ? t.services.notFound : t.errors.codes.NOT_REQUESTABLE} action={<ButtonLink to="/services">{t.nav.services}</ButtonLink>} /></div>;
+    return <div className="shell page"><EmptyState isPage icon="search" title={isMissing ? t.services.notFound : t.errors.codes.NOT_REQUESTABLE} action={<ButtonLink to="/services">{t.nav.services}</ButtonLink>} /></div>;
   }
   return (
-    <div className="shell grid gap-6 py-10">
+    <div className="shell page">
       <PageHeader title={t.requests.formTitle} lead={data ? pick(data.name) : undefined} back={{ to: `/services/${slug}`, label: t.common.back }} />
       {data ? <RequestForm service={data} /> : error ? <ErrorState error={error} onRetry={() => void refetch()} /> : (
         <LoadingRegion className="card grid max-w-2xl gap-6 p-8"><Skeleton className="h-36" /><Skeleton className="h-12" /><Skeleton className="h-12 w-44" /></LoadingRegion>

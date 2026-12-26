@@ -2,7 +2,7 @@ import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { useUser } from "@/features/auth/session";
 import { api, withQuery } from "@/lib/api";
 import { keys } from "@/lib/query";
-import type { AdminCategory, AdminRequestDetail, AdminRequestSummary, AdminService, AdminUser, BlockedIp, RequestStatus, SecurityEvent } from "@/types/api";
+import type { AdminArticle, AdminCategory, AdminMessage, AdminOverview, AdminRequestDetail, AdminRequestSummary, AdminService, AdminUser, BlockedIp, MessageStatus, RequestStatus, SecurityEvent } from "@/types/api";
 
 /** Under the administrator's own key, so it all goes away at sign-out. */
 export const useAdminKey = () => {
@@ -16,7 +16,10 @@ const pageQuery = <T,>(key: Key, name: string, path: string, params: Record<stri
 
 export const adminRequestsQuery = (key: Key, params: { status?: RequestStatus; q?: string; page: number }) => pageQuery<AdminRequestSummary>(key, "requests", "/admin/requests", params);
 export const adminServicesQuery = (key: Key, page: number) => pageQuery<AdminService>(key, "services", "/admin/services", { page });
-export const adminUsersQuery = (key: Key, page: number) => pageQuery<AdminUser>(key, "users", "/admin/users", { page });
+export const adminUsersQuery = (key: Key, params: { q?: string; page: number }) => pageQuery<AdminUser>(key, "users", "/admin/users", params);
+export const adminArticlesQuery = (key: Key, page: number) => pageQuery<AdminArticle>(key, "articles", "/admin/articles", { page });
+export const adminMessagesQuery = (key: Key, params: { status?: MessageStatus; page: number }) => pageQuery<AdminMessage>(key, "messages", "/admin/messages", params);
+export const adminOverviewQuery = (key: Key) => queryOptions({ queryKey: [...key, "overview"], queryFn: () => api.get<AdminOverview>("/admin/overview") });
 export const blockedIpsQuery = (key: Key, page: number) => pageQuery<BlockedIp>(key, "blocked", "/admin/blocked-ips", { page });
 export const securityEventsQuery = (key: Key, page: number) => pageQuery<SecurityEvent>(key, "events", "/admin/security-events", { page });
 export const adminRequestQuery = (key: Key, id: string) =>

@@ -7,7 +7,7 @@ import type { AdminCategory } from "@/types/api";
 import { LocalizedFields, readLocalized } from "./LocalizedFields";
 import { useSaveItem } from "./useSaveItem";
 
-const ICONS = ["registry", "identity", "housing", "education", "employment", "health", "taxes", "transport", "culture"];
+const ICONS = ["registry", "identity", "housing", "education", "employment", "health", "taxes", "transport", "support", "bills", "business", "justice", "family", "administration", "youth", "skills", "culture"];
 
 export function CategoryForm({ category, onClose }: { category?: AdminCategory; onClose: () => void }) {
   const { t } = useI18n();
@@ -30,7 +30,7 @@ export function CategoryForm({ category, onClose }: { category?: AdminCategory; 
         });
       }}
     >
-      <h2 className="text-h3">{category ? t.admin.editCategory : t.admin.newCategory}</h2>
+      <h2 className="text-h2">{category ? t.admin.editCategory : t.admin.newCategory}</h2>
       {save.error && <Alert tone="danger">{errorText(save.error)}</Alert>}
       <div className="grid items-end gap-4 md:grid-cols-[1fr_1fr_7rem]">
         <Input label={t.admin.slug} name="slug" dir="ltr" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={60} defaultValue={category?.slug} error={fieldError("slug")} />

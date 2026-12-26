@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, type RefObject } from "react";
 const SCROLL_STORY = "(prefers-reduced-motion: no-preference) and (min-width: 1024px)";
 
 /**
- * The page is complete without this hook. It loads GSAP and Lenis after the first paint, on this
+ * The page is complete without this hook. It loads GSAP after the first paint, on this
  * page only, and only for people who accept motion. If the download fails the page stays still.
  */
 export function useScrollEffects(steps: RefObject<HTMLElement | null>, key: string, onStage: (stage: number) => void) {

@@ -2,8 +2,8 @@ import { useI18n } from "@/i18n/i18n";
 import type { RequestStatus } from "@/types/api";
 
 const TONES: Record<RequestStatus, string> = {
-  SUBMITTED: "bg-majorelle-soft text-majorelle",
-  IN_REVIEW: "bg-majorelle-soft text-majorelle",
+  SUBMITTED: "bg-lagoon-soft text-lagoon",
+  IN_REVIEW: "bg-lagoon-soft text-lagoon",
   ACTION_REQUIRED: "bg-warning-soft text-warning",
   APPROVED: "bg-success-soft text-success",
   COMPLETED: "bg-success-soft text-success",

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router";
+import { Link } from "@/lib/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 import { ErrorState } from "@/components/ui/Feedback";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -14,6 +14,7 @@ import { dashboardQuery } from "@/features/requests/queries";
 import { useI18n } from "@/i18n/i18n";
 import type { Dashboard, RequestSummary } from "@/types/api";
 import { FirstRequest } from "./FirstRequest";
+import { ShortLists } from "./ShortLists";
 
 /** What a returning citizen comes for: where the request is, and what happens next. */
 function LatestRequest({ request }: { request: RequestSummary }) {
@@ -23,7 +24,7 @@ function LatestRequest({ request }: { request: RequestSummary }) {
     <section className="card grid gap-7 p-5 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="grid gap-1">
-          <h2 className="text-h2">{pick(service.name)}</h2>
+          <h2>{pick(service.name)}</h2>
           <p className="text-small text-muted"><bdi>{reference}</bdi>, {formatDate(updatedAt)}</p>
         </div>
         <StatusBadge status={status} />
@@ -50,7 +51,7 @@ function ActionNeeded({ count }: { count: number }) {
   return (
     <section className="flex flex-wrap items-center gap-4 rounded-card bg-warning-soft p-5">
       <Icon name="alert" className="size-7 text-warning" />
-      <div className="min-w-56 flex-1"><h2 className="text-h4">{t.dashboard.actionTitle(count)}</h2><p>{t.dashboard.actionText}</p></div>
+      <div className="min-w-56 flex-1"><h2>{t.dashboard.actionTitle(count)}</h2><p>{t.dashboard.actionText}</p></div>
       <ButtonLink to="/requests?status=ACTION_REQUIRED">{t.dashboard.actionLink}</ButtonLink>
     </section>
   );
@@ -69,8 +70,8 @@ function Requests({ data }: { data: Dashboard }) {
       <LatestRequest request={latest} />
       {others.length > 0 && <section className="grid gap-4">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-h3">{t.dashboard.recent}</h2>
-          <Link to="/requests" viewTransition className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">{t.common.seeAll}</Link>
+          <h2>{t.dashboard.recent}</h2>
+          <Link to="/requests" viewTransition className="text-link inline-flex min-h-11 items-center">{t.common.seeAll}</Link>
         </div>
         <RequestList requests={others} />
       </section>}
@@ -81,19 +82,20 @@ function Requests({ data }: { data: Dashboard }) {
 function Tools() {
   const { t } = useI18n();
   const tools: { to: string; icon: IconName; title: string; text: string }[] = [
+    { to: "/guides", icon: "book", title: t.nav.guides, text: t.dashboard.guidesText },
+    { to: "/nearby", icon: "pin", title: t.nav.nearby, text: t.dashboard.nearbyText },
     { to: "/transport", icon: "route", title: t.nav.transport, text: t.dashboard.transportText },
     { to: "/assistant", icon: "chat", title: t.nav.assistant, text: t.dashboard.assistantText },
-    { to: "/emergency", icon: "phone", title: t.nav.emergency, text: t.dashboard.emergencyText },
   ];
   return (
     <section className="grid gap-4">
-      <h2 className="text-h3">{t.dashboard.tools}</h2>
-      <ul className="card divide-y divide-line md:grid md:grid-cols-3 md:divide-x md:divide-y-0 rtl:md:divide-x-reverse">
+      <h2>{t.dashboard.tools}</h2>
+      <ul className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {tools.map(({ to, icon, title, text }) => (
-          <li key={to}>
-            <Link to={to} viewTransition className="group flex h-full gap-4 p-5 hover:bg-sunken">
+          <li key={to} className="bg-surface">
+            <Link to={to} viewTransition className="group flex h-full gap-4 p-5 hover:bg-brand-soft">
               <Icon name={icon} className="mt-0.5 size-6 text-brand" />
-              <span className="grid content-start gap-1"><span className="font-bold group-hover:text-brand">{title}</span><span className="text-small text-muted">{text}</span></span>
+              <span className="grid content-start gap-1"><span className="font-semibold group-hover:text-brand">{title}</span><span className="text-small text-muted">{text}</span></span>
             </Link>
           </li>
         ))}
@@ -108,11 +110,12 @@ export default function DashboardPage() {
   const { data, error, refetch } = useQuery(dashboardQuery(user.id));
   const hasRequests = Boolean(data?.counts.total);
   return (
-    <div className="shell grid gap-8 py-10">
+    <div className="shell page gap-12">
       <PageHeader title={t.dashboard.title(user.fullName.split(" ")[0])} action={hasRequests && <ButtonLink to="/services">{t.dashboard.newRequest}</ButtonLink>} />
       {/* Topics and tools do not wait for the requests. */}
       {data ? <Requests data={data} /> : error ? <ErrorState error={error} onRetry={() => void refetch()} /> : <LatestRequestSkeleton />}
-      <section className="grid gap-4"><h2 className="text-h3">{t.dashboard.browse}</h2><TopicGrid /></section>
+      <ShortLists />
+      <section className="grid gap-4"><h2>{t.dashboard.browse}</h2><TopicGrid /></section>
       <Tools />
     </div>
   );

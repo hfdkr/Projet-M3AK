@@ -24,7 +24,7 @@ export default function RequestsPage() {
     setParams({ ...(next.status && { status: next.status }), ...(next.page && { page: String(next.page) }) });
 
   return (
-    <div className="shell grid gap-6 py-10">
+    <div className="shell page">
       <PageHeader title={t.requests.title} action={!hasNone && <ButtonLink to="/services">{t.dashboard.newRequest}</ButtonLink>} />
       {!hasNone && (
         <div className="max-w-xs">

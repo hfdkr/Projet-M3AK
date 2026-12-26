@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import { Link } from "@/lib/navigation";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/Button";
 import { Input, Select } from "@/components/ui/Field";
@@ -39,7 +40,7 @@ export default function AdminRequestsPage() {
         empty={{ icon: "list", title: t.admin.noRequests }}
         onPage={(next) => show({ page: String(next) })}
         columns={[
-          { header: t.requests.reference, cell: ({ id, reference }) => <Link to={`/admin/requests/${id}`} viewTransition className="font-bold text-brand underline underline-offset-4"><bdi>{reference}</bdi></Link> },
+          { header: t.requests.reference, cell: ({ id, reference }) => <Link to={`/admin/requests/${id}`} viewTransition className="font-semibold text-brand underline underline-offset-4"><bdi>{reference}</bdi></Link> },
           { header: t.admin.service, cell: ({ service }) => pick(service.name) },
           { header: t.admin.citizen, cell: ({ user }) => user.fullName },
           { header: t.admin.date, cell: ({ createdAt }) => formatDate(createdAt) },

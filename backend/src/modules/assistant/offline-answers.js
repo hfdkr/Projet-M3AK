@@ -13,6 +13,7 @@ const ANSWERS = [
     ar: "لا يمكنني رؤية طلباتك. افتح صفحة طلباتي للاطلاع على حالة كل طلب وسجله.",
   },
   {
+    isGeneric: true,
     words: /request|submit|apply|demande|déposer|طلب|تقديم/i,
     en: "Open Services, choose the service you need and press Start a request. You can then follow it in My requests.",
     fr: "Ouvrez Services, choisissez le service voulu et appuyez sur Commencer une demande. Vous la suivrez ensuite dans Mes demandes.",
@@ -37,4 +38,15 @@ const FALLBACK = {
   ar: "يمكنني مساعدتك في إيجاد خدمة أو تقديم طلب أو تتبعه أو تخطيط رحلة أو الوصول إلى أرقام الطوارئ.",
 };
 
-export const offlineAnswer = (question, lang) => (ANSWERS.find((answer) => answer.words.test(question)) ?? FALLBACK)[lang];
+const FOUND = {
+  en: "These services match your question. Open one to see the documents and the steps.",
+  fr: "Ces services correspondent à votre question. Ouvrez-en un pour voir les documents et les étapes.",
+  ar: "هذه الخدمات تطابق سؤالك. افتح إحداها للاطلاع على الوثائق والمراحل.",
+};
+
+export function offlineAnswer(question, lang, services = []) {
+  const answer = ANSWERS.find(({ words }) => words.test(question));
+  // A matching service says more than "open Services", but not more than the emergency numbers.
+  if (services.length > 0 && (!answer || answer.isGeneric)) return FOUND[lang];
+  return (answer ?? FALLBACK)[lang];
+}

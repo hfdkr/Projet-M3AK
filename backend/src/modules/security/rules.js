@@ -16,6 +16,8 @@ export const RULES = Object.freeze({
   assistant: { limit: env.RATE_LIMIT_ASSISTANT, windowMs, blocksIp: true },
   suspicious: { limit: env.RATE_LIMIT_SUSPICIOUS, windowMs, blocksIp: true },
   search: { limit: env.RATE_LIMIT_SEARCH, windowMs, batch: 5 },
+  view: { limit: env.RATE_LIMIT_VIEWS, windowMs, batch: 5 },
+  contact: { limit: env.RATE_LIMIT_CONTACT, windowMs: HOUR_MS },
   admin: { limit: env.RATE_LIMIT_ADMIN, windowMs, batch: 10 },
   loginAccount: { limit: env.RATE_LIMIT_LOGIN_ACCOUNT, windowMs },
   loginIp: { limit: env.RATE_LIMIT_LOGIN_IP, windowMs },

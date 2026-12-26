@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { TrustBadge } from "@/components/shared/TrustBadge";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useI18n } from "@/i18n/i18n";
@@ -34,6 +35,7 @@ export default function AdminServicesPage() {
           { header: t.admin.name, cell: ({ name }) => <strong>{pick(name)}</strong> },
           { header: t.admin.topic, cell: ({ category }) => pick(category.name) },
           { header: t.admin.requestCount, cell: ({ _count }) => _count.requests },
+          { header: t.admin.checks, cell: ({ trust }) => <TrustBadge trust={trust} /> },
           { header: t.admin.status, cell: ({ isActive }) => <VisibilityBadge isActive={isActive} /> },
           { header: t.admin.edit, cell: (service) => <Button variant="quiet" aria-label={`${t.admin.edit}: ${pick(service.name)}`} onClick={() => setEditing(service)}>{t.admin.edit}</Button> },
         ]}

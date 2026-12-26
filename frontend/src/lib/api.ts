@@ -43,6 +43,8 @@ export const api = {
     return { items: data, meta: meta! };
   },
   post: async <T = void>(path: string, body?: unknown) => (await send<T>("POST", path, body)).data,
+  put: async <T>(path: string) => (await send<T>("PUT", path)).data,
+  remove: async <T>(path: string) => (await send<T>("DELETE", path)).data,
   patch: async <T>(path: string, body: unknown) => (await send<T>("PATCH", path, body)).data,
 };
 

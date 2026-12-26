@@ -6,7 +6,7 @@ import { useAdminKey } from "./queries";
 import { useAction } from "@/lib/useAction";
 
 /** Creates or updates a catalogue item, then refreshes the admin lists and the public catalogue. */
-export function useSaveItem(path: "/admin/services" | "/admin/categories", id: string | undefined, onSaved: () => void) {
+export function useSaveItem(path: "/admin/services" | "/admin/categories" | "/admin/articles", id: string | undefined, onSaved: () => void) {
   const { t } = useI18n();
   const client = useQueryClient();
   const toast = useToast();

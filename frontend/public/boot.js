@@ -6,7 +6,8 @@
   };
   var theme = read("m3ak.theme");
   if (theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) root.classList.add("dark");
-  var lang = read("m3ak.language");
+  var inPath = /^\/(ar|fr|en)(?=\/|$)/.exec(location.pathname);
+  var lang = inPath ? inPath[1] : read("m3ak.language");
   if (lang === "fr" || lang === "ar") root.lang = lang;
   if (lang === "ar") root.dir = "rtl";
   // Left by M3ak 1.x: a local copy of the profile, medical details included.

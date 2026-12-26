@@ -1,5 +1,5 @@
-import { createContext, use, useEffect, useState, type ReactNode } from "react";
-import { readPreference, savePreference } from "@/lib/preferences";
+import { createContext, use, useCallback, useEffect, useState, type ReactNode } from "react";
+import { readPreference } from "@/lib/preferences";
 import type { Lang, Localized } from "@/types/api";
 import { en, type Dictionary } from "./en";
 
@@ -9,12 +9,16 @@ export const LANGUAGES: Record<Lang, { label: string; locale: string }> = {
   en: { label: "English", locale: "en-GB" },
 };
 
-const isLang = (value: unknown): value is Lang => typeof value === "string" && value in LANGUAGES;
+export const isLang = (value: unknown): value is Lang => typeof value === "string" && Object.hasOwn(LANGUAGES, value);
 
-export function initialLang(): Lang {
+/** The language chosen before, or the one of the browser. */
+export function preferredLang(): Lang {
   const saved = readPreference("m3ak.language");
-  return isLang(saved) ? saved : "en";
+  return isLang(saved) ? saved : (browserLang() ?? "en");
 }
+
+/** The language of the browser, when we speak it. */
+const browserLang = () => navigator.languages.map((code) => code.slice(0, 2)).find(isLang);
 
 /** English ships with the app; the others load on demand. */
 export async function loadDictionary(lang: Lang): Promise<Dictionary> {
@@ -34,11 +38,8 @@ export function I18nProvider({ lang, dictionary, children }: { lang: Lang; dicti
     document.documentElement.dir = current.lang === "ar" ? "rtl" : "ltr";
   }, [current.lang]);
 
-  const setLang = async (next: Lang) => {
-    const t = await loadDictionary(next);
-    savePreference("m3ak.language", next);
-    setCurrent({ lang: next, t });
-  };
+  /** Follows the address. To change language, change the address: see useSwitchLanguage. */
+  const setLang = useCallback(async (next: Lang) => setCurrent({ lang: next, t: await loadDictionary(next) }), []);
 
   return <I18nContext value={{ ...current, setLang }}>{children}</I18nContext>;
 }
@@ -54,6 +55,7 @@ export function useI18n() {
     pick: (text: Localized) => text[lang],
     // Western digits in every language, as on Moroccan administrative documents.
     formatDate: (iso: string) => new Intl.DateTimeFormat(`${locale}-u-nu-latn`, { dateStyle: "medium" }).format(new Date(iso)),
+    formatNumber: (value: number, options?: Intl.NumberFormatOptions) => new Intl.NumberFormat(`${locale}-u-nu-latn`, options).format(value),
     formatDateTime: (iso: string) =>
       new Intl.DateTimeFormat(`${locale}-u-nu-latn`, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)),
   };

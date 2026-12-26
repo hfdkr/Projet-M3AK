@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { createAdmin, expect, sendRequest, signIn, signUp, test } from "./fixtures.js";
 
-const PUBLIC_PAGES = ["/", "/services", "/services/passport", "/login", "/signup", "/forgot-password", "/emergency", "/transport", "/assistant", "/help", "/unknown"];
-const VIEWPORTS = [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]];
+const PUBLIC_PAGES = ["/", "/services", "/services/passport", "/guides", "/guides/a-new-baby", "/guides/youth-pass-offers", "/nearby", "/contact", "/how-it-works", "/about", "/data", "/privacy", "/terms", "/login", "/signup", "/forgot-password", "/emergency", "/transport", "/assistant", "/help", "/unknown"];
+const VIEWPORTS = [[320, 640], [375, 667], [412, 915], [600, 960], [844, 390], [768, 1024], [1024, 768], [1280, 800], [1920, 1080], [2560, 1440]];
 const setUp = (page, { lang, theme }) =>
   page.addInitScript(([l, t]) => { localStorage.setItem("m3ak.language", l); localStorage.setItem("m3ak.theme", t); }, [lang, theme]);
 
@@ -23,48 +23,49 @@ async function checkWidths(page, path) {
   for (const [width, height] of VIEWPORTS) {
     await page.setViewportSize({ width, height });
     // Names what sticks out, not only by how much.
-    const tooWide = await page.evaluate(() => {
+    const findTooWide = () => page.evaluate(() => {
       const { scrollWidth, clientWidth } = document.documentElement;
       if (scrollWidth <= clientWidth) return [];
       const sticksOut = (element) => { const { left, right, width: w } = element.getBoundingClientRect(); return w > 0 && (right > clientWidth + 1 || left < -1); };
       const all = [...document.querySelectorAll("body *")].filter((element) => !element.closest("svg") && sticksOut(element));
       return all.filter((element) => ![...element.children].some(sticksOut)).map((element) => `${element.tagName} ${element.className} "${element.textContent.slice(0, 30)}"`).slice(0, 4);
     });
-    expect.soft(tooWide, `${path} at ${width}px`).toEqual([]);
+    // Just after a resize the browser can still report the old layout for a moment; a real overflow stays.
+    await expect.configure({ soft: true }).poll(findTooWide, { message: `${path} at ${width}px`, timeout: 3000 }).toEqual([]);
   }
 }
 
 for (const [lang, theme] of [["en", "light"], ["en", "dark"], ["ar", "light"], ["fr", "dark"]]) {
   test(`accessibility of public pages: ${lang}, ${theme}`, async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(120_000);
     await setUp(page, { lang, theme });
     for (const path of PUBLIC_PAGES) await check(page, path);
   });
 }
 for (const lang of ["fr", "ar"]) {
   test(`no sideways scrolling on public pages: ${lang}`, async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(120_000);
     await setUp(page, { lang, theme: "light" });
     for (const path of PUBLIC_PAGES) await checkWidths(page, path);
   });
 }
 
 test("citizen pages: accessibility and widths", async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   await signUp(page);
   await check(page, "/welcome");
   await sendRequest(page);
   const requestPath = new URL(page.url()).pathname;
-  for (const path of ["/dashboard", "/requests", requestPath, "/profile", "/services/passport/request"]) {
+  for (const path of ["/dashboard", "/requests", requestPath, "/saved", "/notifications", "/profile", "/services/passport/request"]) {
     await check(page, path);
     await checkWidths(page, path);
   }
 });
 
 test("administration pages: accessibility and widths", async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   await signIn(page, createAdmin());
-  for (const path of ["/admin", "/admin/services", "/admin/categories", "/admin/users", "/admin/security"]) {
+  for (const path of ["/admin", "/admin/requests", "/admin/services", "/admin/categories", "/admin/articles", "/admin/messages", "/admin/users", "/admin/security"]) {
     await check(page, path);
     await checkWidths(page, path);
   }

@@ -5,9 +5,16 @@ import { Checkbox, Input, Select } from "@/components/ui/Field";
 import { useI18n } from "@/i18n/i18n";
 import { useErrorText, useFieldErrors } from "@/lib/errors";
 import type { AdminService } from "@/types/api";
-import { LocalizedFields, readLocalized, readLocalizedList } from "./LocalizedFields";
+import { LocalizedFields, readLocalized, readLocalizedList, readOptionalLocalized } from "./LocalizedFields";
+import { ProvenanceFields, readProvenance } from "./ProvenanceFields";
 import { adminCategoriesQuery, useAdminKey } from "./queries";
 import { useSaveItem } from "./useSaveItem";
+
+const readContact = (data: FormData) => {
+  const phone = String(data.get("contactPhone")).trim();
+  const email = String(data.get("contactEmail")).trim();
+  return phone || email ? { ...(phone && { phone }), ...(email && { email }) } : null;
+};
 
 const toBody = (data: FormData) => ({
   slug: String(data.get("slug")).trim(),
@@ -16,6 +23,11 @@ const toBody = (data: FormData) => ({
   summary: readLocalized(data, "summary"),
   requirements: readLocalizedList(data, "requirements"),
   steps: readLocalizedList(data, "steps"),
+  audience: readOptionalLocalized(data, "audience"),
+  eligibility: readLocalizedList(data, "eligibility"),
+  fees: readOptionalLocalized(data, "fees"),
+  contact: readContact(data),
+  ...readProvenance(data),
   officialUrl: String(data.get("officialUrl")).trim() || null,
   sortOrder: Number(data.get("sortOrder")),
   isRequestable: data.has("isRequestable"),
@@ -31,7 +43,7 @@ export function ServiceForm({ service, onClose }: { service?: AdminService; onCl
   if (!categories) return null;
   return (
     <form className="card grid gap-6 p-6" onSubmit={(event) => { event.preventDefault(); save.mutate(toBody(new FormData(event.currentTarget))); }}>
-      <h2 className="text-h3">{service ? t.admin.editService : t.admin.newService}</h2>
+      <h2 className="text-h2">{service ? t.admin.editService : t.admin.newService}</h2>
       {save.error && <Alert tone="danger">{errorText(save.error)}</Alert>}
       <div className="grid items-end gap-4 md:grid-cols-[1fr_1fr_7rem]">
         <Input label={t.admin.slug} name="slug" dir="ltr" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={80} defaultValue={service?.slug} error={fieldError("slug")} />
@@ -42,6 +54,14 @@ export function ServiceForm({ service, onClose }: { service?: AdminService; onCl
       <LocalizedFields name="summary" label={t.admin.summary} value={service?.summary} error={fieldError("summary")} />
       <LocalizedFields name="requirements" label={t.admin.requirements} value={service?.requirements} error={fieldError("requirements")} isList />
       <LocalizedFields name="steps" label={t.admin.steps} value={service?.steps} error={fieldError("steps")} isList />
+      <LocalizedFields name="audience" label={t.services.audience} value={service?.audience ?? undefined} error={fieldError("audience")} isOptional />
+      <LocalizedFields name="eligibility" label={t.admin.eligibility} value={service?.eligibility} error={fieldError("eligibility")} isList />
+      <LocalizedFields name="fees" label={t.services.fees} value={service?.fees ?? undefined} error={fieldError("fees")} isOptional />
+      <div className="grid gap-4 md:grid-cols-2">
+        <Input label={`${t.services.contact}: ${t.requests.phone}`} name="contactPhone" type="tel" dir="ltr" optional maxLength={25} defaultValue={service?.contact?.phone ?? ""} error={fieldError("contact")} />
+        <Input label={`${t.services.contact}: ${t.auth.email}`} name="contactEmail" type="email" dir="ltr" optional defaultValue={service?.contact?.email ?? ""} error={fieldError("contact")} />
+      </div>
+      <ProvenanceFields value={service} fieldError={fieldError} />
       <Input label={t.admin.officialUrl} name="officialUrl" type="url" dir="ltr" optional maxLength={300} placeholder="https://" defaultValue={service?.officialUrl ?? ""} error={fieldError("officialUrl")} />
       <div className="flex flex-wrap gap-x-8">
         <Checkbox label={t.admin.requestable} name="isRequestable" defaultChecked={service?.isRequestable ?? true} />

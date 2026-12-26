@@ -21,7 +21,7 @@ const REDIRECTS = {
   "/pages/app/housing.html": catalogue("housing"),
   "/pages/app/interior.html": catalogue("identity-travel"),
   "/pages/app/jobs.html": catalogue("employment"),
-  "/pages/app/payments.html": catalogue("taxes-payments"),
+  "/pages/app/payments.html": catalogue("bills-payments"),
   "/pages/app/registry.html": catalogue("civil-registry"),
   "/pages/app/support.html": "/help",
   "/pages/app/transport.html": "/transport",

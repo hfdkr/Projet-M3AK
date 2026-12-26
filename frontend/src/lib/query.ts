@@ -1,6 +1,7 @@
 import { MutationCache, QueryCache, QueryClient, onlineManager, type Query } from "@tanstack/react-query";
 import type { PersistedClient, Persister } from "@tanstack/react-query-persist-client";
 import { del, get, set } from "idb-keyval";
+import { clearRecent } from "@/features/catalogue/recentServices";
 import { ApiError, isTransient } from "./api";
 
 // The library assumes a connection until an event says otherwise: a page opened offline gets none.
@@ -45,6 +46,7 @@ export const queryClient = new QueryClient({
 
 /** Forgets everything private. The public catalogue stays. */
 export function clearPrivateData() {
+  clearRecent();
   queryClient.removeQueries({ predicate: ({ queryKey }) => queryKey[0] === "user" });
 }
 

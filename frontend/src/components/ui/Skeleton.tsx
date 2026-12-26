@@ -20,7 +20,7 @@ export const repeat = (count: number, render: (index: number) => ReactNode) => A
 /** Shown while the code of a page loads: the title, then a neutral block. */
 export function PageSkeleton() {
   return (
-    <LoadingRegion className="shell grid gap-6 py-10">
+    <LoadingRegion className="shell page">
       <Skeleton className="h-10 w-64 max-w-full" />
       <Skeleton className="h-5 w-96 max-w-full" />
       <Skeleton className="h-72 rounded-card" />

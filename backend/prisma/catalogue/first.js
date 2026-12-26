@@ -1,50 +1,7 @@
-/**
- * Starting catalogue, taken from the services shown by M3ak 1.x.
- * Requirements are indicative and carry no fees or deadlines: those change, and only the
- * administration can state them. `officialUrl` points to the site that has the final word.
- */
-const l = (en, fr, ar) => ({ en, fr, ar });
-const lists = (...items) => ({ en: items.map((i) => i.en), fr: items.map((i) => i.fr), ar: items.map((i) => i.ar) });
+/** The first topics of M3ak 2.0. `job-search-support` and `vehicle-registration` have no origin in 1.x. */
+import { DOC, external, l, request } from "./build.js";
 
-const IDARATI = "https://www.idarati.ma/";
-
-const DOC = {
-  id: l("Your national identity card (CNIE)", "Votre carte nationale d'identité (CNIE)", "بطاقتك الوطنية للتعريف الإلكترونية"),
-  photo: l("Recent identity photos", "Des photos d'identité récentes", "صور شخصية حديثة"),
-  birth: l("A birth certificate extract", "Un extrait d'acte de naissance", "نسخة موجزة من رسم الولادة"),
-  address: l("Proof of address", "Un justificatif de domicile", "ما يثبت محل السكنى"),
-  familyBook: l("The family booklet", "Le livret de famille", "الدفتر العائلي"),
-  oldDocument: l("The document to renew, if you have one", "Le document à renouveler, si vous en avez un", "الوثيقة المراد تجديدها إن وجدت"),
-  property: l("The land title number or the property deed", "Le numéro du titre foncier ou l'acte de propriété", "رقم الرسم العقاري أو عقد الملكية"),
-  diploma: l("Your diplomas and transcripts", "Vos diplômes et relevés de notes", "شهاداتك وكشوف النقط"),
-  school: l("The pupil's Massar code", "Le code Massar de l'élève", "رمز مسار الخاص بالتلميذ"),
-  income: l("Proof of income", "Un justificatif de revenus", "ما يثبت الدخل"),
-  tax: l("Your tax identifier or the tax notice", "Votre identifiant fiscal ou l'avis d'imposition", "رقمك الضريبي أو الإعلام بالضريبة"),
-  vehicle: l("The vehicle registration certificate", "La carte grise du véhicule", "البطاقة الرمادية للمركبة"),
-  medical: l("Previous prescriptions or medical reports", "Les ordonnances ou comptes rendus antérieurs", "الوصفات أو التقارير الطبية السابقة"),
-  cv: l("An up-to-date CV", "Un CV à jour", "سيرة ذاتية محدثة"),
-  act: l("The year and place where the event was registered", "L'année et le lieu d'enregistrement de l'acte", "سنة ومكان تسجيل الرسم"),
-};
-
-const STEP = {
-  prepare: l("Gather the documents listed above.", "Rassemblez les documents indiqués ci-dessus.", "اجمع الوثائق المذكورة أعلاه."),
-  send: l("Fill in the short form and send your request.", "Remplissez le court formulaire et envoyez votre demande.", "املأ الاستمارة القصيرة وأرسل طلبك."),
-  follow: l("Follow each step in My requests. We tell you if something is missing.", "Suivez chaque étape dans Mes demandes. Nous vous prévenons s'il manque quelque chose.", "تتبع كل مرحلة في طلباتي. نخبرك إذا كان هناك شيء ناقص."),
-  site: l("Open the official website with the button on this page.", "Ouvrez le site officiel avec le bouton de cette page.", "افتح الموقع الرسمي من الزر الموجود في هذه الصفحة."),
-  siteDo: l("Sign in there and complete the procedure.", "Connectez-vous et effectuez la démarche.", "سجل الدخول هناك وأكمل الإجراء."),
-};
-const REQUEST_STEPS = lists(STEP.prepare, STEP.send, STEP.follow);
-const SITE_STEPS = lists(STEP.prepare, STEP.site, STEP.siteDo);
-
-const request = (slug, name, summary, documents, officialUrl = IDARATI) => ({
-  slug, name, summary, requirements: lists(...documents), steps: REQUEST_STEPS, officialUrl, isRequestable: true,
-});
-/** Handled entirely on an official website (payments, declarations): M3ak only explains and links. */
-const external = (slug, name, summary, documents, officialUrl) => ({
-  ...request(slug, name, summary, documents, officialUrl), steps: SITE_STEPS, isRequestable: false,
-});
-
-export const CATALOGUE = [
+export const FIRST_CATALOGUE = [
   {
     slug: "civil-registry", icon: "registry",
     name: l("Civil registry", "État civil", "الحالة المدنية"),
@@ -63,7 +20,7 @@ export const CATALOGUE = [
     name: l("Identity and travel", "Identité et voyage", "الهوية والسفر"),
     description: l("National identity card, passport and residence permit.", "Carte nationale, passeport et carte de séjour.", "البطاقة الوطنية وجواز السفر وبطاقة الإقامة."),
     services: [
-      request("national-id-card", l("National identity card (CNIE)", "Carte nationale (CNIE)", "البطاقة الوطنية للتعريف"), l("Prepare a first card, a renewal or a replacement.", "Préparez une première carte, un renouvellement ou un remplacement.", "حضّر طلب بطاقة أولى أو تجديد أو تعويض."), [DOC.birth, DOC.address, DOC.photo, DOC.oldDocument], "https://www.cnie.ma/"),
+      request("national-id-card", l("National identity card (CNIE)", "Carte nationale d'identité (CNIE)", "البطاقة الوطنية للتعريف"), l("Prepare a first card, a renewal or a replacement.", "Préparez une première carte, un renouvellement ou un remplacement.", "حضّر طلب بطاقة أولى أو تجديد أو تعويض."), [DOC.birth, DOC.address, DOC.photo, DOC.oldDocument], "https://www.cnie.ma/"),
       request("passport", l("Biometric passport", "Passeport biométrique", "جواز السفر البيومتري"), l("Prepare a new passport or renew the one you have.", "Préparez un nouveau passeport ou renouvelez l'ancien.", "حضّر جواز سفر جديد أو جدد جوازك الحالي."), [DOC.id, DOC.photo, DOC.oldDocument], "https://www.passeport.ma/"),
       request("residence-permit", l("Residence permit", "Carte de séjour", "بطاقة الإقامة"), l("First application or renewal, for foreign residents.", "Première demande ou renouvellement, pour les résidents étrangers.", "طلب أول أو تجديد للمقيمين الأجانب."), [l("Your valid passport", "Votre passeport en cours de validité", "جواز سفرك الساري"), DOC.address, DOC.income, DOC.photo]),
     ],
@@ -102,18 +59,17 @@ export const CATALOGUE = [
   },
   {
     slug: "health", icon: "health",
-    name: l("Health and social support", "Santé et aide sociale", "الصحة والدعم الاجتماعي"),
-    description: l("Medical appointments, health cover and social aid.", "Rendez-vous médicaux, couverture santé et aides sociales.", "المواعيد الطبية والتغطية الصحية والدعم الاجتماعي."),
+    name: l("Health", "Santé", "الصحة"),
+    description: l("Appointments, care at home or from a distance, and health cover.", "Rendez-vous, soins à domicile ou à distance et couverture santé.", "المواعيد والعلاج في المنزل أو عن بعد والتغطية الصحية."),
     services: [
       request("medical-appointment", l("Medical appointment", "Rendez-vous médical", "موعد طبي"), l("Ask for an appointment with a general doctor or a specialist.", "Demandez un rendez-vous avec un généraliste ou un spécialiste.", "اطلب موعدا مع طبيب عام أو متخصص."), [DOC.id, DOC.medical], "https://www.sante.gov.ma/"),
       request("home-visit", l("Home care visit", "Visite médicale à domicile", "زيارة طبية منزلية"), l("Ask for care at home when the patient cannot travel.", "Demandez des soins à domicile si le patient ne peut pas se déplacer.", "اطلب الرعاية في المنزل عندما يتعذر على المريض التنقل."), [DOC.id, DOC.address, DOC.medical], "https://www.sante.gov.ma/"),
       external("health-cover", l("Health cover (AMO Tadamon)", "Couverture santé (AMO Tadamon)", "التغطية الصحية (أمو تضامن)"), l("Check whether you can benefit and how to register.", "Vérifiez si vous pouvez en bénéficier et comment vous inscrire.", "تحقق من إمكانية استفادتك وكيفية التسجيل."), [DOC.id], "https://www.amotadamon.ma/"),
-      external("social-aid", l("Direct social aid", "Aide sociale directe", "الدعم الاجتماعي المباشر"), l("Learn about the monthly aid for families and apply.", "Informez-vous sur l'aide mensuelle aux familles et faites la demande.", "تعرف على الدعم الشهري للأسر وقدم الطلب."), [DOC.id, DOC.familyBook], "https://www.asd.ma/"),
     ],
   },
   {
     slug: "taxes-payments", icon: "taxes",
-    name: l("Taxes and payments", "Impôts et paiements", "الضرائب والأداءات"),
+    name: l("Taxes", "Impôts et taxes", "الضرائب والرسوم"),
     description: l("Income, property and vehicle taxes, on the official sites.", "Impôts sur le revenu, taxes foncières et vignette, sur les sites officiels.", "الضريبة على الدخل والسكن والمركبات عبر المواقع الرسمية."),
     services: [
       external("income-tax", l("Income tax and VAT", "Impôt sur le revenu et TVA", "الضريبة على الدخل والقيمة المضافة"), l("Declare and pay on the tax administration's site.", "Déclarez et payez sur le site de la Direction générale des impôts.", "صرّح وأدِّ عبر موقع المديرية العامة للضرائب."), [DOC.id, DOC.tax], "https://www.tax.gov.ma/"),

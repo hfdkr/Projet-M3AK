@@ -21,11 +21,11 @@ function serviceWorker() {
         chunk.imports?.forEach(collect);
         chunk.viteMetadata?.importedCss?.forEach((css) => needed.add(css));
       };
-      // The entry, and the Emergency page with both translations: useful without a network.
+      // What must open without a network: the entry, both translations, services, guides and emergencies.
       chunks
-        .filter((chunk) => chunk.isEntry || /EmergencyPage|i18n[\\/](fr|ar)\.ts$/.test(chunk.facadeModuleId ?? ""))
+        .filter((chunk) => chunk.isEntry || /(Emergency|Service|Guides|Guide|Info)Page\.tsx$|i18n[\\/](fr|ar)\.ts$/.test(chunk.facadeModuleId ?? ""))
         .forEach((chunk) => collect(chunk.fileName));
-      const files = ["/", "/boot.js", "/favicon.svg", ...[...needed].map((name) => `/${name}`)];
+      const files = ["/", "/boot.js", "/favicon.svg", "/manifest.webmanifest", ...[...needed].map((name) => `/${name}`)];
       const source = readFileSync(new URL("./src/sw.js", import.meta.url), "utf8")
         .replace("__FILES__", JSON.stringify(files))
         .replace("__VERSION__", JSON.stringify(String(files.join().split("").reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7))));

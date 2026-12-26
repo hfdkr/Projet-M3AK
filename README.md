@@ -14,14 +14,16 @@ The [live site](https://projet-m3-ak.vercel.app/) still shows version 1, a stati
 
 ## What it does
 
-- **Services:** 29 services in 8 topics, with search in three languages, what to prepare and the steps
-- **Requests:** send one, follow its path, read the answer, cancel it
-- **Emergency:** numbers and first steps, available offline
-- **Trip planner and assistant**
-- **Administration:** answer requests, edit services and topics, review blocked addresses
-- Light and dark modes, Arabic right to left, phone to desktop
+- **Services:** 73 services in 16 topics, with search in three languages, what to prepare, the steps, and a label that says how far the content was checked
+- **Guides and offers:** several procedures joined for one moment of life
+- **Requests:** send one, follow its path, get a notification, cancel it
+- **Nearby:** pharmacies, hospitals and offices on a map (OpenStreetMap)
+- **Emergency:** numbers, first steps and a card to print, available offline
+- **Trip planner, assistant, saved services, contact form**
+- **Administration:** overview, requests, content, messages, accounts, blocked addresses
+- Light and dark modes, Arabic right to left, phone to large screen, installable
 
-Payments, appointments and email are not part of it. See the [final report](docs/FINAL_PROJECT_REPORT.md) for what is and is not done.
+Payments, appointments and email are not part of it. See the [report](docs/IMPLEMENTATION_REPORT.md) for what is and is not done.
 
 ## Built with
 

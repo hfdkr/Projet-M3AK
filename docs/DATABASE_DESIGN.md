@@ -1,6 +1,6 @@
 # Database design
 
-PostgreSQL, through Prisma. Schema: `backend/prisma/schema.prisma`. Migration: `backend/prisma/migrations/20261225000000_init`. Tested on PostgreSQL 19 on Windows; CI is set up for PostgreSQL 18 but has not run yet.
+PostgreSQL, through Prisma. Schema: `backend/prisma/schema.prisma`. Migrations: `20261225000000_init`, then `20261226000000_content_and_citizen_tools`, which only adds columns and tables. Tested on PostgreSQL 19 on Windows; CI is set up for PostgreSQL 18 but has not run yet.
 
 ## Entities
 
@@ -10,6 +10,13 @@ erDiagram
   users ||--o{ service_requests : "sends"
   categories ||--o{ services : "groups"
   services ||--o{ service_requests : "is asked for in"
+  users ||--o{ saved_services : "keeps"
+  services ||--o{ saved_services : "is kept in"
+  services ||--o{ service_views : "is counted in"
+  users ||--o{ notifications : "receives"
+  service_requests ||--o{ notifications : "announces"
+  articles
+  support_messages
   service_requests ||--|{ request_status_history : "records"
   users |o--o{ request_status_history : "changed by"
   blocked_ips
@@ -22,13 +29,20 @@ erDiagram
 | `users` | Citizens and administrators (`role`). Argon2id password hash |
 | `sessions` | Server-side sessions. Holds the SHA-256 digest of the cookie token, never the token |
 | `categories`, `services` | The catalogue. Names, summaries, requirements and steps are JSON with `en`, `fr`, `ar` |
+| `saved_services` | What a citizen keeps, at most once each |
+| `service_views` | One counter per service and day. No visitor, address or account |
+| `notifications` | One per decision on a request, with the moment it was read |
+| `articles` | Guides, offers and information, linked to services by their address |
+| `support_messages` | Messages of the contact form |
 | `service_requests` | A citizen's request, with a reference such as `M3-7KQ2XW9A` that is safe to read aloud (no 0/O, 1/I) |
 | `request_status_history` | One row per status change, including the first. Append-only |
 | `blocked_ips` | Temporary address blocks. No link to `users` on purpose: a block never touches an account |
 | `security_events` | What happened, never what was sent |
 | `rate_counters` | Counters shared by all app instances. `UNLOGGED`: fast, and losing them in a crash is harmless |
 
-There are no tables for payments, appointments, documents or notifications: the old pages showed invented data for these and no real feature exists behind them.
+`services` and `articles` also hold `sources`, `trust` and `verified_at`.
+
+There are no tables for payments, appointments or documents: the old pages showed invented data for these and no real feature exists behind them.
 
 ## Rules the database enforces itself
 
