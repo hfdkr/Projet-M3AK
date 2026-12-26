@@ -9,5 +9,19 @@ text.txt
 node_modules/
 .env
 
-# Local backups must never be published
+
+# Local AI Agent Skills
+.agents/skills/
+.claude/skills/
+
 .backup/
+.backup/pre-2.0/
+skills-lock.json
+
+# Generated
+dist/
+test-results/
+backend/backups/
+.env.*
+!.env.example
+

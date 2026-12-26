@@ -1,0 +1,44 @@
+{
+  "source": "World Bank, World Development Indicators",
+  "sourceUrl": "https://data.worldbank.org/country/morocco",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "retrievedOn": "2026-12-26",
+  "indicators": {
+    "internet": {
+      "value": 91.18130964,
+      "year": 2024,
+      "indicator": "IT.NET.USER.ZS",
+      "title": "Individuals using the Internet (% of population)",
+      "sourceUpdated": "2026-12-16"
+    },
+    "urban": {
+      "value": 63.1278612260269,
+      "year": 2025,
+      "indicator": "SP.URB.TOTL.IN.ZS",
+      "title": "Urban population (% of total population)",
+      "sourceUpdated": "2026-12-16"
+    },
+    "mobile": {
+      "value": 153.947149640769,
+      "year": 2025,
+      "indicator": "IT.CEL.SETS.P2",
+      "title": "Mobile cellular subscriptions (per 100 people)",
+      "sourceUpdated": "2026-12-16"
+    },
+    "population": {
+      "value": 38430770,
+      "year": 2025,
+      "indicator": "SP.POP.TOTL",
+      "title": "Population, total",
+      "sourceUpdated": "2026-12-16"
+    },
+    "lifeExpectancy": {
+      "value": 75.493,
+      "year": 2024,
+      "indicator": "SP.DYN.LE00.IN",
+      "title": "Life expectancy at birth, total (years)",
+      "sourceUpdated": "2026-12-16"
+    }
+  }
+}

@@ -1,0 +1,346 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CITIZEN
+  ADMIN
+
+  @@map("role")
+}
+
+enum RequestStatus {
+  SUBMITTED
+  IN_REVIEW
+  ACTION_REQUIRED
+  APPROVED
+  REJECTED
+  COMPLETED
+  CANCELLED
+
+  @@map("request_status")
+}
+
+enum BlockStatus {
+  ACTIVE
+  EXPIRED
+  RELEASED
+
+  @@map("block_status")
+}
+
+enum SecurityEventType {
+  LOGIN_FAILED
+  ACCESS_DENIED
+  SUSPICIOUS_REQUEST
+  RATE_LIMITED
+  IP_BLOCKED
+  IP_UNBLOCKED
+
+  @@map("security_event_type")
+}
+
+/// How far the content of a page was checked. Shown to every reader.
+enum TrustLevel {
+  /// Read on the official website cited in `sources`, on `verifiedAt`.
+  VERIFIED
+  /// General explanation; the administration's own page has the details.
+  GENERAL
+  /// The official website could not be read: not confirmed yet.
+  PENDING
+
+  @@map("trust_level")
+}
+
+enum ArticleKind {
+  GUIDE
+  OPPORTUNITY
+  INFORMATION
+
+  @@map("article_kind")
+}
+
+enum MessageStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+
+  @@map("message_status")
+}
+
+model User {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String    @unique @db.VarChar(254)
+  passwordHash String    @map("password_hash")
+  fullName     String    @map("full_name") @db.VarChar(120)
+  phone        String?   @db.VarChar(20)
+  city         String?   @db.VarChar(80)
+  role         Role      @default(CITIZEN)
+  isActive     Boolean   @default(true) @map("is_active")
+  onboardedAt  DateTime? @map("onboarded_at") @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  sessions      Session[]
+  requests      ServiceRequest[]
+  statusChanges RequestStatusHistory[]
+  savedServices SavedService[]
+  notifications Notification[]
+  messages      SupportMessage[]
+
+  @@index([createdAt(sort: Desc)])
+  @@map("users")
+}
+
+/// Server-side sessions, so logout and password changes really revoke access.
+/// Only a SHA-256 digest of the cookie token is stored.
+model Session {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tokenHash String   @unique @map("token_hash") @db.Char(64)
+  userId    String   @map("user_id") @db.Uuid
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+/// `name` and `description` are localized text: { "en": "", "fr": "", "ar": "" }
+model Category {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug        String   @unique @db.VarChar(60)
+  name        Json
+  description Json
+  icon        String   @db.VarChar(40)
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  services Service[]
+
+  @@map("categories")
+}
+
+/// `requirements` and `steps` are localized lists: { "en": [""], "fr": [""], "ar": [""] }
+model Service {
+  id            String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug          String     @unique @db.VarChar(80)
+  categoryId    String     @map("category_id") @db.Uuid
+  name          Json
+  summary       Json
+  requirements  Json
+  steps         Json
+  officialUrl   String?    @map("official_url") @db.VarChar(300)
+  /// Lower-cased names and summaries in all languages, maintained by the service layer.
+  searchText    String     @map("search_text")
+  /// Who the service is for: localized text, or null when not stated.
+  audience      Json?
+  /// Conditions, only when an official source states them: localized list.
+  eligibility   Json       @default("{\"en\":[],\"fr\":[],\"ar\":[]}")
+  /// Fees, only when an official source states them: localized text.
+  fees          Json?
+  /// { "phone": "", "email": "" } as published by the administration.
+  contact       Json?
+  /// [{ "title": "", "url": "" }]
+  sources       Json       @default("[]")
+  trust         TrustLevel @default(PENDING)
+  verifiedAt    DateTime?  @map("verified_at") @db.Date
+  isRequestable Boolean    @default(true) @map("is_requestable")
+  isActive      Boolean    @default(true) @map("is_active")
+  sortOrder     Int        @default(0) @map("sort_order")
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  category Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  requests ServiceRequest[]
+  savedBy  SavedService[]
+  views    ServiceView[]
+
+  @@index([categoryId, isActive, sortOrder])
+  @@map("services")
+}
+
+model ServiceRequest {
+  id           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  reference    String        @unique @db.VarChar(20)
+  userId       String        @map("user_id") @db.Uuid
+  /// Generated by the form. Sending the same form twice returns the first request.
+  submissionId String        @map("submission_id") @db.Uuid
+  serviceId    String        @map("service_id") @db.Uuid
+  status       RequestStatus @default(SUBMITTED)
+  details      String        @db.VarChar(2000)
+  contactPhone String        @map("contact_phone") @db.VarChar(20)
+  city         String        @db.VarChar(80)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user          User                   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  service       Service                @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  history       RequestStatusHistory[]
+  notifications Notification[]
+
+  @@unique([userId, submissionId])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+  @@index([serviceId])
+  @@map("service_requests")
+}
+
+/// Append-only audit trail: one row per status, including the first.
+model RequestStatusHistory {
+  id          String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId   String         @map("request_id") @db.Uuid
+  fromStatus  RequestStatus? @map("from_status")
+  toStatus    RequestStatus  @map("to_status")
+  note        String?        @db.VarChar(1000)
+  changedById String?        @map("changed_by_id") @db.Uuid
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  request   ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  changedBy User?          @relation(fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([requestId, createdAt])
+  @@index([changedById])
+  @@map("request_status_history")
+}
+
+/// Temporary network blocks: one row per address, reused if the abuse comes back.
+/// Has no link to users on purpose: a block never touches an account.
+model BlockedIp {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// IPv4 address, or the /64 network for IPv6 (one subscriber usually owns a whole /64).
+  ipAddress    String      @unique @map("ip_address") @db.VarChar(49)
+  /// Name of the rule that was exceeded.
+  reason       String      @db.VarChar(60)
+  status       BlockStatus @default(ACTIVE)
+  requestCount Int         @map("request_count")
+  /// Consecutive blocks; each one lasts longer. Resets after a quiet period.
+  blockCount   Int         @default(1) @map("block_count")
+  firstSeenAt  DateTime    @default(now()) @map("first_seen_at") @db.Timestamptz(3)
+  lastSeenAt   DateTime    @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  blockedAt    DateTime    @default(now()) @map("blocked_at") @db.Timestamptz(3)
+  expiresAt    DateTime    @map("expires_at") @db.Timestamptz(3)
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, expiresAt])
+  @@map("blocked_ips")
+}
+
+/// What happened, never what was sent: no bodies, emails, passwords or tokens.
+model SecurityEvent {
+  id        String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type      SecurityEventType
+  ipAddress String            @map("ip_address") @db.VarChar(49)
+  method    String?           @db.VarChar(8)
+  path      String?           @db.VarChar(200)
+  detail    String?           @db.VarChar(100)
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([ipAddress, createdAt(sort: Desc)])
+  @@map("security_events")
+}
+
+/// Request counters shared by all app instances. UNLOGGED: losing them in a crash is harmless.
+model RateCounter {
+  key       String   @id @db.VarChar(120)
+  count     Int
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@index([expiresAt])
+  @@map("rate_counters")
+}
+
+model SavedService {
+  userId    String   @map("user_id") @db.Uuid
+  serviceId String   @map("service_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([userId, serviceId])
+  @@index([serviceId])
+  @@map("saved_services")
+}
+
+/// Page views per service and day. A number only: no visitor, address or session is kept.
+model ServiceView {
+  serviceId String   @map("service_id") @db.Uuid
+  day       DateTime @db.Date
+  count     Int      @default(1)
+
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([serviceId, day])
+  @@index([day])
+  @@map("service_views")
+}
+
+/// One per change an administrator makes to a citizen's request.
+model Notification {
+  id        String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String        @map("user_id") @db.Uuid
+  requestId String        @map("request_id") @db.Uuid
+  status    RequestStatus
+  readAt    DateTime?     @map("read_at") @db.Timestamptz(3)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  request ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([requestId])
+  @@map("notifications")
+}
+
+/// Guides, opportunities and useful information. `body` is a localized list of paragraphs or steps.
+model Article {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug         String      @unique @db.VarChar(80)
+  kind         ArticleKind
+  title        Json
+  summary      Json
+  body         Json
+  /// Slugs of the services it mentions, in reading order.
+  serviceSlugs String[]    @map("service_slugs") @db.VarChar(80)
+  sources      Json        @default("[]")
+  trust        TrustLevel  @default(PENDING)
+  verifiedAt   DateTime?   @map("verified_at") @db.Date
+  isPublished  Boolean     @default(false) @map("is_published")
+  sortOrder    Int         @default(0) @map("sort_order")
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([isPublished, kind, sortOrder])
+  @@map("articles")
+}
+
+/// Sent from the contact page, by visitors too.
+model SupportMessage {
+  id        String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  reference String        @unique @db.VarChar(20)
+  userId    String?       @map("user_id") @db.Uuid
+  fullName  String        @map("full_name") @db.VarChar(120)
+  email     String        @db.VarChar(254)
+  topic     String        @db.VarChar(20)
+  message   String        @db.VarChar(2000)
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([userId])
+  @@map("support_messages")
+}

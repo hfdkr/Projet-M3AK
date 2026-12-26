@@ -1,291 +1,81 @@
-﻿# 🇲🇦 Projet-M3AK
+# M3AK
 
-A modern digital identity platform concept for Morocco — the interface, navigation, and user experience for managing digital identity and public services, as a **frontend project** built with HTML, Tailwind CSS, and vanilla JavaScript.
+Moroccan public services, made clear: find a service, see what to prepare, send a request and follow it, in Arabic, French or English.
 
-**🔗 Live demo:** [projet-m3-ak.vercel.app](https://projet-m3-ak.vercel.app/) — deployed on [Vercel](https://vercel.com/).
+**Student prototype. Not an official government service: do not enter real ID numbers.**
 
-Backend (real auth, database, API) is planned for a later phase, once that's covered in the author's studies
-(2026/2027 academic year) — this project is frontend-only for now, by design.
+The [live site](https://projet-m3-ak.vercel.app/) still shows version 1, a static prototype. This repository contains version 2, which is not deployed yet.
 
----
+![Landing page](docs/images/landing.png)
 
-## 📸 Preview
+| Services | Citizen's home |
+|---|---|
+| ![Services grouped by topic](docs/images/services.png) | ![Home page of a citizen with a request in progress](docs/images/dashboard.png) |
 
-<p align="center">
-  <img src="./assets/images/screenshots/landing-page.png" alt="M3AK landing page" width="48%">
-  <img src="./assets/images/screenshots/onboarding.png" alt="Onboarding profile setup" width="48%">
-</p>
+## What it does
 
-<p align="center">
-  <b>Landing Page</b>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <b>Onboarding</b>
-</p>
+- **Services:** 73 services in 16 topics, with search in three languages, what to prepare, the steps, and a label that says how far the content was checked
+- **Guides and offers:** several procedures joined for one moment of life
+- **Requests:** send one, follow its path, get a notification, cancel it
+- **Nearby:** pharmacies, hospitals and offices on a map (OpenStreetMap)
+- **Emergency:** numbers, first steps and a card to print, available offline
+- **Trip planner, assistant, saved services, contact form**
+- **Administration:** overview, requests, content, messages, accounts, blocked addresses
+- Light and dark modes, Arabic right to left, phone to large screen, installable
 
-> More screenshots (My Space, Emergency Hub, Payments, Jobs) coming soon.
+Payments, appointments and email are not part of it. See the [report](docs/IMPLEMENTATION_REPORT.md) for what is and is not done.
 
----
+## Built with
 
-## 🚀 Tech Stack
+React 19, TypeScript, Vite, Tailwind CSS 4 · Node 24, Express 5, Prisma 7, PostgreSQL · Vitest, Playwright, axe
 
-- HTML5
-- Tailwind CSS v4 *(via CDN — build step planned, see Roadmap)*
-- JavaScript (vanilla, no framework)
-- Google Maps JavaScript API + Routes *(Transport map & route search — key in `js/config.js`)*
-- OpenStreetMap / Leaflet *(Emergency Hub map & geolocation)*
-- Deployed on [Vercel](https://vercel.com/)
+## Run it on your computer
 
-This is the complete stack for now — frontend only. A backend is planned for later (see Roadmap).
+You need Node 24 or later and PostgreSQL.
 
----
-
-## 📂 Project Structure
-
-```text
-Projet-M3AK/
-│
-├── assets/
-│   └── images/
-│       ├── pages/              # Assets owned by a single page
-│       │   ├── auth/           # Login, sign-up, onboarding, reset-password
-│       │   ├── education/
-│       │   ├── emergence/
-│       │   ├── finance/
-│       │   ├── health/
-│       │   ├── home/           # Services Directory
-│       │   ├── housing/        # Property photos
-│       │   ├── my-space/
-│       │   ├── settings/       # Logo, theme toggle, notification, avatar, password show/hide
-│       │   └── support/
-│       │
-│       ├── icons/              # Icon sets tied to one feature
-│       │   ├── housing/
-│       │   ├── jobs/           # "Explore by Ministry & Sector" tiles
-│       │   ├── payments/       # "Pay a Bill" category tiles
-│       │   └── transport/      # Modes, planner, quick places
-│       │
-│       ├── ui/                 # Shared across pages (menu, search, star, arrows…)
-│       │   └── nav/            # Left-sidebar nav icons
-│       ├── coming-soon/
-│       └── screenshots/        # README preview images
-│
-├── pages/
-│   ├── auth/
-│   │   ├── login.html
-│   │   ├── signup.html
-│   │   ├── forgot-password.html
-│   │   ├── reset-password.html
-│   │   ├── onboarding.html        # Post-signup profile setup (personal / location / medical / emergency contact)
-│   │   └── region-restricted.html # Shown after sign-in when the saved profile country isn't Morocco
-│   │
-│   ├── app/
-│   │   ├── home.html             # Services Directory (12 ministry categories) — the signed-in landing page
-│   │   ├── overview.html         # "My Space" — merged personal portal (Dashboard / My Requests / Appointments / Personal Info / Account)
-│   │   ├── transport.html
-│   │   ├── health.html
-│   │   ├── emergence.html
-│   │   ├── housing.html
-│   │   ├── jobs.html
-│   │   ├── education.html
-│   │   ├── payments.html         # Wallet balance + bill payment categories
-│   │   ├── registry.html         # Civil Registry (birth/marriage/residence certs)
-│   │   ├── interior.html         # Passport, CNIE, residence permits
-│   │   ├── finance.html          # Income tax, VAT, customs
-│   │   ├── support.html          # Help Center (shared)
-│   │   ├── assistant.html        # AI Assistant (linked from every app page's sidebar)
-│   │   └── coming-soon.html      # Placeholder for not-yet-built sections
-│   │
-│   └── admin-pages/
-│       └── compte.html           # Redirect stub → overview.html ("My Space"); the old Account/Settings page, now merged in as tabs
-│
-├── js/
-│   ├── session.js
-│   ├── theme.js
-│   ├── shell.js
-│   ├── onboarding.js
-│   ├── landing-carousel.js       # index.html's mobile Skip/dots + auto-advancing slides
-│   ├── login.js
-│   ├── signup.js
-│   ├── forgot-password.js
-│   ├── reset-password.js
-│   └── emergence.js
-│
-├── index.html
-├── .gitignore
-└── README.md
+```bash
+npm ci
+cp backend/.env.example backend/.env      # then set DATABASE_URL to an empty local database
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+npm run build
+npm run dev                               # http://localhost:3000
 ```
 
----
+To work on the interface with instant reload, also run `npm run dev:frontend` and open http://localhost:5173.
 
-## ✨ Features
+Create an administrator (the password is asked for):
 
-- Modern and responsive UI, light/dark mode on every page (`theme.js`, shared across tabs)
-- **Unified information architecture:** one main citizen journey — **My Space → Services → (Transport,
-  Health, Housing, Jobs, Education, Payments) → Emergency → Support**. The same left sidebar
-  (My Space first, then the services, Emergency Support / Help Center / AI Assistant / Logout in the foot)
-  is now present and consistent on every app page, including the Emergency Hub.
-- **Shared site footer** — one identical, responsive footer on all 22 pages. Phones get a compact centred
-  layout (brand, links, then single-line location / hours / contact rows with green outline icons); from
-  `md` up it becomes a bar with brand, nav and copyright over three columns (Contact Us, Working Hours,
-  Global HQ). Light and dark both follow the existing theme toggle.
-- **My Space** (`overview.html`) — a single personal portal merging what used to be three overlapping
-  pages (Overview dashboard + Compte Info + user settings). Tabbed: Dashboard, My Requests, Appointments,
-  Personal Info (incl. Digital ID / CIN), Account (security + preferences). Deep links like
-  `overview.html#account` or `#personal-info` open the matching tab; the old `compte.html#…` links
-  still work via a redirect stub. The Dashboard tab holds a KPI snapshot (requests, payments,
-  appointments) and a lightweight activity chart (pure CSS, no charting library).
-- Instagram-style collapsible sidebar on every app page: icons only by default, hovering the sidebar
-  reveals every label at once, active page always visible on its own icon color
-- Shared left-sidebar icon set: most pages now use inline SVG nav icons that inherit `currentColor`, so
-  active and dark-mode states come from the CSS rather than swapped image files; the older PNG set
-  (`assets/images/ui/nav/`, with `-green` active variants) is still in use on the remaining pages
-- Theme-aware image pairs throughout: logo, notification bell and password show/hide icons each ship a
-  light and a dark SVG, swapped with `dark:hidden` / `hidden dark:block`
-- Header avatar reflects the session — the profile photo when signed in, a neutral user icon when not,
-  driven by the existing `data-auth` hooks in `session.js` (no extra JS)
-- **AI Assistant** page (`assistant.html`), linked from every app page's sidebar and from the Help Center
-- Live transport status on the My Space Dashboard tab
-- Digital identity management (UI) — CIN card, personal info, security, preferences in My Space → Personal Info / Account
-- Services Directory (`home.html`, the signed-in landing page) — 12 ministry categories: Housing, Jobs,
-  Education, Health, Registry, Transport, Interior, Finance, Justice, Foreign Affairs, Agriculture, Culture.
-  8 are real pages; Justice, Foreign Affairs, Agriculture, and Culture fall back to the shared Coming Soon
-  placeholder.
-- Payments hub UI with wallet balance, recent payments, and bill-payment categories
-- Emergency Hub: press-and-hold SOS (3s, with a progress ring, countdown and pointer capture so the
-  gesture survives finger drift), quick dial (Police 19 / Ambulance 15 / Gendarmerie 177 /
-  Firefighters 15), live map, medical ID
-- Session handling shared across pages via `localStorage` (`session.js`), with an auth guard
-  (`data-require-auth`) that redirects to Log in on every app/admin page if no session is stored
-- Client-side form validation with no backend: live password-requirement checks and a password/confirm
-  match guard on Reset Password (blocks submit and announces the mismatch via `role="alert"`), and a
-  digits-only filter on the onboarding contact-phone field
-- Clean and accessible design (ARIA attributes, keyboard-focus reveals sidebar labels too, descriptive
-  `alt` text on every `<img>` across the project)
+```bash
+npm run admin:create -- admin@example.ma "Full Name"
+```
 
-> All data shown across the app (transport times, listings, payments, KPIs, etc.) is static/demo data, and
-> actions like booking or checkout are UI-only — see [Notes & Scope](#-notes--scope) and the Roadmap for
-> what's planned once the backend lands.
+## Check it
 
----
+| Command | Checks |
+|---|---|
+| `npm run lint`, `npm run typecheck` | Code |
+| `npm run test:frontend` | Interface |
+| `npm run test:backend` | API and database |
+| `npm run test:e2e` | The whole site in a browser. Needs `npm run build` and a seeded test database first |
 
-## 📌 Current Progress
+The backend and browser tests need `NODE_ENV=test` and a `DATABASE_URL` for a local, migrated database with "test" in its name. **They delete its data**; the backend tests refuse any other database. Example in Git Bash:
 
-Everything listed here is implemented and working in the current project.
+```bash
+export NODE_ENV=test DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/m3ak_test
+npm run db:migrate && npm run test:backend
+npm run db:seed && E2E_CHANNEL=msedge npm run test:e2e
+```
 
-**Setup**
+## Documentation
 
-- [x] Project Planning
-- [x] UI/UX Design
-- [x] Project Structure
+Everything is in [docs/](docs/README.md): architecture, API, database, design system, security, deployment. Read [DEPLOYMENT](docs/DEPLOYMENT.md) before pushing to `main`: the live site updates from it.
 
-**Authentication**
+The files `index.html`, `server.js`, `pages/`, `js/` and `assets/` at the root are version 1, kept until version 2 is deployed and checked.
 
-- [x] Landing Page
-- [x] Sign In Page (UI + validation, wired to session)
-- [x] Sign Up Page (UI + validation, wired to session)
-- [x] Forgot Password Page
-- [x] Reset Password Page (live requirement checks + password-match validation)
-- [x] Onboarding (post-signup profile setup)
-- [x] Region-restricted screen for non-Morocco profiles
+## Author
 
-**App Pages**
+**Hafid Karkouch**, [github.com/hfdkr](https://github.com/hfdkr)
 
-- [x] Services Directory / signed-in landing page (`home.html`)
-- [x] My Space (`overview.html` — Dashboard, My Requests, Appointments, Personal Info, Account tabs)
-- [x] Transport Page
-- [x] Health / Find a Specialist Page
-- [x] Emergency Hub Page (press-and-hold SOS, quick dial, live map, medical ID)
-- [x] Help Center Page (shared across the app)
-- [x] AI Assistant Page
-- [x] Housing Page
-- [x] Jobs Page
-- [x] Education Page
-- [x] Payments Page (wallet balance + bill payment categories)
-- [x] Civil Registry Page (birth/marriage/residence certificates, CNIE renewal)
-- [x] Interior Page (passports, residence permits, CNIE)
-- [x] Finance Page (income tax, VAT, customs)
-- [x] Coming Soon placeholder (shared, for categories without a dedicated page)
-
-**Shared UI System**
-
-- [x] Light/dark theme on every page, shared across tabs (`theme.js`)
-- [x] Collapsible left sidebar, consistent on all 13 app pages
-- [x] Standardized responsive footer across all 22 pages
-- [x] Consistent app header (brand, theme toggle, notifications, session-aware avatar)
-- [x] Session handling + auth guard shared across pages (`session.js`)
-- [x] Client-side form validation (password rules, password match, numeric phone input)
-- [x] Unified English copy and shared icon sets across the app
-- [x] Accessibility pass (ARIA attributes, keyboard focus, descriptive `alt` text on every image)
-
-**Responsive Design**
-
-- [x] Mobile layout
-- [x] Desktop / laptop layout
-
-**Deployment**
-
-- [x] Deployed on Vercel — https://projet-m3-ak.vercel.app/
-
-**The frontend scope for this stage is complete.** Everything planned beyond it is listed under
-[Future Features & Improvements](#-future-features--improvements) and the
-[Future Backend Phase](#-future-backend-phase-planned--20262027-academic-year).
-
----
-
-## 📋 Roadmap
-
-What comes after the completed frontend stage above.
-
-### 🔮 Future Features & Improvements
-
-Planned for a later version — outside the scope completed above.
-
-**Additional Pages**
-
-- [ ] Justice page
-- [ ] Foreign Affairs page
-- [ ] Agriculture page
-- [ ] Culture page
-- [ ] Standalone Admin Dashboard *(the KPI snapshot currently lives in My Space's Dashboard tab)*
-
-**Design & Compatibility**
-
-- [ ] Tablet-specific optimization *(tablet viewports currently reuse the desktop/laptop layout)*
-- [ ] Cross-browser testing
-- [ ] Translate `reset-password.html` to English (`lang`, `<title>`)
-- [ ] Finish the sidebar PNG → inline-SVG icon migration on the remaining pages
-
-**Tooling & Performance**
-
-- [ ] Tailwind production build (replace the CDN build, see Tech Stack)
-- [ ] Performance optimization
-- [ ] Automated broken-link checking (GitHub Actions)
-
-### 🔧 Future Backend Phase (Planned — 2026/2027 academic year)
-
-- [ ] Real authentication
-- [ ] Database
-- [ ] Real API wired into the existing frontend
-
----
-## 📝 Notes & Scope
-
-A few deliberate boundaries of this frontend stage, so the demo reads as intended:
-
-* **All data is static/demo data.** Transport times, listings, payments and KPIs are hard-coded, and
-  actions like booking or checkout are UI-only — by design, until the backend phase.
-* **Four ministry categories** (Justice, Foreign Affairs, Agriculture, Culture) intentionally route to the
-  shared **Coming Soon** page rather than shipping half-built pages.
-* **Tablet viewports reuse the desktop/laptop layout** as a functional fallback; a tablet-tuned breakpoint
-  is planned (see Future Features).
-
-Navigation, authentication-flow, responsive, dark-mode, asset-path and accessibility issues identified
-during development have all been reviewed and fixed.
-
----
-
-## 👨‍💻 Author
-
-**Hafid Karkouch**
-
-- GitHub: https://github.com/hfdkr
+All rights reserved. See [LICENSE](LICENSE).

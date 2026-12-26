@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>M3ak Morocco: public services made clear</title>
+    <meta name="description" content="Find the right Moroccan public service, see what to prepare, send a request and follow every step, in Arabic, French or English. Student prototype." />
+    <meta name="theme-color" content="#14213a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script src="/boot.js"></script>
+  </head>
+  <body>
+    <!-- Shown until the app starts, then replaced: the frame of a page instead of a blank screen. -->
+    <div id="root">
+      <div class="h-8 bg-night"></div>
+      <div class="h-16 border-b border-line bg-surface">
+        <div class="shell flex h-full items-center gap-2.5 font-display text-[1.625rem] leading-none font-bold">
+          <svg viewBox="0 0 92 92" aria-hidden="true" class="size-8"><path fill="#1d3fbb" transform="translate(0 0)" d="M24 2l6.44 6.44H39.56v9.12L46 24l-6.44 6.44v9.12h-9.12L24 46l-6.44-6.44H8.44v-9.12L2 24l6.44-6.44V8.44h9.12z"/><path fill="#f6b71c" transform="translate(44 0)" d="M24 2l6.44 6.44H39.56v9.12L46 24l-6.44 6.44v9.12h-9.12L24 46l-6.44-6.44H8.44v-9.12L2 24l6.44-6.44V8.44h9.12z"/><path fill="#48b9b4" transform="translate(0 44)" d="M24 2l6.44 6.44H39.56v9.12L46 24l-6.44 6.44v9.12h-9.12L24 46l-6.44-6.44H8.44v-9.12L2 24l6.44-6.44V8.44h9.12z"/><path fill="#1d3fbb" transform="translate(44 44)" d="M24 2l6.44 6.44H39.56v9.12L46 24l-6.44 6.44v9.12h-9.12L24 46l-6.44-6.44H8.44v-9.12L2 24l6.44-6.44V8.44h9.12z"/></svg>
+          M3ak
+        </div>
+      </div>
+      <div class="shell page" aria-hidden="true">
+        <span class="skeleton block h-10 w-64 max-w-full"></span>
+        <span class="skeleton block h-5 w-96 max-w-full"></span>
+        <span class="skeleton block h-72 rounded-card"></span>
+      </div>
+    </div>
+    <noscript>M3ak needs JavaScript. In an emergency in Morocco call 19 (police), 15 (ambulance, fire) or 177 (gendarmerie).</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
